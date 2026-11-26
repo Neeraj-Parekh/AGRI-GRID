@@ -1,6 +1,14 @@
 import { Link } from 'react-router-dom';
 import { EVIDENCE } from '../data/demo.js';
 
+const B = import.meta.env.BASE_URL;
+const img = n => `${B}imagery/${n}`;
+
+const PIPE = [
+  { in: 'water-input.jpg', out: 'water-mask.jpg', task: 'Water / flooding mask', note: 'Input scene → binary water mask used for ponded-area extent.' },
+  { in: 'road-input.jpg', out: 'road-mask.jpg', task: 'Road / bund network mask', note: 'Input scene → linear road + bund extraction for access and leak context.' },
+];
+
 export default function Evidence(){
   const hero = EVIDENCE.find(e=>e.id==='EV-2026-0139');
   return (<>
@@ -96,6 +104,28 @@ export default function Evidence(){
           </div>
         </div>
       </details>
+    </div>
+
+    {/* Segmentation pipeline preview */}
+    <div className="card" style={{marginBottom:16}}>
+      <div className="field-head">
+        <b style={{fontSize:17}}>Space-side preprocessing — water &amp; bund/road extraction</b>
+        <span className="badge b-sim" style={{marginLeft:8}}>PIPELINE DEMO</span>
+      </div>
+      <p style={{fontSize:14,color:'var(--text)',marginTop:8,lineHeight:1.6,maxWidth:860}}>Before any ground reading can be cross-validated, the satellite side needs a usable mask. These are our own segmentation runs (input scene → binary mask) for the two layers AGRI-GRID needs most: <b>ponded water</b> and <b>the bund / road network</b> that water drains through. They demonstrate the processing path; the SAR values quoted in the records above are still SIMULATED.</p>
+      <div className="pipe-grid">
+        {PIPE.map(p => (
+          <div key={p.task} style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:10,border:'1px solid var(--border)',borderRadius:12,padding:10,background:'#FBFCFA'}}>
+            <figure style={{margin:0}}><img src={img(p.in)} alt={`${p.task} — input scene`} loading="lazy" /><figcaption>Input scene</figcaption></figure>
+            <figure style={{margin:0}}><img src={img(p.out)} alt={`${p.task} — extracted mask`} loading="lazy" /><figcaption>Extracted mask</figcaption></figure>
+            <div style={{gridColumn:'1 / -1'}}>
+              <b style={{fontSize:13.5}}>{p.task}</b>
+              <p style={{fontSize:12.5,color:'var(--muted)',margin:'3px 0 0',lineHeight:1.5}}>{p.note}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p style={{fontSize:12,color:'var(--muted)',marginTop:10}}>Imagery: team segmentation runs (own files). Masks are binary outputs of the prototype preprocessing step, not certified remote-sensing products.</p>
     </div>
 
     {/* All records table */}

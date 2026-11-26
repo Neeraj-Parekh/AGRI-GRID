@@ -3,19 +3,19 @@
 <!-- autoresearch goal.md -->
 
 ## goal
-Download and organize all real-world data for AGRI-GRID: AWD research papers, methane emission papers, India government reports, Agri Stack documentation, carbon credit market data, LoRa technical specs, agriculture statistics, and hackathon references. Store in documentation/ subfolder with metadata.
+Round 2: make AGRI-GRID a real physical-to-digital paddy prototype. Nodes must send identified, acknowledged telemetry packets (seq/crc/retries/store-and-forward) that the backend derives anomaly, peer-deviation and evidence from, and the hardware package must keep every unmeasured claim marked. No fabricated measurements.
 
 ## metric
-doc_score
+round2_score
 
 ## direction
 higher
 
 ## verify
-python3 score_docs.py documentation
+python3 score_round2.py
 
 ## guard
-python3 guard_docs.py documentation
+python3 guard_round2.py
 
 ## constraints
 

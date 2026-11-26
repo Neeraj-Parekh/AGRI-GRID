@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, Map as MapIcon, Brain, FileCheck, Cpu, FileText, Settings, HelpCircle, Bell } from 'lucide-react';
+import { LayoutDashboard, Map as MapIcon, Brain, FileCheck, Cpu, Radio, FileText, Settings, HelpCircle, Bell, Ruler } from 'lucide-react';
 import { useMode } from '../context/ModeContext.jsx';
 
 export default function Layout({ children }){
@@ -17,6 +17,8 @@ export default function Layout({ children }){
           <NavLink to="/evidence" className={({isActive})=>isActive?'active':''}><FileCheck size={17}/> Evidence</NavLink>
           <div className="nav-sep"/>
           <NavLink to="/hardware" className={({isActive})=>isActive?'active':''}><Cpu size={17}/> Hardware</NavLink>
+          <NavLink to="/instrument" className={({isActive})=>isActive?'active':''}><Ruler size={17}/> Instrument 3D</NavLink>
+          <NavLink to="/live" className={({isActive})=>isActive?'active':''}><Radio size={17}/> Live Wire</NavLink>
           <NavLink to="/reports" className={({isActive})=>isActive?'active':''}><FileText size={17}/> Reports</NavLink>
           <NavLink to="/settings" className={({isActive})=>isActive?'active':''}><Settings size={17}/> Settings</NavLink>
           <a href="#" onClick={e=>e.preventDefault()}><HelpCircle size={17}/> Help</a>
@@ -32,6 +34,8 @@ export default function Layout({ children }){
             <NavLink to="/intelligence">Intelligence</NavLink>
             <NavLink to="/evidence">Evidence</NavLink>
             <NavLink to="/hardware">Hardware</NavLink>
+            <NavLink to="/instrument">Instrument 3D</NavLink>
+            <NavLink to="/live">Live Wire</NavLink>
           </nav>
           <div className="top-right">
             <button className={`mode-pill ${live?'live':''}`} onClick={()=>setMode(live?'demo':'live')} title="Toggle Demo / Live">

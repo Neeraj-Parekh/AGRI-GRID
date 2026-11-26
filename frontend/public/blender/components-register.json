@@ -1,0 +1,714 @@
+{
+  "gate": "AGRI-GRID V2 research baseline R0.1 - 16 October 2026",
+  "status": "NOT RELEASED FOR MANUFACTURE",
+  "decisions": {
+    "$": "Recorded in order. The Round-2 pack (16 October 2026, same day, later) SUPERSEDES the two answers below it: it names a target enclosure envelope with no purchasable MPN and a design-study tube set, and says so explicitly.",
+    "enclosure": "SUPERSEDED. Was: Hammond 1554V2GY is the V2 enclosure (team, 16 Oct 2026). Round 2 records the enclosure SKU and IP target as OPEN and states the Hammond is not selected for the current layout. The layout basis is now the target envelope 280 x 200 x 120 mm external, with no MPN and no rating claimed.",
+    "mast": "SUPERSEDED AGAIN, 17 Oct 2026 (team): the first field prototype uses a FIXED mast with a removable/adjustable sensor head, because no commercial telescoping tube/lock kit is verified and the lock, wiper, overlap and cable-travel behaviour all need wet/gritty testing. The three-section telescopic mast stays a design study only. Tube OD remains a candidate, marked as such in the model, until real stock is measured with calipers.",
+    "architecture": "ESP32-DevKitC V4 on a removable carrier plate (no custom PCB in Round 2) + EBYTE E22-900M22S point-to-point LoRa + DFRobot A02YYUW downward-looking water distance with an unobstructed beam and NO stilling tube + one DFRobot SEN0602 RS485 probe per node + candidate 12.8 V 6 Ah LiFePO4 pack + 20 W panel mounted LOWER on the mast to cut the tip bending moment. No MPPT MPN is frozen.",
+    "devkitPowerPath": "ONE path only: 5 V into VIN and let the DevKitC make its own 3.3 V; never feed the 3.3 V pin while USB is connected. Feeding both is a classic dead board.",
+    "measurementClaims": "The defensible AWD/methane evidence is the water-depth time series (C08). Soil moisture (C09/C10) is an AWD-phase indicator, and pH (C10) is informational only - it drifts in flooded soil and needs periodic calibration. TEROS 10 (C11) stays the reference for validating the cheap sensors."
+  },
+  "why": [
+    "Step 1 of the V2 plan is 'lock the actual components'. This file is that lock:",
+    "every item is either a real, named part with a documented envelope, or it is",
+    "marked as a placeholder so that no substitute geometry can be mistaken for a",
+    "manufacturer's drawing later. The Blender V2 build reads this file, and the",
+    "validator cross-checks that every part the V2 build draws has an entry here.",
+    "",
+    "IT IS NOT mechanical-contract.json. The contract holds the numbers the model",
+    "consumes. This register holds the CANDIDATE BASIS those numbers will come",
+    "from, including the ones that are still open. When a component is frozen its",
+    "envelope moves into the contract's revisions.v2 and stops being a candidate."
+  ],
+  "sources": {
+    "report": "AGRI_GRID_V2_Component_Spec_and_CAD_Report.docx (research baseline R0.1)",
+    "manifest": "CAD_Acquisition_and_Modeling_Manifest.md (download/modelling order)",
+    "queue": "datasheet_download_queue.csv (S01-S19, part numbers and datasheet URLs)",
+    "reviewPack": "AGRI-GRID-V2.1-CAD-REVIEW-PACK.zip (renders + engineering status only, no STEP/IGES)"
+  },
+  "components": [
+    {
+      "id": "C01",
+      "name": "Solar panel 20 W",
+      "mpn": "WAAREE WS-20/12V",
+      "env": [
+        485,
+        350,
+        22
+      ],
+      "mass": "1.98 kg",
+      "status": "envelope-only",
+      "specs": "20 W; Vmp 17.08 V; Imp 1.18 A; Voc 21.17 V; Isc 1.26 A; anodized aluminium frame",
+      "note": "Need frame cross section, frame-hole coordinates and junction-box drawing. Cold-corrected Voc not yet verified."
+    },
+    {
+      "id": "C02",
+      "name": "LiFePO4 battery 12.8 V 6 Ah",
+      "mpn": "Himax 12.8V 6Ah",
+      "env": [
+        151,
+        65,
+        95
+      ],
+      "mass": "0.9 kg",
+      "status": "envelope-only",
+      "specs": "12.8 V nominal; 6 Ah / 76.8 Wh; charge 14.2-14.6 V; max charge 3 A; max discharge 6 A; pack IP65",
+      "note": "Himax 1306 candidate datasheet acquired: 12.8 V 6 Ah, 76.8 Wh, approx 151 x 65 x 95 mm, 0.9 kg, charge 14.2-14.6 V (max 3 A), max 6 A continuous discharge, BMS protections, IP65. Candidate envelope only - the exact seller SKU, terminal type/position/polarity and lead bend clearance are NOT frozen. Ask the supplier or measure the delivered pack before designing restraint."
+    },
+    {
+      "id": "C03",
+      "name": "MPPT charge controller",
+      "mpn": "Genasun GV-5-Li-14.2V",
+      "env": [
+        110,
+        56,
+        29
+      ],
+      "mass": "80 g",
+      "status": "TBD",
+      "specs": "4S LiFePO4 profile; 5 A; panel class 65 W; recommended max PV Voc at STC 22 V; CV 14.2 V; IP40",
+      "note": "NO MPN FROZEN in Round 2. The Genasun GV-5-Li-14.2V takes 22 V PV input max; the cold-corrected Voc of the 20 W panel is an open P0 gate. The pack says do not order it."
+    },
+    {
+      "id": "C04",
+      "name": "Electronics enclosure",
+      "mpn": "Fibox PC 200/150 HG, P/N 6011329",
+      "env": [
+        255,
+        180,
+        150
+      ],
+      "mass": "0.60 kg",
+      "status": "model-now",
+      "specs": "Polycarbonate; manufacturer page states IP66 (Type 4X/6P)",
+      "note": "Official Fibox STEP acquired (enclosure candidate, not a frozen purchase). Exterior 255 x 180 x 150, IP66/IP67 and IK08 as PRODUCT ratings only - they do not certify the finished assembly. TPE lid gasket supplied. Optional MIV 200 / MII200HB mounting plate 223 x 148 x 1.5. The earlier 280 x 200 x 120 target envelope and the review pack's 300 x 200 x 90 are both superseded by this real STEP."
+    },
+    {
+      "id": "C05",
+      "name": "MCU development board",
+      "mpn": "Espressif ESP32-DevKitC V4",
+      "env": null,
+      "status": "model-now",
+      "specs": "3.0-3.6 V; integrated PCB antenna",
+      "note": "Official dimension DXF + schematic + PCB layout acquired. Import the DXF and keep the variant/header setup consistent with the board actually purchased; never substitute bare WROOM module geometry for the DevKitC board."
+    },
+    {
+      "id": "C06",
+      "name": "LoRa radio module",
+      "mpn": "EBYTE E22-900M22S (SX1262)",
+      "env": [
+        20,
+        14,
+        2.8
+      ],
+      "status": "envelope-only",
+      "specs": "850-930 MHz; 3.3 V; SPI; up to 22 dBm; ~130 mA TX peak, 6.5 mA RX",
+      "note": "Manual + Altium footprint archive + size drawing acquired. 20 x 14 mm body, SPI, 1.8-3.7 V, TX 114-124 mA at 22 dBm, RX 4.8-5.9 mA, sleep about 180 nA. No neutral STEP body exists for this solder-down module: build the body only from the vendor footprint/drawing and record how it was derived. The antenna-feed variant (IPEX/coax vs castellated pad) must be confirmed against the ordered part."
+    },
+    {
+      "id": "C07",
+      "name": "LoRa antenna",
+      "mpn": "TE/Linx ANT-868-CW-HW-SMA",
+      "env": [
+        142,
+        10
+      ],
+      "mass": "14.31 g",
+      "status": "model-now",
+      "specs": "862-870 MHz; 50 ohm; VSWR < 2.1; male SMA",
+      "note": "NON-swivel HW-SMA variant, NOT the similarly named HWR. 135.5 x 10.7 mm, 50 ohm SMA, 868 MHz centre with a manufacturer-recommended 855-880 MHz range, VSWR <= 2 at centre, 0 dBi, -20 to +85 C. TE CAD download endpoints failed, so the model is drawing-derived. Radio must be set for the Indian IN865-867 channel plan, not EU868. Needs a specified SMA bulkhead, nut/washer/seal and matching coax pigtail."
+    },
+    {
+      "id": "C08",
+      "name": "Ultrasonic water level",
+      "mpn": "DFRobot A02YYUW / SEN0311",
+      "env": null,
+      "status": "provisional",
+      "specs": "IP67; 3-450 cm; 3 cm blind zone; nominal 60 deg beam; 3.3-5 V; UART; <= 8 mA; 100 ms",
+      "note": "Round 2 removes the stilling tube entirely: the sensor looks down an unobstructed acoustic path with temporal filtering, so the 60 deg beam is no longer fighting a pipe. Physical outline is still a placeholder."
+    },
+    {
+      "id": "C09",
+      "name": "Soil moisture (low cost)",
+      "mpn": "DFRobot SEN0193",
+      "env": [
+        98,
+        23
+      ],
+      "status": "envelope-only",
+      "specs": "3.3-5.5 V; analog 0-3 V; ~5 mA; 15 g",
+      "note": "Lab/PoC only: exposed PCB, needs protection, field calibration. Thickness not stated."
+    },
+    {
+      "id": "C10",
+      "name": "Soil probe (rugged)",
+      "mpn": "DFRobot SEN0602",
+      "env": [
+        127,
+        45,
+        15
+      ],
+      "status": "envelope-only",
+      "specs": "5-30 V; 0.5 W at 24 V; RS485; IP68; moisture/temp/pH",
+      "note": "One probe per node gives ONE local sensing location/depth, not simultaneous 10/20/30 cm readings. Verify operation and draw at 12 V before using that supply point to power it."
+    },
+    {
+      "id": "C11",
+      "name": "Soil moisture (reference)",
+      "mpn": "METER TEROS 10",
+      "env": [
+        51,
+        24,
+        75
+      ],
+      "status": "envelope-only",
+      "specs": "needle length 54; 3-15 V switched; 1000-2500 mV output; ~4.2 mm cable",
+      "note": "The defensible choice for volumetric water content; needs the manufacturer's installation guide."
+    },
+    {
+      "id": "C12",
+      "name": "Soil temperature",
+      "mpn": "DFRobot DFR0198 (DS18B20)",
+      "env": [
+        6,
+        6,
+        35
+      ],
+      "status": "envelope-only",
+      "specs": "probe dia 6 x 35; cable dia 4 x 900; 3.0-5.5 V; +/-0.5 C; 1-Wire; unique 64-bit ID",
+      "note": "Some supply variants change wire colours and pin mapping. Verify the purchased reel."
+    },
+    {
+      "id": "C13",
+      "name": "Humidity/temperature",
+      "mpn": "Sensirion SHT31-DIS-B",
+      "env": [
+        2.5,
+        2.5,
+        0.9
+      ],
+      "status": "model-now",
+      "specs": "2.4-5.5 V; +/-2 %RH; +/-0.2 C; I2C; very low average current",
+      "note": "Needs a radiation shield open to air; a bare chip inside a sealed box measures the box."
+    },
+    {
+      "id": "C14",
+      "name": "Shielded sensor cable",
+      "mpn": "LAPP UNITRONIC LiYCY 4x0.34 (0034504)",
+      "env": [
+        5.7,
+        5.7,
+        5.7
+      ],
+      "status": "model-now",
+      "specs": "OD 5.7; occasional-flex minimum bend radius 85.5 mm",
+      "note": "NOT a continuous-flex cable. Service loops only; the mast must be raised to extend it."
+    },
+    {
+      "id": "C15",
+      "name": "M12 cable gland",
+      "mpn": "Phoenix Contact 1424513",
+      "env": [
+        12.2,
+        12.2,
+        35
+      ],
+      "status": "model-now",
+      "specs": "M12 x 1.5; panel hole dia 12.1-12.2; 35 overall; 15 thread; cable dia 3-7",
+      "note": "Needs a flat sealing land on the panel; the enclosure wall must be locally flat."
+    },
+    {
+      "id": "C16",
+      "name": "Outer mast tube",
+      "mpn": "design-study tube, no SKU",
+      "env": null,
+      "status": "provisional",
+      "specs": "OD 50, wall 2, length 1100; deployed overlap 150",
+      "note": "Round-2 design-study value, not a released tube size. Alloy/temper, real OD/ID tolerance, lock and wiper behaviour all open until tube samples are tested with water, dirt and grit."
+    },
+    {
+      "id": "C17",
+      "name": "Middle mast tube",
+      "mpn": "design-study tube, no SKU",
+      "env": null,
+      "status": "provisional",
+      "specs": "OD 40, wall 2, length 1000; deployed overlap 150",
+      "note": "Same as C16: a design-study value. Guide rings and stop geometry are not supplier defined."
+    },
+    {
+      "id": "C18",
+      "name": "Inner mast tube",
+      "mpn": "design-study tube, no SKU",
+      "env": null,
+      "status": "provisional",
+      "specs": "OD 30, wall 2, length 900",
+      "note": "Same as C16. Mast top lands near Z 2700 mm and the antenna envelope brings it to about 2840 mm in the reference assembly."
+    },
+    {
+      "id": "C19",
+      "name": "Cam lock/collar/wiper/bushings",
+      "mpn": "custom, no SKU",
+      "env": null,
+      "status": "TBD",
+      "specs": "",
+      "note": "A wipe seal does not guarantee 1 mm grit tolerance. Model real fits, seal squeeze and clamp stiffness."
+    },
+    {
+      "id": "C20",
+      "name": "Stake/anchor/base plate",
+      "mpn": "SS304/316 concept, no MPN",
+      "env": null,
+      "status": "TBD",
+      "specs": "",
+      "note": "A 485 x 350 panel, 1.98 kg, at the mast top changes the moment. No anchor geometry can be fixed yet."
+    },
+    {
+      "id": "C21",
+      "name": "MCU + LoRa PCB",
+      "mpn": "custom (C05 + C06)",
+      "env": [
+        70,
+        40
+      ],
+      "status": "TBD",
+      "specs": "",
+      "note": "The image's 70 x 40 board is NOT validated; the module dimensions do not determine the board."
+    },
+    {
+      "id": "C22",
+      "name": "Power distribution PCB",
+      "mpn": "custom",
+      "env": [
+        60,
+        40
+      ],
+      "status": "TBD",
+      "specs": "",
+      "note": "Buck/LDO/monitor parts not selected; the image's 60 x 40 is not validated."
+    },
+    {
+      "id": "C23",
+      "name": "ADC/interface/RS485 board",
+      "mpn": "custom or daughterboard",
+      "env": [
+        50,
+        30
+      ],
+      "status": "TBD",
+      "specs": "",
+      "note": "Topology depends on the sensor set, which is not frozen. The image's 50 x 30 is not validated."
+    },
+    {
+      "id": "C24",
+      "name": "RF coax pigtail + bulkhead",
+      "mpn": "depends on EBYTE antenna variant",
+      "env": null,
+      "status": "TBD",
+      "specs": "",
+      "note": "Do not run 865 MHz through an unqualified long thin signal wire."
+    },
+    {
+      "id": "C25",
+      "name": "Sensor connectors/junctions",
+      "mpn": "M12 sealed family, pending",
+      "env": null,
+      "status": "TBD",
+      "specs": "",
+      "note": "Use a sealed serviceable family or fixed glands, not both by accident."
+    },
+    {
+      "id": "C26",
+      "name": "Battery fuse/holder/disconnect",
+      "mpn": "candidate: 5 A blade fuse + sealed holder + disconnect",
+      "env": null,
+      "status": "recommended",
+      "specs": "",
+      "note": "REQUIRED, not optional. A 12.8 V 6 Ah LiFePO4 can source fault currents far beyond the wiring rating. Fuse at the pack positive, disconnect beside it, wire sized for the 6 A continuous discharge. Modelled in build_v2_enclosure.py as v2Fuse."
+    },
+    {
+      "id": "C27",
+      "name": "PV input protection",
+      "mpn": "candidate: SMBJ33A-class TVS + reverse-polarity MOSFET + fuse; RS485 bus TVS",
+      "env": null,
+      "status": "recommended",
+      "specs": "",
+      "note": "A 20 W panel on a 4 m mast is a lightning antenna; induced surges on the PV cable are the most common field failure. Protect the PV input AND the RS485 bus (the DFR0845 provides isolation, not surge immunity). Modelled as v2Prot."
+    },
+    {
+      "id": "C28",
+      "name": "PCB supports/plate/standoffs",
+      "mpn": "TBD from the enclosure STEP",
+      "env": null,
+      "status": "TBD",
+      "specs": "",
+      "note": "Internal dimensions are not the cavity free volume. Battery, MPPT and boards compete for it."
+    },
+    {
+      "id": "C29",
+      "name": "Vent membrane/desiccant/conformal coating",
+      "mpn": "strategy not frozen",
+      "env": null,
+      "status": "TBD",
+      "specs": "",
+      "note": "No drilled hole in an IP66 box without a rated vent and a thermal cycling test."
+    },
+    {
+      "id": "C30",
+      "name": "Radiation shield for C13",
+      "mpn": "custom prototype",
+      "env": null,
+      "status": "TBD",
+      "specs": "",
+      "note": "Louvered shield, PETG prototype, production material TBD."
+    },
+    {
+      "id": "C31",
+      "name": "Open-beam mount + level datum",
+      "mpn": "custom bracket/marker",
+      "env": null,
+      "status": "TBD",
+      "specs": "",
+      "note": "The render's narrow perforated tube around a 60 deg beam is a design error, not a part. See conflict X4."
+    },
+    {
+      "id": "C32",
+      "name": "Multi-depth moisture arrangement",
+      "mpn": "three elements or a profile probe",
+      "env": null,
+      "status": "TBD",
+      "specs": "",
+      "note": "Depth coordinates are design requirements, not component dimensions."
+    },
+    {
+      "id": "C33",
+      "name": "Status LED/light pipe + reset access",
+      "mpn": "custom features",
+      "env": null,
+      "status": "TBD",
+      "specs": "",
+      "note": "No unlabelled holes: each aperture needs a chosen part and a seal."
+    },
+    {
+      "id": "C34",
+      "name": "Field gateway/backhaul",
+      "mpn": "separate gateway BOM",
+      "env": null,
+      "status": "TBD",
+      "specs": "",
+      "note": "Decide private LoRa star vs LoRaWAN before claiming architecture."
+    },
+    {
+      "id": "C35",
+      "name": "Cable retention/guides",
+      "mpn": "clips + service loop, pending",
+      "env": null,
+      "status": "TBD",
+      "specs": "",
+      "note": "C14's 85.5 mm minimum bend radius sets the loop geometry."
+    },
+    {
+      "id": "C36",
+      "name": "Stainless fasteners/brackets",
+      "mpn": "standard sizes TBD",
+      "env": null,
+      "status": "TBD",
+      "specs": "",
+      "note": "Do not hard-lock M4/M5/M6 before the panel frame and box mount are frozen."
+    },
+    {
+      "id": "C37",
+      "name": "Test pads/IDs/telemetry",
+      "mpn": "PCB + test plan",
+      "env": null,
+      "status": "TBD",
+      "specs": "",
+      "note": "The concept render's boards show generic placement only."
+    },
+    {
+      "id": "C38",
+      "name": "3D-printed sensor mounts",
+      "mpn": "prototype PETG",
+      "env": null,
+      "status": "TBD",
+      "specs": "",
+      "note": "Not certified weatherproof or structural. Prototype only."
+    },
+    {
+      "id": "C39",
+      "name": "5 V rail buck",
+      "mpn": "Pololu D24V22F5 (candidate)",
+      "env": null,
+      "status": "model-now",
+      "specs": "12 V nominal in, 5 V out, at least 2 A",
+      "note": "STEP + drill guide DXF + dimension diagram acquired for the D24V22Fx family (5 V). A dimensionally tractable candidate, not a frozen choice: complete current/thermal, quiescent current, fusing and protection checks first."
+    },
+    {
+      "id": "C40",
+      "name": "3.3 V radio rail",
+      "mpn": "Pololu D24V22F3 (candidate)",
+      "env": null,
+      "status": "model-now",
+      "specs": "Dedicated 3.3 V rail, at least 500 mA transient capability",
+      "note": "Same D24V22Fx family resource, 3.3 V variant. Still needs the peak-load measurement (MCU + radio TX) before it is a choice."
+    },
+    {
+      "id": "C41",
+      "name": "RS485 interface",
+      "mpn": "DFRobot DFR0845 (isolated RS485)",
+      "env": null,
+      "status": "model-now",
+      "specs": "3.3 V half duplex",
+      "note": "Datasheet + dimension + schematic acquired. Outline about 37 x 47 x 1.6 mm with mounting-hole spans about 30 x 40 mm. Isolated field-side output is 12 V / 2 W (about 160 mA maximum): check the SEN0602 demand against that and test under load."
+    },
+    {
+      "id": "C42",
+      "name": "Gland, signal cables",
+      "mpn": "LAPP SKINTOP ST-M M20x1.5, P/N 53111220 (candidate)",
+      "env": null,
+      "status": "TBD",
+      "specs": "Cable OD 6-13 mm, 25 mm spanner, polyamide, UV-resistant, IP68/IP69/IP66 as product ratings",
+      "note": "Choose each gland from the ACTUAL cable OD and available wall land; do not freeze one M20 for every small signal cable. No neutral STEP acquired - hole geometry comes from the LAPP drawing."
+    },
+    {
+      "id": "C43",
+      "name": "Enclosure pressure compensation",
+      "mpn": "icotek PCE 12, P/N 99190 (candidate)",
+      "env": null,
+      "status": "TBD",
+      "specs": "M12 x 1.5, polyamide, IP67/IP68, UL94-V2, -20 to +100 C",
+      "note": "Decide sealed-with-desiccant versus pressure-compensating vent FIRST; the hole cannot be un-cut. Official datasheet found, STEP not obtained - confirm external dimensions and washer/thread clearance from the drawing or a sample. Alternative: TE IP68 stainless M20x1.5 vent plug 1SNG624022R0000."
+    },
+    {
+      "id": "C44",
+      "name": "Real-time clock",
+      "mpn": "DS3231 module (candidate)",
+      "env": null,
+      "status": "recommended",
+      "specs": "+/-2 min/year over temperature; I2C; coin cell backup",
+      "note": "The ESP32 internal RTC drifts badly across the field temperature range, and credit/MRV timestamps depend on it. Either this or gateway-side timestamping on receipt. Modelled as v2Rtc."
+    },
+    {
+      "id": "C45",
+      "name": "Local data logging",
+      "mpn": "ESP32 flash ring buffer (no new part)",
+      "env": null,
+      "status": "recommended",
+      "specs": "4 MB internal flash; optional microSD if the series grows",
+      "note": "A multi-day LoRa outage currently loses the water-depth series, which is the primary AWD evidence. A flash ring buffer is the cheapest fix with the largest effect on data quality."
+    },
+    {
+      "id": "C46",
+      "name": "Ultrasonic face shroud",
+      "mpn": "in-house PETG, open-bottom, ~80 mm",
+      "env": null,
+      "status": "model-now",
+      "specs": "open bottom, no acoustic obstruction; foam wave collar optional",
+      "note": "Not a stilling tube - that decision stands. The exposed transducer face needs bird/sun/leaf protection and a fouling-tolerant face; verify the mature canopy (1.0-1.2 m) stays clear of the 60 deg beam."
+    },
+    {
+      "id": "C47",
+      "name": "Earth rod and bonding",
+      "mpn": "SS304 rod + clamp, 6 mm2 bonding",
+      "env": null,
+      "status": "recommended",
+      "specs": "rod at the mast base, bonded to the enclosure earth stud and the panel frame",
+      "note": "Part of the C27 surge story: protection without an earth reference is decoration."
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "X1",
+      "title": "Enclosure IP claim",
+      "detail": "The review pack and the concept image imply IP67 in a 200 x 150 x 80 box. The named real enclosure (C04, Hammond 1554V2GY) is IP66 at 239 x 160 x 89, and the report itself records the IP66 discrepancy. The V2 model must not engrave an IP rating until the assembled box is tested to one.",
+      "resolve": "Decide the enclosure from the STEP, then IP-test the assembly; engrave the rating only after the test."
+    },
+    {
+      "id": "X2",
+      "title": "Battery does not fit the concept enclosure",
+      "detail": "C02's approximate 151 x 65 x 95 needs 95 mm of cavity depth plus retention, terminals and a vent gap. A 200 x 150 x 80 concept box gives 80 mm external, roughly 70 mm internal.",
+      "resolve": "C04's 89 mm external depth is the working envelope; verify C02's exact SKU drawing before the internal layout is frozen."
+    },
+    {
+      "id": "X3",
+      "title": "Panel size differs from the concept image",
+      "detail": "The concept image shows roughly 350 x 300 x 25. The real candidate C01 is 485 x 350 x 22 and 1.98 kg.",
+      "resolve": "Model C01's published envelope. The image is a visualization reference only; the report says so explicitly."
+    },
+    {
+      "id": "X4",
+      "title": "Ultrasonic beam against a narrow stilling pipe",
+      "detail": "C08's 60 deg nominal beam cannot illuminate a stilling pipe of the render's proportions without wall reflections inside the 3 cm blind zone.",
+      "resolve": "Use an open-beam mount with a defined datum (C31) or a matched narrower well; choose after the beam measurement."
+    },
+    {
+      "id": "X5",
+      "title": "Mast tube sizes differ from the image",
+      "detail": "The image suggests 32 and 38 mm stages. The named profiles are 38.10/34.86, 31.75/28.51 and 25.4/24.0.",
+      "resolve": "Model the named profiles and their wall thicknesses; cam lock and overlap geometry stays provisional until X5's fits are measured."
+    },
+    {
+      "id": "X1-R2",
+      "topic": "Enclosure",
+      "a": "Round-2 target envelope 280 x 200 x 120 (no MPN)",
+      "b": "Review pack: 280 x 200 x 140 and a manufacturer CAD around 300 x 200 x 90",
+      "state": "RESOLVED to the Fibox PC 200/150 HG STEP (255 x 180 x 150) as the candidate; internal fit is being checked in the model before anything is frozen."
+    },
+    {
+      "id": "X6",
+      "topic": "Solar panel",
+      "a": "WAAREE shop: 516 x 460 x 40 mm, 3.50 kg",
+      "b": "L&T-SuFin listing: 485 x 350 x 22 mm, 1.98 kg, Voc 21.17 V",
+      "state": "OPEN - bracket, wind load and MPPT pairing all on hold."
+    },
+    {
+      "id": "X7",
+      "topic": "Mast",
+      "a": "Fixed mast + adjustable head (team decision, 17 Oct)",
+      "b": "Three-section telescopic mast in the concept image",
+      "state": "RESOLVED for the prototype: fixed mast is the release candidate; telescopic is a design study."
+    }
+  ],
+  "modelNow": [
+    {
+      "item": "MCU module (C05)",
+      "can": "yes, vendor footprint",
+      "need": "lock the exact suffix/revision; keep the antenna keepout"
+    },
+    {
+      "item": "Radio module (C06)",
+      "can": "yes, after variant freeze",
+      "need": "confirm SPI variant, pads and antenna interface"
+    },
+    {
+      "item": "Enclosure (C04)",
+      "can": "yes, import STEP first",
+      "need": "accessory/feet variant, wall port zones, board clearance, seal"
+    },
+    {
+      "item": "MPPT (C03)",
+      "can": "yes, after SKU freeze",
+      "need": "mounting hole centres, terminal access, thermal clearance"
+    },
+    {
+      "item": "Battery (C02)",
+      "can": "bounding placeholder only",
+      "need": "exact SKU drawing, terminal size, polarity, pigtail, cradle"
+    },
+    {
+      "item": "Panel (C01)",
+      "can": "bounding box only",
+      "need": "frame section, hole coordinates, junction box, cable exits"
+    },
+    {
+      "item": "Ultrasonic (C08)",
+      "can": "DO NOT infer from the image",
+      "need": "official drawing or a sample measurement"
+    },
+    {
+      "item": "Soil probes (C09/C10/C11)",
+      "can": "published envelopes",
+      "need": "chosen sensing approach, board rev, connector heights"
+    },
+    {
+      "item": "Gland (C15)",
+      "can": "vendor drawing, not a cylinder",
+      "need": "wall thickness, nut wrench envelope, seal land"
+    }
+  ],
+  "nextActions": [
+    "Download the manufacturer STEP/drawings in the manifest's order: Hammond 1554V2GY first (the internal cavity sets everything), then the Genasun GV-5, then the panel frame drawing, then the antenna, then the modules.",
+    "Add a --rev2 build path that reads revisions.v2 and this register, and have the validator fail on any V2 part drawn without a register entry.",
+    "Keep every substitute (envelope-only or provisional) marked in the model name until the vendor geometry replaces it."
+  ],
+  "r2": {
+    "pack": "AGRI_GRID_V2_Round2_Implementation_Pack.zip (16 October 2026)",
+    "cadStatus": "The STEP/STL in the pack are parametric reference envelopes generated for AGRI-GRID, NOT vendor STEP. The pack states its own network access failed, so no vendor binary CAD was retrieved, and nothing in it is labelled as vendor CAD.",
+    "envelopeBasisMm": {
+      "enclosure": [
+        280,
+        200,
+        120
+      ],
+      "tubeStagesOdWallLen": [
+        [
+          50,
+          2,
+          1100
+        ],
+        [
+          40,
+          2,
+          1000
+        ],
+        [
+          30,
+          2,
+          900
+        ]
+      ],
+      "tubeOverlap": 150,
+      "mastTopZ": 2700,
+      "antennaTopZ": 2840,
+      "battery": [
+        151,
+        95,
+        65
+      ],
+      "panel": [
+        485,
+        350,
+        22
+      ],
+      "radioModule": [
+        20,
+        14,
+        2.8
+      ],
+      "soilProbe": [
+        127,
+        45,
+        15
+      ]
+    },
+    "fabricationHoldPoints": [
+      "Do not machine the final enclosure or order custom mast collars.",
+      "Exact enclosure STEP and fit; MPPT/PV cold-Voc margin; exact DevKitC DXF and revision; E22 antenna interface variant; sensor power and wiring checks; measured energy per day; tube and anchor mechanical tests."
+    ],
+    "acceptanceGates": [
+      "Archive the exact official PDF + STEP/DXF and revision for every bought part.",
+      "Confirm the dimension source for each critical mating interface.",
+      "Bench-test each sensor and capture voltage, current, wiring and serial protocol.",
+      "Scope the battery, 5 V and 3.3 V rails during ESP32 wake and LoRa TX.",
+      "Prove packet integrity, loss and gateway recovery under controlled range tests.",
+      "Check the enclosure fits with the measured battery, wire bends, terminals and closed lid.",
+      "Test mast locking on real tube samples with water, dirt and grit.",
+      "Do panel wind-load and anchor stability checks before outdoor deployment.",
+      "Run a controlled sealing test on the fully assembled enclosure and every penetration."
+    ]
+  },
+  "v05": {
+    "source": "AGRI_GRID_V2_Local_Agent_Handoff_v0.5.md (17 Oct 2026) + AGRI_GRID_V2_Official_Manufacturer_Resources archive",
+    "archive": "Local: /tmp/opencode/r3/misc/AGRI_GRID_V2_Official_Manufacturer_Resources/ (01 Enclosure Fibox .. 09 RS485 DFRobot). Cloud link also in the Round-2 release folder.",
+    "acquiredWithRealFiles": {
+      "enclosure": "6011329_FIBOX_MNX_PC_200_150_HG.step + MII200HB.dxf + certification PDF + Fibox MNX datasheet",
+      "controller": "esp32_devkitc_v4_dimensions.dxf + dimension/schematic/pcb-layout PDFs",
+      "radio": "E22-900M22S user manual + Altium PcbLib + size drawings (no STEP body)",
+      "battery": "Himax 1306 datasheet PDF (candidate envelope only)",
+      "mppt": "Genasun GV-5 manual + dimension drawing + associated-housing STEP (MPPT itself still on hold)",
+      "regulators": "Pololu D24V22Fx STEP + drill guide DXF + dimension diagram (5 V and 3.3 V variants)",
+      "rs485": "DFR0845 datasheet + dimension + schematic",
+      "sensors": "DFRobot SEN0602 and SEN0311 wiki/product pages (no dimensions published for A02YYUW body)"
+    },
+    "hold": [
+      "Solar panel and MPPT pairing: WAAREE official shop lists WS-20-12V at 516 x 460 x 40 mm, 3.50 kg; the L&T-SuFin listing gives 485 x 350 x 22 mm, 1.98 kg with Voc 21.17 V. Do not freeze the panel bracket, wind-load model or controller pairing until the exact manufacturer datasheet/product label is identified and cold-corrected Voc is checked.",
+      "Battery terminal geometry: do not design restraint or drill until the exact pack is supplier-confirmed or measured.",
+      "Mast tube/lock/wiper: no commercial kit verified. See the mast decision below."
+    ],
+    "engineeringNotes": [
+      "The earlier STEP assembly stays envelope-based. A STEP export existing does not imply the components or fits are correct; replace envelopes with the real files above one at a time.",
+      "The V2.1 CAD review pack's own README lists conflicts it could not resolve (enclosure 280x200x140 vs 300x200x90, mast 32 mm vs a 38 mm-minimum pole mount, stilling-well vs beam angle). It is a render handoff with no editable source, so it is evidence of a design intent, not a source of truth.",
+      "Product IP ratings do not transfer to a drilled, wired, vented assembly. The completed unit needs its own sealing test."
+    ]
+  }
+}

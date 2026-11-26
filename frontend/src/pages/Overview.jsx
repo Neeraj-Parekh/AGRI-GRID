@@ -12,7 +12,7 @@ function Kpi({ icon, bg, title, value, ctx, delta, bad }){
   return <div className="card kpi"><div className="kpi-ic" style={{background:bg}}>{icon}</div><div><b>{value}</b><small>{title}</small><span className="ctx">{ctx}</span></div><span className={`delta ${bad?'down-bad':'up'}`}>{delta}</span></div>;
 }
 export default function Overview(){
-  const [layer,setLayer]=useState('water');
+  const [layer,setLayer]=useState('satellite');
   const [sel,setSel]=useState('AGRI-001');
   const { fields, nodes, isLive } = useLiveData();
   const KPIS = getKpis(fields);
@@ -32,8 +32,8 @@ export default function Overview(){
     </div>
     <div className="layout-hero">
       <div className="card">
-        <div className="field-head"><div><b style={{fontSize:16}}>Field Map</b><br/><small style={{color:'#65716B'}}>{CLUSTER.name} • {fields.length} fields — click a field to explore</small></div>
-          <div className="map-tools" style={{position:'static',marginLeft:'auto'}}>{['map','satellite','ndvi','water'].map(l=><button key={l} className={layer===l?'on':''} onClick={()=>setLayer(l)}>{l==='map'?'Map':l==='satellite'?'Satellite':l==='ndvi'?'NDVI':'Water State'}</button>)}</div></div>
+        <div className="field-head"><div><b style={{fontSize:16}}>Field Map</b><br/><small style={{color:'#65716B'}}>{CLUSTER.name} • {fields.length} fields — satellite-first, click a field to explore</small></div>
+          <div className="map-tools" style={{position:'static',marginLeft:'auto'}}>{['satellite','map','ndvi','water'].map(l=><button key={l} className={layer===l?'on':''} onClick={()=>setLayer(l)}>{l==='map'?'Street':l==='satellite'?'Satellite':l==='ndvi'?'NDVI':'Water State'}</button>)}</div></div>
         <div style={{marginTop:10}}><FieldMap layer={layer} selected={sel} onSelect={setSel} nodesOverride={nodes}/></div>
         {layer==='water'&&<small style={{display:'block',marginTop:8,color:'#65716B'}}>IDW (p=2) surface computed from {selNodes.length} node readings — not a flat fill</small>}
       </div>

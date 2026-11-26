@@ -1,5 +1,13 @@
 # AGRI-GRID website — run guide
 
+## Round 2 film
+
+The PCCOE IGC 2026 Round 2 submission film is published here:
+https://youtu.be/Vq8EUuduF-A — 7:11, Unlisted. It covers the ground probe, the
+Sentinel-1 SAR model, the dashboard and the three-layer system. The Probe
+Explorer chapters it shows are the `/probe?record=1` build committed under
+`websites/2026-11-08-probe-explorer/`.
+
 ## Deployed on this laptop (8 Nov 2026)
 
 Three sites are already built and served; `agri-sites/start-all.sh` starts them and the

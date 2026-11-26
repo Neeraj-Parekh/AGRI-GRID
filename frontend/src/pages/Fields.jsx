@@ -1,6 +1,14 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLiveData } from '../context/ModeContext.jsx';
+
+const B = import.meta.env.BASE_URL;
+const REF = [
+  { file: 'paddy-aerial.jpg', cap: 'Aerial paddy landscape — the terrain class AGRI-GRID monitors.' },
+  { file: 'paddy-field-hero.jpg', cap: 'Irrigated paddy parcel — bund-delimited field shape.' },
+  { file: 'paddy-terrace.jpg', cap: 'Terraced paddy — water held by level bunds.' },
+];
+
 export default function Fields(){
   const [q,setQ]=useState(''); const [crop,setCrop]=useState('all'); const [st,setSt]=useState('all');
   const { fields, isLive } = useLiveData();
@@ -22,5 +30,14 @@ export default function Fields(){
     <div className="card"><table className="tbl"><thead><tr><th>Field</th><th>Crop</th><th>Area</th><th>Status</th><th>Nodes</th><th>Water</th><th>AWD</th><th>Updated</th><th></th></tr></thead><tbody>
   {rows.map(f=><tr key={f.id}><td><b>{f.id}</b></td><td>{f.crop}</td><td>{f.area} ha</td><td><span className={`badge ${f.state==='alert'?'b-alert':f.state==='watch'?'b-watch':'b-active'}`}>{f.state}</span></td><td>{f.nodes}</td><td><b>{f.water} cm</b></td><td>{f.awd}</td><td style={{color:'var(--muted)',fontSize:13}}>{f.updated}</td><td><Link className="btn ghost" to={`/fields/${f.id}`}>Open →</Link></td></tr>)}
   </tbody></table>{rows.length===0&&<p style={{color:'var(--muted)',padding:'20px 0'}}>No fields match. Try clearing filters.</p>}</div>
+
+  <div className="card" style={{marginTop:16}}>
+    <b style={{fontSize:16}}>What AGRI-GRID is looking at</b>
+    <p style={{fontSize:13.5,color:'var(--muted)',marginTop:4}}>Reference photography of paddy terrain — the field/zone geometry the node grid and satellite masks are built around. Not imagery of the demo cluster.</p>
+    <div className="ref-grid">
+      {REF.map(r => (<figure key={r.file}><img src={`${B}imagery/${r.file}`} alt={r.cap} loading="lazy" /><figcaption>{r.cap}</figcaption></figure>))}
+    </div>
+    <p style={{fontSize:11.5,color:'var(--muted)',marginTop:10}}>Photos: Unsplash (Unsplash License). See ATTRIBUTION.md.</p>
+  </div>
   </>);
 }

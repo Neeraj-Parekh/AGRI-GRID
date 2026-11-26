@@ -1,0 +1,231 @@
+{
+  "$comment": [
+    "Web part -> contract path bindings, for src/three/mechanicalContract.js.",
+    "WHY THIS IS JSON AND NOT A TABLE IN THE MODULE. The validator",
+    "(frontend/public/blender/validate_contract.py) has to check the same table the",
+    "viewer uses. Leaving it in JavaScript meant the validator either re-typed it",
+    "-- which is the exact failure this whole contract exists to prevent -- or",
+    "regex-parsed a JS literal, which is brittle and would have to fail loudly to",
+    "be safe. As data, both languages read the one table.",
+    "`map` renames a contract key onto the part's own dims key; `extra` copies a",
+    "contract key through without overwriting a dims key; `added`/`removed`",
+    "record keys the contract has and the registry never did, or vice versa."
+  ],
+  "bindings": [
+    {
+      "part": "enclosure",
+      "path": "revisions.{rev}.enclosure",
+      "label": "IP65 box",
+      "map": {
+        "w": "w",
+        "h": "h",
+        "d": "d"
+      },
+      "extra": {
+        "wall": "wall",
+        "lidHeight": "lidHeight",
+        "lidOverhang": "lidOverhang",
+        "glandCount": "glandCount",
+        "glandDia": "glandDia",
+        "bossDia": "bossDia"
+      }
+    },
+    {
+      "part": "stillTube",
+      "path": "revisions.{rev}.stillingTube",
+      "label": "stilling tube",
+      "map": {
+        "d": "od",
+        "l": "length",
+        "t": "wall"
+      },
+      "extra": {
+        "headClearance": "headClearance",
+        "collarHeight": "collarHeight",
+        "earBoltDia": "earBoltDia"
+      }
+    },
+    {
+      "part": "cell",
+      "path": "topology.cell18650",
+      "label": "18650",
+      "map": {
+        "d": "d",
+        "l": "l"
+      },
+      "extra": {
+        "gap": "gap",
+        "count": "count"
+      }
+    },
+    {
+      "part": "jsn",
+      "path": "topology.jsn",
+      "label": "JSN-SR04T",
+      "map": {
+        "headD": "headDia",
+        "headL": "headH",
+        "cableL": "cableL",
+        "cableD": "cableDia",
+        "moduleW": "moduleW",
+        "moduleH": "moduleH",
+        "moduleD": "moduleD"
+      },
+      "extra": {
+        "beamDeg": "beamDeg",
+        "freqKHz": "freqKHz"
+      }
+    },
+    {
+      "part": "ds18b20",
+      "path": "topology.ds18b20",
+      "label": "DS18B20",
+      "map": {
+        "probeD": "probeDia",
+        "probeL": "probeL",
+        "cableL": "cableL",
+        "cableD": "cableDia"
+      }
+    },
+    {
+      "part": "soil",
+      "path": "topology.soilSensor",
+      "label": "soil sensor",
+      "map": {
+        "bodyW": "bodyW",
+        "bodyH": "bodyH",
+        "bodyD": "bodyD",
+        "tineL": "tineL",
+        "tineDia": "tineDia",
+        "pitch": "tinePitch"
+      },
+      "extra": {
+        "tineCount": "tineCount",
+        "tineDepth": "tineDepth",
+        "bracketArm": "bracketArm"
+      },
+      "added": [
+        "bodyW",
+        "bodyH",
+        "bodyD",
+        "tineDia",
+        "pitch"
+      ],
+      "removed": [
+        "tineW",
+        "tineT",
+        "gap"
+      ],
+      "note": "The v1.2 fork board is gone: the spec sheet's Sensor Mounting panel shows a sealed body on three tines, so bodyW/bodyH/bodyD have no counterpart in the old registry and only the tine length overlaps. SoilMoisture.jsx still draws the fork, because the sheet's sensor is a part we do not have a CAD source for; this binding therefore states the size the Blender node draws, not the size the web component was authored against."
+    },
+    {
+      "part": "solar",
+      "path": "topology.solarPanel",
+      "label": "solar panel",
+      "map": {
+        "w": "w",
+        "h": "h",
+        "d": "d"
+      },
+      "extra": {
+        "tiltDeg": "tiltDeg",
+        "frame": "frame",
+        "pivotX": "pivotX"
+      }
+    },
+    {
+      "part": "solar",
+      "path": "topology.solarMount",
+      "label": "solar mount",
+      "map": {
+        "bracketW": "plateW",
+        "bracketH": "plateH"
+      },
+      "extra": {
+        "bracketT": "plateThick",
+        "pivotBoltDia": "pivotBoltDia"
+      },
+      "note": "The bracket is a SEPARATE contract block from the panel, because the panel is a purchased part and the mount is one we own. Binding both to one path threw on plateW the moment the two were described in the vocabulary each deserves."
+    },
+    {
+      "part": "heltecBoard",
+      "path": "topology.pcb",
+      "label": "carrier + module",
+      "map": {
+        "w": "boardW",
+        "h": "boardH"
+      },
+      "note": "boardW/boardH are the Heltec MODULE's outline (50.2 x 25.5). The contract's w/h/t for the same block are the CARRIER the module is soldered to. The registry's heltecBoard part is the module, so it binds to the module pair and not to the carrier."
+    },
+    {
+      "part": "antenna",
+      "path": "topology.antenna",
+      "label": "SMA whip",
+      "map": {
+        "d": "whipDia",
+        "l": "whipL"
+      },
+      "extra": {
+        "baseDia": "baseDia",
+        "baseH": "baseH"
+      }
+    },
+    {
+      "part": "oled",
+      "path": "topology.oled",
+      "label": "OLED",
+      "map": {
+        "w": "moduleW",
+        "h": "moduleH",
+        "d": "moduleD",
+        "glassW": "glassW",
+        "glassH": "glassH"
+      }
+    },
+    {
+      "part": "headerPins",
+      "path": "topology.header",
+      "label": "2x18 header",
+      "map": {
+        "w": "pitch",
+        "h": "pinH",
+        "d": "pitch",
+        "stripLength": "stripLength"
+      },
+      "extra": {
+        "pinsPerRow": "pinsPerRow",
+        "rows": "rows"
+      }
+    },
+    {
+      "part": "sx1262Can",
+      "path": "topology.radioModule",
+      "label": "SX1262 can",
+      "map": {
+        "w": "canW",
+        "h": "canH",
+        "d": "canD"
+      }
+    },
+    {
+      "part": "shield",
+      "path": "topology.shield",
+      "label": "18650 battery shield",
+      "map": {
+        "w": "w",
+        "h": "h",
+        "d": "d"
+      }
+    },
+    {
+      "part": "usbC",
+      "path": "topology.usb",
+      "label": "USB-C connector",
+      "map": {
+        "w": "w",
+        "h": "h",
+        "d": "d"
+      }
+    }
+  ]
+}

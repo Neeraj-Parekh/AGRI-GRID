@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
-  "run_id": "run-mrkotcuu",
-  "created_at": "2026-07-14T13:28:57.173Z",
-  "updated_at": "2026-07-14T13:49:21.066Z",
-  "status": "completed",
+  "run_id": "run-muk0xvzn",
+  "created_at": "2026-09-27T16:19:44.816Z",
+  "updated_at": "2026-09-28T21:24:06.010Z",
+  "status": "running",
   "mode": "foreground",
   "operating_mode": "continuous",
-  "goal": "Download and organize all real-world data for AGRI-GRID: AWD research papers, methane emission papers, India government reports, Agri Stack documentation, carbon credit market data, LoRa technical specs, agriculture statistics, and hackathon references. Store in documentation/ subfolder with metadata.",
+  "goal": "Round 2: make AGRI-GRID a real physical-to-digital paddy prototype. Nodes must send identified, acknowledged telemetry packets (seq/crc/retries/store-and-forward) that the backend derives anomaly, peer-deviation and evidence from, and the hardware package must keep every unmeasured claim marked. No fabricated measurements.",
   "scope": "current repository",
   "metric": {
-    "name": "doc_score",
+    "name": "round2_score",
     "direction": "higher"
   },
-  "verify": "python3 score_docs.py documentation",
-  "guard": "python3 guard_docs.py documentation",
+  "verify": "python3 score_round2.py",
+  "guard": "python3 guard_round2.py",
   "label_requirements": {
     "keep": [],
     "stop": []
@@ -23,8 +23,8 @@
     "state": "/mnt/20265E15265DEC72/study/CODE/HACKATHON/temp/.autoresearch/state.json"
   },
   "stats": {
-    "total_iterations": 2,
-    "kept": 2,
+    "total_iterations": 4,
+    "kept": 4,
     "discarded": 0,
     "needs_human": 0,
     "consecutive_discards": 0,
@@ -35,12 +35,12 @@
     "stop_requested": false,
     "needs_human": false,
     "background_active": false,
-    "stop_ready": false
+    "stop_ready": true
   },
   "subagent_pool": {
     "kind": "autoresearch_subagent_pool",
     "version": 1,
-    "pool_key": "autoresearch-pool-mrkotcuu-0",
+    "pool_key": "autoresearch-pool-muk0xvzn-0",
     "role_limit": 6,
     "standing_pool": true,
     "reuse_across_iterations": true,
@@ -59,7 +59,7 @@
       "during_setup": true,
       "during_iterations": true,
       "during_resume": true,
-      "reason": "Goal needs Research Tracker coverage."
+      "reason": "Broader work benefits from full standing pool."
     },
     "handoff_contract": [
       "Only the orchestrator records iterations or mutates state.",
@@ -71,7 +71,7 @@
       "Summarize the latest kept or discarded iteration before asking the pool for more work.",
       "Reuse current role ownership unless drift or repeated discards force a reset."
     ],
-    "goal": "Download and organize all real-world data for AGRI-GRID: AWD research papers, methane emission papers, India government reports, Agri Stack documentation, carbon credit market data, LoRa technical specs, agriculture statistics, and hackathon references. Store in documentation/ subfolder with metadata.",
+    "goal": "Round 2: make AGRI-GRID a real physical-to-digital paddy prototype. Nodes must send identified, acknowledged telemetry packets (seq/crc/retries/store-and-forward) that the backend derives anomaly, peer-deviation and evidence from, and the hardware package must keep every unmeasured claim marked. No fabricated measurements.",
     "scope": "current repository",
     "mode": "foreground",
     "roles": [
@@ -80,45 +80,38 @@
         "name": "Orchestrator",
         "focus": "Keep the goal, scope, and mode aligned; route work and merge results.",
         "active_by_default": true,
-        "handoff_prompt": "You are the Orchestrator. Focus: Keep the goal, scope, and mode aligned; route work and merge results. Goal: Download and organize all real-world data for AGRI-GRID: AWD research papers, methane emission papers, India government reports, Agri Stack documentation, carbon credit market data, LoRa technical specs, agriculture statistics, and hackathon references. Store in documentation/ subfolder with metadata.. Scope: current repository. Mode: foreground. Do not mutate autoresearch state. Return evidence and one next-step recommendation."
+        "handoff_prompt": "You are the Orchestrator. Focus: Keep the goal, scope, and mode aligned; route work and merge results. Goal: Round 2: make AGRI-GRID a real physical-to-digital paddy prototype. Nodes must send identified, acknowledged telemetry packets (seq/crc/retries/store-and-forward) that the backend derives anomaly, peer-deviation and evidence from, and the hardware package must keep every unmeasured claim marked. No fabricated measurements.. Scope: current repository. Mode: foreground. Do not mutate autoresearch state. Return evidence and one next-step recommendation."
       },
       {
         "id": "scout",
         "name": "Scout",
         "focus": "Locate relevant files, docs, commands, and prior context in the repo.",
         "active_by_default": true,
-        "handoff_prompt": "You are the Scout. Focus: Locate relevant files, docs, commands, and prior context in the repo. Goal: Download and organize all real-world data for AGRI-GRID: AWD research papers, methane emission papers, India government reports, Agri Stack documentation, carbon credit market data, LoRa technical specs, agriculture statistics, and hackathon references. Store in documentation/ subfolder with metadata.. Scope: current repository. Mode: foreground. Do not mutate autoresearch state. Return evidence and one next-step recommendation."
+        "handoff_prompt": "You are the Scout. Focus: Locate relevant files, docs, commands, and prior context in the repo. Goal: Round 2: make AGRI-GRID a real physical-to-digital paddy prototype. Nodes must send identified, acknowledged telemetry packets (seq/crc/retries/store-and-forward) that the backend derives anomaly, peer-deviation and evidence from, and the hardware package must keep every unmeasured claim marked. No fabricated measurements.. Scope: current repository. Mode: foreground. Do not mutate autoresearch state. Return evidence and one next-step recommendation."
       },
       {
         "id": "analyst",
         "name": "Analyst",
         "focus": "Turn evidence into options, tradeoffs, and a clear next-step recommendation.",
         "active_by_default": true,
-        "handoff_prompt": "You are the Analyst. Focus: Turn evidence into options, tradeoffs, and a clear next-step recommendation. Goal: Download and organize all real-world data for AGRI-GRID: AWD research papers, methane emission papers, India government reports, Agri Stack documentation, carbon credit market data, LoRa technical specs, agriculture statistics, and hackathon references. Store in documentation/ subfolder with metadata.. Scope: current repository. Mode: foreground. Do not mutate autoresearch state. Return evidence and one next-step recommendation."
+        "handoff_prompt": "You are the Analyst. Focus: Turn evidence into options, tradeoffs, and a clear next-step recommendation. Goal: Round 2: make AGRI-GRID a real physical-to-digital paddy prototype. Nodes must send identified, acknowledged telemetry packets (seq/crc/retries/store-and-forward) that the backend derives anomaly, peer-deviation and evidence from, and the hardware package must keep every unmeasured claim marked. No fabricated measurements.. Scope: current repository. Mode: foreground. Do not mutate autoresearch state. Return evidence and one next-step recommendation."
       },
       {
         "id": "verifier",
         "name": "Verifier",
         "focus": "Check claims with commands, tests, or log reads before the pool settles.",
         "active_by_default": true,
-        "handoff_prompt": "You are the Verifier. Focus: Check claims with commands, tests, or log reads before the pool settles. Goal: Download and organize all real-world data for AGRI-GRID: AWD research papers, methane emission papers, India government reports, Agri Stack documentation, carbon credit market data, LoRa technical specs, agriculture statistics, and hackathon references. Store in documentation/ subfolder with metadata.. Scope: current repository. Mode: foreground. Do not mutate autoresearch state. Return evidence and one next-step recommendation."
+        "handoff_prompt": "You are the Verifier. Focus: Check claims with commands, tests, or log reads before the pool settles. Goal: Round 2: make AGRI-GRID a real physical-to-digital paddy prototype. Nodes must send identified, acknowledged telemetry packets (seq/crc/retries/store-and-forward) that the backend derives anomaly, peer-deviation and evidence from, and the hardware package must keep every unmeasured claim marked. No fabricated measurements.. Scope: current repository. Mode: foreground. Do not mutate autoresearch state. Return evidence and one next-step recommendation."
       },
       {
         "id": "synthesizer",
         "name": "Synthesizer",
         "focus": "Condense the best evidence into a stable summary the orchestrator can reuse.",
         "active_by_default": true,
-        "handoff_prompt": "You are the Synthesizer. Focus: Condense the best evidence into a stable summary the orchestrator can reuse. Goal: Download and organize all real-world data for AGRI-GRID: AWD research papers, methane emission papers, India government reports, Agri Stack documentation, carbon credit market data, LoRa technical specs, agriculture statistics, and hackathon references. Store in documentation/ subfolder with metadata.. Scope: current repository. Mode: foreground. Do not mutate autoresearch state. Return evidence and one next-step recommendation."
-      },
-      {
-        "id": "research_tracker",
-        "name": "Research Tracker",
-        "focus": "Collect background, comparisons, and scenario coverage for the loop.",
-        "active_by_default": false,
-        "handoff_prompt": "You are the Research Tracker. Focus: Collect background, comparisons, and scenario coverage for the loop. Goal: Download and organize all real-world data for AGRI-GRID: AWD research papers, methane emission papers, India government reports, Agri Stack documentation, carbon credit market data, LoRa technical specs, agriculture statistics, and hackathon references. Store in documentation/ subfolder with metadata.. Scope: current repository. Mode: foreground. Do not mutate autoresearch state. Return evidence and one next-step recommendation."
+        "handoff_prompt": "You are the Synthesizer. Focus: Condense the best evidence into a stable summary the orchestrator can reuse. Goal: Round 2: make AGRI-GRID a real physical-to-digital paddy prototype. Nodes must send identified, acknowledged telemetry packets (seq/crc/retries/store-and-forward) that the backend derives anomaly, peer-deviation and evidence from, and the hardware package must keep every unmeasured claim marked. No fabricated measurements.. Scope: current repository. Mode: foreground. Do not mutate autoresearch state. Return evidence and one next-step recommendation."
       }
     ],
-    "specialization": "research_tracker"
+    "specialization": null
   },
   "continuation_policy": {
     "approval_boundary": "pre_launch",
@@ -132,28 +125,28 @@
   },
   "budget_exhausted": false,
   "lineage": {
-    "id": "exp-run-mrkotcuu",
+    "id": "exp-run-muk0xvzn",
     "parent_id": null,
     "branch": "main",
     "stage": "experiment",
     "agent": "orchestrator"
   },
   "last_iteration": {
-    "iteration": 2,
+    "iteration": 4,
     "decision": "keep",
     "scorer_status": "ok",
-    "metric_value": "100",
-    "change_summary": "Added 7 docs: IRRI India AWD, Punjab/Haryana trials, Gold Standard water credits, National Water Policy, Economic Survey, methane measurement methods",
+    "metric_value": "88",
+    "change_summary": "3D instrument: dimensions.js (89 dims, 67 unknowns), geometry.js (2962 tris, pentagonal sections, stilling well), physics.js (37 SELFTEST, M/Z, catenary), Scene/Instrument/Environment/Overlay/Instrument3D + lazy route. three@0.186.1 + R3F 9.8.1 + drei 10.7.9 + rapier 2.2.0 pinned; react pinned 19.3.0 for R3F peer <19.4. Swarm found 5 defects: fabricated 8.6 MPa with false citation, stale gag suppressing the 274.8 MPa finding, 421.8 mm impossible sag printed bare, null rendered as 0, TRAVEL_TOTAL ignoring FOOT_Y",
     "labels": [
-      "docs,research,data,enrichment"
+      "round2,iteration4,3d,swarm,corrections"
     ],
-    "timestamp": "2026-07-14T13:49:21.014Z",
+    "timestamp": "2026-09-28T21:24:06.010Z",
     "keep_labels_satisfied": true,
     "stop_labels_satisfied": true,
     "missing_keep_labels": [],
     "missing_stop_labels": [],
-    "id": "run-mrkotcuu-iter-2",
-    "parent_id": "run-mrkotcuu-iter-1",
+    "id": "run-muk0xvzn-iter-4",
+    "parent_id": "run-muk0xvzn-iter-3",
     "branch": "main",
     "stage": "improve",
     "agent": "orchestrator"
@@ -161,24 +154,46 @@
   "iteration_log": [
     {
       "iteration": 1,
-      "timestamp": "2026-07-14T13:43:17.471Z",
+      "timestamp": "2026-09-27T16:23:06.666Z",
       "stage": "improve",
       "decision": "keep",
       "metric_value": "100",
-      "change_summary": "51 docs across 8 categories: AWD(5), methane(5), govt(6), ag-stats(5), agri-stack(4), carbon(4), lora(7), hackathon(6)",
+      "change_summary": "Round 2: packet identity (seq/crc/retries/forwarded/ack/dedupe), burst-replay guard, computed detect/infer/evidence, /live page, hardware package with contradictions+unknowns+FMEA, verify_round2.py 47 checks",
       "labels": [
-        "docs,research,data"
+        "round2,backend,hardware,frontend,honesty"
       ]
     },
     {
       "iteration": 2,
-      "timestamp": "2026-07-14T13:49:21.014Z",
+      "timestamp": "2026-09-27T17:41:11.089Z",
       "stage": "improve",
       "decision": "keep",
-      "metric_value": "100",
-      "change_summary": "Added 7 docs: IRRI India AWD, Punjab/Haryana trials, Gold Standard water credits, National Water Policy, Economic Survey, methane measurement methods",
+      "metric_value": "76",
+      "change_summary": "Adversarial external research (18 failure classes); market survey ~45 products/8 categories; India sourcing + CAD comparison; corrected energy budget (1000x unit error); regulatory overturned (Table II 500mW e.r.p. not Table I); 20-item design decision log; 15-item unknown register; 12-domain scorecard (overall 48/100); new non-saturating scorer 76/100 with 15 pts locked behind physical tests",
       "labels": [
-        "docs,research,data,enrichment"
+        "round2,iteration2,corrections,research,metric-redesign"
+      ]
+    },
+    {
+      "iteration": 3,
+      "timestamp": "2026-09-28T17:56:30.766Z",
+      "stage": "improve",
+      "decision": "keep",
+      "metric_value": "88",
+      "change_summary": "Brief section 3 RESEARCH COVERAGE MATRIX created (106 question rows, 10 cols, 7-status vocab, 0 illegal); dimension master table across A-Q taxonomy + 35 added categories with 5-envelope rule and section-44 traceability (45/150 rows derived-or-frozen); India sourcing + L1/L2/L3 BOM + CAD comparison + 10 market lessons written down; scorer v3 re-pointed at method compliance with penalties not caps, negative-tested 5 ways",
+      "labels": [
+        "round2,iteration3,method-compliance,coverage-matrix,dimensions"
+      ]
+    },
+    {
+      "iteration": 4,
+      "timestamp": "2026-09-28T21:24:06.010Z",
+      "stage": "improve",
+      "decision": "keep",
+      "metric_value": "88",
+      "change_summary": "3D instrument: dimensions.js (89 dims, 67 unknowns), geometry.js (2962 tris, pentagonal sections, stilling well), physics.js (37 SELFTEST, M/Z, catenary), Scene/Instrument/Environment/Overlay/Instrument3D + lazy route. three@0.186.1 + R3F 9.8.1 + drei 10.7.9 + rapier 2.2.0 pinned; react pinned 19.3.0 for R3F peer <19.4. Swarm found 5 defects: fabricated 8.6 MPa with false citation, stale gag suppressing the 274.8 MPa finding, 421.8 mm impossible sag printed bare, null rendered as 0, TRAVEL_TOTAL ignoring FOOT_Y",
+      "labels": [
+        "round2,iteration4,3d,swarm,corrections"
       ]
     }
   ]

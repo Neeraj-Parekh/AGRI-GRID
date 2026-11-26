@@ -127,6 +127,31 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .chip.normal{border-color:#BFE3C9;background:#F0F9F2}
 .chip.watch{border-color:#EAD9A8;background:#FFFBF0}
 .chip.alert{border-color:#F5C4BC;background:#FFF5F3}
+/* ── Hardware gallery ── */
+.hw-hero{display:grid;grid-template-columns:1fr 1fr;min-height:320px}
+.hw-hero-copy{background:linear-gradient(135deg,#073B2A,#0B2E22);color:#fff;padding:36px 40px;display:flex;flex-direction:column;justify-content:center}
+.hw-eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#9DBDB0;font-weight:700;margin-bottom:10px}
+.hw-hero-copy h2{font-size:32px;font-weight:800;letter-spacing:-.5px;line-height:1.15;margin:0 0 12px}
+.hw-hero-copy p{color:#C8DDD0;font-size:15.5px;line-height:1.6;margin:0;max-width:440px}
+.hw-stats{display:flex;gap:24px;margin-top:22px;flex-wrap:wrap}
+.hw-stats b{display:block;font-size:26px;font-weight:800;color:#79C95B;letter-spacing:-.5px}
+.hw-stats span{font-size:12px;color:#9DBDB0}
+.hw-hero-img{background:#0B2E22;overflow:hidden}
+.hw-hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+.hw-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.hw-shot{margin:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.hw-shot img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#EEF1EC}
+.hw-shot figcaption{padding:12px 16px 14px}
+.hw-shot b{display:block;font-size:14px;font-weight:700}
+.hw-shot span{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+.pipe-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.pipe-grid figure{margin:0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#FBFCFA}
+.pipe-grid img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.pipe-grid figcaption{font-size:12.5px;color:var(--muted);padding:9px 12px}
+.ref-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+.ref-grid figure{margin:0;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.ref-grid img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.ref-grid figcaption{font-size:12px;color:var(--muted);padding:9px 12px}
 /* ── Footer ── */
 .footer-note{margin:32px 0 8px;color:var(--muted);font-size:12.5px;text-align:center}
 /* ── Misc ── */
@@ -152,15 +177,39 @@ pre.code{background:var(--forest);color:#D9EBDD;padding:16px 18px;border-radius:
 @media(max-width:1080px){
   .grid-kpi{grid-template-columns:1fr 1fr}
   .layout-2,.layout-3,.layout-hero,.hw-grid,.evi-grid{grid-template-columns:1fr}
+  .hw-hero{grid-template-columns:1fr}
+  .hw-hero-img{height:260px}
+  .hw-gallery,.ref-grid{grid-template-columns:1fr 1fr}
   .sidebar{display:none}
   .page-title{font-size:28px}
   .content{padding:24px}
 }
+
+/* --- Live Wire (Round 2: packet identity, link health, computed evidence) --- */
+.muted-inline{color:var(--muted);font-weight:400;font-size:13px}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
+.wire-table td{white-space:nowrap}
+.wire-table tr.fwd td{background:#FFF9EC}
+.wire-table tr.fwd .badge{margin-left:6px}
+.wire-link{border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#FBFCFA}
+.wire-link-top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.wire-link-grid{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.wire-verdict{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.wire-strong{font-size:17px;font-weight:800;letter-spacing:-.3px;color:var(--dark);text-transform:capitalize}
+.evi-list{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.evi-item{border-bottom:1px dashed var(--border);padding-bottom:8px}
+.evi-item:last-child{border-bottom:0;padding-bottom:0}
+.evi-item .page-sub{margin:2px 0 0;font-size:13px}
+@media(max-width:640px){.wire-verdict{grid-template-columns:1fr}}
+
 @media(max-width:640px){
   .content{padding:16px}
   .grid-kpi{grid-template-columns:1fr}
   .kpi b{font-size:24px}
   .tele3{grid-template-columns:1fr}
+  .hw-gallery,.ref-grid,.pipe-grid{grid-template-columns:1fr}
+  .hw-hero-copy{padding:26px 22px}
+  .hw-hero-copy h2{font-size:25px}
   .topbar{gap:12px;padding:0 16px;flex-wrap:wrap;height:auto;min-height:56px}
   .topbar nav{display:flex;gap:4px;overflow-x:auto;max-width:100%;padding-bottom:0}
   .topbar nav a{height:48px;font-size:13px;white-space:nowrap;padding:0 10px}
@@ -176,3 +225,210 @@ pre.code{background:var(--forest);color:#D9EBDD;padding:16px 18px;border-radius:
 }
 :focus-visible{outline:3px solid var(--soft);outline-offset:2px}
 ::selection{background:rgba(47,125,70,.2)}
+
+/* ── Interactive 3D instrument (/instrument) ───────────────────────────────
+   Round 2. Every colour below is either a :root token or a shade already used
+   earlier in this file. No new colour is introduced, and the provenance chips
+   reuse the existing .b-* badges so a DIRECT SOURCE row and a PROTOTYPE
+   ASSUMPTION row look identical to how they look on every other page. */
+.i3d{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:16px;margin-bottom:16px;align-items:start}
+.i3d-col{min-width:0}
+.i3d-stage{position:relative;height:560px;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:linear-gradient(180deg,#DFE8DD,#EEF1EC)}
+.i3d-stage canvas{display:block;touch-action:none}
+/* Suspense fallback -- themed like .card so the lazy chunk does not flash white */
+.i3d-fallback{height:560px;border-radius:12px;border:1px solid var(--border);background:linear-gradient(160deg,#073B2A,#0B2E22);color:#EAF3EC;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px}
+.i3d-fallback b{font-size:15px;color:#fff}
+.i3d-fallback small{color:#9DBDB0;font-size:12.5px;max-width:340px;line-height:1.5}
+.i3d-fallback .bar{width:190px;height:4px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.i3d-fallback .bar div{height:100%;width:38%;background:var(--accent);border-radius:99px;animation:i3d-slide 1.15s ease-in-out infinite}
+@keyframes i3d-slide{0%{transform:translateX(-110%)}100%{transform:translateX(320%)}}
+/* The label layer: real DOM chips pinned to projected 3D anchors. */
+.i3d-hud{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+/* Chips start unparked at the top-left corner until the first projection frame
+   places them, so .tag is left-aligned by default and the driver sets the
+   centering transform once it knows where the anchor actually is. */
+.tag{position:absolute;top:0;left:0;pointer-events:auto;display:flex;position:absolute;align-items:center;gap:5px;transform:translate3d(0,0,0);background:rgba(7,59,42,.9);color:#EAF3EC;border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:2px 7px;font-size:11px;line-height:1.5;white-space:nowrap;backdrop-filter:blur(4px);cursor:help;will-change:transform}
+/* The provenance swatch. The colour is the existing badge palette; the full tag
+   name and the master-table note are in the title tooltip and in the DOM table
+   below the canvas, so the chip only has to carry the hue. */
+.tag .swatch{width:7px;height:7px;border-radius:2px;flex-shrink:0}
+.tag.d0 .swatch{background:var(--accent)}
+.tag.d1 .swatch{background:var(--soft)}
+.tag.d2 .swatch{background:var(--amber)}
+.tag.d3 .swatch{background:#C8CDF5}   /* the .b-proto badge border */
+.tag b{font-weight:700;color:#fff}
+.tag em{font-style:normal;color:#9DBDB0;font-variant-numeric:tabular-nums}
+.tag .unk{font-weight:800;font-size:9.5px;letter-spacing:.04em;color:#FFD98A}
+.tag.unknown{padding-left:11px}
+.tag.unknown{border-color:var(--amber);box-shadow:inset 0 0 0 1px rgba(217,154,37,.45)}
+.tag.unknown::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:6px 0 0 6px;
+  background:repeating-linear-gradient(135deg,var(--amber) 0 3px,#8a5d00 3px 6px)}
+.tag.crit{border-color:var(--red)}
+.tag.crit b{color:#FFD3CB}
+/* Stress legend */
+.legend-stress{position:absolute;left:10px;top:10px;background:rgba(7,59,42,.88);color:#EAF3EC;border-radius:10px;padding:10px 12px;font-size:11.5px;backdrop-filter:blur(6px);pointer-events:auto;max-width:216px}
+.legend-stress b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#9DBDB0;margin-bottom:6px}
+.legend-stress .row{display:flex;align-items:flex-start;gap:7px;padding:2px 0}
+.legend-stress i{width:11px;height:11px;border-radius:3px;flex-shrink:0;margin-top:2px}
+.legend-stress span{color:#C8DDD0;font-variant-numeric:tabular-nums}
+.legend-stress .now{margin-top:7px;padding-top:7px;border-top:1px solid rgba(255,255,255,.14);color:#fff;font-weight:700}
+/* Controls */
+.ctl{display:flex;flex-direction:column;gap:13px}
+.ctl-row{display:flex;flex-direction:column;gap:5px}
+.ctl-head{display:flex;align-items:baseline;gap:8px;font-size:12.5px}
+.ctl-head b{font-weight:700;color:var(--dark);font-size:13px}
+.ctl-head .v{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums;color:var(--text)}
+.ctl-head .v em{font-style:normal;color:var(--muted);font-weight:500;font-size:11.5px}
+.ctl-note{font-size:11px;color:var(--muted);line-height:1.45}
+input.slider{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;cursor:pointer;margin:0}
+input.slider::-webkit-slider-runnable-track{height:5px;border-radius:99px;background:#E4E7E0;border:1px solid var(--border)}
+input.slider::-moz-range-track{height:5px;border-radius:99px;background:#E4E7E0;border:1px solid var(--border)}
+input.slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:17px;height:17px;border-radius:50%;background:var(--green);border:2.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.28);margin-top:-7px}
+input.slider::-moz-range-thumb{width:17px;height:17px;border-radius:50%;background:var(--green);border:2.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.28)}
+input.slider:disabled{opacity:.45;cursor:not-allowed}
+.ctl-toggles{display:flex;gap:8px;flex-wrap:wrap}
+.tgl{display:flex;align-items:center;gap:6px;padding:8px 13px;border-radius:10px;border:1.5px solid var(--border);background:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font);color:var(--text);transition:background .15s,border-color .15s}
+.tgl:hover{background:#F5F6F1}
+.tgl[aria-pressed="true"]{background:#F0F9F2;border-color:var(--green);color:var(--dark)}
+.tgl.danger[aria-pressed="true"]{background:#FDE8E4;border-color:var(--red);color:#8f2b1f}
+.tgl:focus-visible{outline:3px solid var(--soft);outline-offset:2px}
+/* Safety banner */
+.i3d-warn{background:#FDE8E4;border:1.5px solid #F5C4BC;color:#8f2b1f;border-radius:12px;padding:13px 16px;font-size:13.5px;line-height:1.5;display:flex;gap:11px;align-items:flex-start;margin-bottom:16px}
+.i3d-warn b{font-weight:800}
+/* UNKNOWN rendering -- a missing number must never look like a quiet zero */
+.unknown-v{display:inline-flex;align-items:center;gap:5px;background:repeating-linear-gradient(135deg,#FFF3D6 0 6px,#FFFBF0 6px 12px);border:1px dashed var(--amber);color:#7a5a00;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:700}
+.unknown-v em{font-style:normal;font-weight:500;font-size:11px}
+/* Readout table */
+.ro td{vertical-align:top}
+.ro .lab{color:var(--muted);white-space:nowrap}
+.ro .num{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ro .why{font-size:11.5px;color:var(--muted);line-height:1.45;padding-top:2px}
+.ro tr.gap td{border-bottom:2px solid var(--border)}
+.chain-step{display:flex;align-items:center;gap:8px}
+.chain-ix{width:19px;height:19px;border-radius:50%;background:var(--dark);color:#fff;font-size:10.5px;font-weight:800;display:grid;place-items:center;flex-shrink:0}
+.tele-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.tele-pkt{border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:#FBFCFA}
+.tele-pkt .hdr{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.tele-pkt b{font-size:13px}
+.tele-pkt .row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tele-pkt .row b{font-size:12.5px;color:var(--text)}
+.flag{border-left:3px solid var(--amber);background:#FFFBF0;padding:10px 13px;border-radius:0 10px 10px 0;font-size:12.5px;line-height:1.5;color:#6b4e00;margin:10px 0}
+.flag.ok{border-left-color:var(--green);background:#F0F9F2;color:var(--dark)}
+@media(max-width:1080px){.i3d{grid-template-columns:1fr}.i3d-stage,.i3d-fallback{height:440px}}
+@media(max-width:640px){
+  .i3d-stage,.i3d-fallback{height:360px}
+  .tele-strip{grid-template-columns:1fr}
+  .tag{font-size:10.5px;padding:3px 6px}
+  .legend-stress{font-size:10.5px;max-width:168px;right:6px;top:6px}
+}
+@media(prefers-reduced-motion:reduce){
+  .i3d-fallback .bar div{animation:none;width:100%}
+}
+
+/* ── Interactive 3D hardware model (/hardware) ─────────────────────────────
+   Round 3. Colours are :root tokens or shades already used above; the label
+   chips reuse .tgl and the .i3d-fallback treatment so the lazy three.js chunk
+   never flashes white and never introduces a new palette. Every label chip is a
+   real <button>, so it is keyboard-focusable and screen-reader reachable. */
+
+.hw3d{display:flex;flex-direction:column;gap:10px}
+.hw3d-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:10px;flex-wrap:wrap}
+.hw3d-toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.hw3d-toolbar .tgl{font-size:12.5px;padding:5px 11px;border-radius:999px}
+.hw3d-toolbar .tgl.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.hw3d-toolbar .tgl[aria-pressed="true"]{background:#E8F6EC;border-color:#BFE3C9;color:var(--dark);font-weight:700}
+.hw3d-toolbar .tgl:disabled{opacity:.55;cursor:not-allowed}
+.hw3d-sep{width:1px;height:22px;background:var(--border);margin:0 4px}
+.hw3d-inline{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.hw3d-inline input{width:130px}
+.hw3d-inline b{font-variant-numeric:tabular-nums;min-width:38px;color:var(--text)}
+.hw3d-stage{height:620px}
+.hw3d-caption{margin:0;padding:8px 10px 0;font-size:12px;color:var(--muted);line-height:1.5}
+.hw3d-caption b{color:var(--text)}
+
+/* swatch used in the BOM and GPIO tables */
+.hw-sw{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid rgba(0,0,0,.18);vertical-align:-2px;margin-right:6px}
+
+/* The label layer: real DOM chips pinned to projected 3D anchors by
+   ProductViewer.jsx's ProjectionDriver. The layer itself never takes pointer
+   events, so the canvas stays orbitable underneath; the chip inside does. */
+.hw-chip-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.hw-chip{position:absolute;top:0;left:0;will-change:transform}
+.hw-chip.behind{display:none}
+.hw-chip>*{pointer-events:auto}
+
+/* A projected part label, and a projected grid / flow chip, share the chip
+   surface: dark translucent, real DOM text, focusable. */
+.hw-label,.grid-node,.grid-cloud,.flow-card,.grid-link,.grid-scale,.grid-demo{
+  display:block;font-family:var(--font);text-align:left;cursor:pointer;
+  background:rgba(7,59,42,.92);color:#EAF3EC;border:1px solid rgba(255,255,255,.22);
+  border-radius:7px;padding:4px 9px;font-size:11.5px;line-height:1.45;
+  backdrop-filter:blur(4px);
+}
+.hw-label{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.hw-label b{font-weight:700;color:#fff}
+.hw-label em{font-style:normal;color:#9DBDB0;font-variant-numeric:tabular-nums}
+.hw-label .hw-tier{font-size:9px;font-weight:800;letter-spacing:.04em;padding:1px 5px;border-radius:99px;background:rgba(255,255,255,.14)}
+.hw-label.t1 .hw-tier{background:rgba(121,201,91,.28)}
+.hw-label.t2 .hw-tier{background:rgba(111,182,217,.28)}
+.hw-label.t3 .hw-tier{background:rgba(217,154,37,.3)}
+.hw-label{pointer-events:auto;display:flex;align-items:center;gap:6px;background:rgba(7,59,42,.92);color:#EAF3EC;border:1px solid rgba(255,255,255,.22);border-radius:7px;padding:4px 9px;font-size:11.5px;line-height:1.45;white-space:nowrap;cursor:pointer;backdrop-filter:blur(4px);font-family:var(--font)}
+.hw-label b{color:#fff;font-weight:700}
+.hw-label em{font-style:normal;color:#9DBDB0;font-variant-numeric:tabular-nums}
+.hw-label .hw-tier{font-size:9px;font-weight:800;letter-spacing:.04em;padding:1px 5px;border-radius:99px;background:rgba(255,255,255,.14)}
+.hw-label.t1 .hw-tier{background:rgba(121,201,91,.28)}
+.hw-label.t2 .hw-tier{background:rgba(111,182,217,.28)}
+.hw-label.t3 .hw-tier{background:rgba(217,154,37,.3)}
+
+/* grid topology labels */
+.grid-node{pointer-events:auto;display:flex;flex-direction:column;gap:1px;background:rgba(7,59,42,.92);color:#EAF3EC;border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:6px 10px;font-size:11.5px;text-align:left;cursor:pointer;font-family:var(--font)}
+.grid-node b{color:#fff;font-size:12.5px}
+.grid-node span{color:#9DBDB0}
+.grid-node em{font-style:normal;color:var(--accent);font-variant-numeric:tabular-nums}
+.grid-node i{font-style:normal;color:#FFD98A;font-size:10.5px}
+.grid-node .grid-flag{margin-top:3px;font-size:10px;font-weight:800;letter-spacing:.03em;color:#FFD98A}
+.grid-node.emph{border-color:var(--amber);box-shadow:0 0 0 1px rgba(217,154,37,.5)}
+.grid-link{pointer-events:none;display:inline-block;background:rgba(11,46,34,.86);color:#C8DDD0;border-radius:5px;padding:2px 7px;font-size:10.5px;white-space:nowrap;font-family:var(--font)}
+.grid-cloud{pointer-events:auto;display:flex;flex-direction:column;gap:1px;background:rgba(255,255,255,.95);color:var(--forest);border:1px solid var(--border);border-radius:9px;padding:6px 11px;font-size:11.5px;cursor:pointer;font-family:var(--font)}
+.grid-cloud b{font-size:12.5px}
+.grid-cloud span{color:var(--muted);font-size:10.5px}
+.grid-cloud-item{pointer-events:none;background:rgba(255,255,255,.9);border:1px solid var(--border);border-radius:6px;padding:2px 8px;font-size:10.5px;color:var(--text);white-space:nowrap;font-family:var(--font)}
+.grid-scale{pointer-events:none;background:rgba(11,46,34,.86);color:#EAF3EC;border-radius:5px;padding:2px 8px;font-size:10.5px;white-space:nowrap;font-family:var(--font)}
+.grid-demo{pointer-events:none;max-width:420px;background:rgba(11,46,34,.94);color:#EAF3EC;border:1px solid rgba(217,154,37,.55);border-radius:10px;padding:10px 13px;font-size:11.5px;line-height:1.55;text-align:left;font-family:var(--font)}
+.grid-demo b{color:#FFD98A;display:block;margin-bottom:3px;font-size:12.5px}
+.grid-demo span{color:#C8DDD0}
+
+/* flow-mode callout cards */
+.flow-card{pointer-events:none;min-width:212px;max-width:262px;background:rgba(255,255,255,.96);border:1px solid var(--border);border-left-width:3px;border-radius:10px;padding:9px 12px;font-size:11.5px;line-height:1.5;color:var(--text);font-family:var(--font)}
+.flow-card b{display:block;font-size:12.5px;margin-bottom:5px}
+.flow-card ol{margin:0;padding-left:17px}
+.flow-card li{margin-bottom:2px}
+.flow-card li strong{font-weight:700}
+.flow-card li em{font-style:normal;color:var(--muted);font-size:10.5px}
+.flow-card small{display:block;margin-top:6px;color:var(--muted);font-size:10.5px;line-height:1.45}
+.flow-card small.warn{color:#8a5d00;border-left:2px solid var(--amber);padding-left:7px}
+.flow-card.data{border-left-color:var(--accent)}
+.flow-card.power{border-left-color:var(--amber)}
+.flow-card.screen{border-left-color:var(--water)}
+
+@media(max-width:1080px){.hw3d-stage{height:480px}}
+@media(max-width:640px){
+  .hw3d-stage{height:400px}
+  .hw3d-toolbar{gap:5px}
+  .hw3d-inline input{width:92px}
+  .flow-card{min-width:170px;max-width:200px;font-size:10.5px}
+  .grid-demo{max-width:260px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hw3d-toolbar .tgl,.hw-label,.grid-node{transition:none}
+}
+
+/* ---- model file downloads (Hardware page) ---------------------------------- */
+.cad-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:10px;margin-bottom:10px}
+.cad-grid:last-child{margin-bottom:0}
+.cad-item{display:flex;flex-direction:column;gap:3px;padding:11px 13px;border:1px solid var(--line,rgba(0,0,0,.1));border-radius:9px;background:var(--panel,rgba(0,0,0,.015));text-decoration:none;color:inherit}
+.cad-item b{font-size:13px;font-weight:700}
+.cad-item span{font-size:11.5px;color:var(--muted);line-height:1.42}
+.cad-item code{font-size:10.5px;opacity:.72}
+.cad-item:hover{border-color:var(--accent);background:var(--panel2,rgba(0,0,0,.04))}
+@media(max-width:640px){.cad-grid{grid-template-columns:1fr}}

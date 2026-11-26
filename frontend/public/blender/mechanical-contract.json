@@ -1,0 +1,862 @@
+{
+  "$comment": [
+    "AGRI-GRID field node MECHANICAL CONTRACT.",
+    "",
+    "This file is the single source of truth for the node's mechanical geometry.",
+    "Both consumers read the SAME numbers from it:",
+    "  * frontend/src/three/hardware.js   (Three.js viewer, via `contract.mjs`)",
+    "  * frontend/public/blender/build_agri_grid_node.py (Blender build)",
+    "so the browser model and the Blender model cannot drift apart.",
+    "",
+    "PROVENANCE. Every length here is one of:",
+    "  owned  -- chosen by us and labelled as a design decision, not a datasheet",
+    "  sourced-- a real published figure, with the source named inline",
+    "  spec   -- taken from the customer engineering sheet",
+    "            'AGRI-GRID 3D Model - Engineering Improvements' (Rev 1 / V2)",
+    "Nothing here is a guessed datasheet value pretending to be verified.",
+    "",
+    "UNITS: millimetres and degrees throughout. The Blender scene is authored in",
+    "millimetres; the Three.js scene is authored in millimetres and scaled to",
+    "centimetres by CM = 0.1 in hardware.js."
+  ],
+  "specSheet": "AGRI-GRID 3D Model - Engineering Improvements (customer engineering sheet, 2026-10-16)",
+  "revisions": {
+    "rev1": {
+      "label": "Rev 1",
+      "provenance": "spec",
+      "note": "The revision built and rendered by default. Matches the reference photographs.",
+      "enclosure": {
+        "provenance": "spec",
+        "source": "spec sheet: '160 x 110 x 75 mm - Rev 1'",
+        "w": 160.0,
+        "h": 110.0,
+        "d": 75.0,
+        "axisConvention": "w = lid-face X (horizontal), h = lid-face Y (vertical), d = lid-face Z (pole to lid)",
+        "wall": 2.5,
+        "wallProvenance": "owned",
+        "wallNote": "No datasheet states a wall. 2.5 mm is the standard FDM/PETG wall for a box this size: enough for a screw boss to bite and for a gasket to have a land.",
+        "cornerFillet": 7.0,
+        "cornerFilletProvenance": "owned",
+        "lidHeight": 14.0,
+        "lidHeightProvenance": "owned",
+        "lidHeightNote": "Total lid depth rim-to-face. The shell is lidHeight - lidLipDepth = 5 mm, which is the thinnest a 160 x 110 PETG lid can be and still carry a recessed window bezel.",
+        "lidOverhang": 3.0,
+        "lidLipDepth": 9.0,
+        "lidLipClearance": 0.4,
+        "gasketWidth": 5.0,
+        "gasketDepth": 2.0,
+        "bossDia": 13.0,
+        "bossBoltDia": 4.2,
+        "bossCount": 4,
+        "glandCount": 3,
+        "glandDia": 8.0,
+        "glandSpacing": 42.0,
+        "railCount": 2,
+        "railNote": "railWidth/railHeight were removed: the rails are now derived entirely from the board (span = board width + 8, thickness = box half-height - board half-height - wall) and their groove is cut at the same PCB_Z the stack places the board on. Two independent numbers is exactly how the slot and the board drifted 7 mm apart while both comments claimed the callout was met.",
+        "hingeCount": 2,
+        "latchCount": 2,
+        "plateMm": [
+          46.0,
+          15.0,
+          1.2
+        ],
+        "ventInset": 26.0,
+        "ventBoss": 2.2
+      },
+      "mast": {
+        "provenance": "spec",
+        "source": "spec sheet: 'Mast / Pole (Rev 1: 620 mm)'",
+        "length": 620.0,
+        "od": 48.3,
+        "odProvenance": "sourced",
+        "odSource": "AS 1074 / EN 10255 medium steel tube, the standard galvanised scaffold/irrigation pole size (48.3 mm OD, 3.2 mm wall).",
+        "wall": 3.2,
+        "buried": 200.0,
+        "buriedProvenance": "owned",
+        "finish": "galvanised steel"
+      },
+      "stillingTube": {
+        "provenance": "owned",
+        "note": "The spec sheet calls for a HOLLOW, acoustically plausible stilling tube. Diameter and length are our engineering choice for a JSN-SR04T head plus its 75 deg beam.",
+        "od": 75.0,
+        "wall": 2.6,
+        "length": 660.0,
+        "boomMm": 1000.0,
+        "boomNote": "Clear span from the mast's surface to the tube's surface; layout() puts the tube axis at mast.od/2 + boomMm + od/2. The tube has to stand in OPEN WATER -- perched on the bund crest it was rooted in a crack, above the mud, with a bottom that never submerged, which is the one thing a stilling tube is for. The span also keeps the 75 deg acoustic cone clear of the bund shoulder: the cone reaches ~330 mm radius at the datum.",
+        "submergeMm": 150.0,
+        "submergeNote": "Tube bottom below the water datum. The bottom slots stay wet across the control range with draw-down margin, without driving the pipe into the plough pan.",
+        "windowAzDeg": 47.0,
+        "windowAzNote": "Inspection-window azimuth, in degrees about the tube axis from its +z (front) face toward +x. The boom arrives at 180 deg, so the window clears the boom; at 47 deg it faces the sensors view's own bearing (46.7 deg) nearly square on, and the field camera at 58.8 deg still sees it close to open.",
+        "collarHeight": 30.0,
+        "collarEars": 2,
+        "earBoltDia": 6.0,
+        "windowWidth": 0.55,
+        "windowHeight": 138.0,
+        "slotCount": 2,
+        "slotWidth": 34.0,
+        "slotCentreY": 74.0,
+        "headClearance": 34.0,
+        "headClearanceNote": "Blanking distance: the JSN-SR04T cannot resolve closer than ~25 cm. The head's top edge sits this far below the tube rim so the rim echo falls inside the dead zone. The BORE has to be checked against the beam as well, not just the rim: at the 75 deg beam the cone reaches the 37.5 mm bore radius 62 mm below the face, so the first wall return arrives at roughly 124 mm round trip, inside the 250 mm blanking distance. From there down the tube is a waveguide and the only echo it returns is the water surface. A narrower tube, or a head standing closer to the rim, puts that wall return inside the measuring range and the level reading becomes a constant."
+      }
+    },
+    "v2": {
+      "label": "V2",
+      "provenance": "spec",
+      "note": "Recorded, not built by default. Kept in the same file so a reader can see both revisions agree on everything not listed here.",
+      "enclosure": {
+        "provenance": "spec",
+        "source": "spec sheet: '180 x 200 x 140 mm - V2'",
+        "w": 180.0,
+        "h": 200.0,
+        "d": 140.0,
+        "wall": 3.0,
+        "cornerFillet": 8.0,
+        "lidHeight": 14.0,
+        "lidOverhang": 3.0,
+        "lidLipDepth": 10.0,
+        "lidLipClearance": 0.4,
+        "gasketWidth": 6.0,
+        "gasketDepth": 2.4,
+        "bossDia": 15.0,
+        "bossBoltDia": 5.2,
+        "bossCount": 4,
+        "glandCount": 4,
+        "glandDia": 10.0,
+        "glandSpacing": 44.0,
+        "railCount": 2,
+        "railNote": "railWidth/railHeight removed here too, for the same reason as Rev 1: the rails are derived from the board and their groove is cut at the same PCB_Z the stack places the board on. Left in this revision they would have been read as authoritative the first time V2 is built.",
+        "hingeCount": 3,
+        "latchCount": 2,
+        "plateMm": [
+          46.0,
+          15.0,
+          1.2
+        ],
+        "ventInset": 30.0,
+        "ventBoss": 2.2
+      },
+      "mast": {
+        "provenance": "spec",
+        "source": "spec sheet: 'Mast / Pole (V2: 2,400 mm)'",
+        "length": 2400.0,
+        "od": 60.3,
+        "wall": 3.6,
+        "odProvenance": "sourced",
+        "odSource": "AS 1074 heavy steel tube 60.3 mm OD (2 in nominal bore).",
+        "buried": 400.0,
+        "finish": "galvanised steel"
+      },
+      "stillingTube": {
+        "provenance": "owned",
+        "od": 90.0,
+        "wall": 3.0,
+        "length": 700.0,
+        "boomMm": 1000.0,
+        "submergeMm": 150.0,
+        "windowAzDeg": 47.0,
+        "collarHeight": 34.0,
+        "collarEars": 2,
+        "earBoltDia": 6.0,
+        "windowWidth": 0.55,
+        "windowHeight": 190.0,
+        "slotCount": 2,
+        "slotWidth": 40.0,
+        "slotCentreY": 90.0,
+        "headClearance": 40.0
+      }
+    }
+  },
+  "$comment_topology": [
+    "Everything below is revision-independent: the same electronics and sensors",
+    "hang off both masts."
+  ],
+  "topology": {
+    "$comment": "The nine labelled components of the spec sheet's exploded view.",
+    "solarPanel": {
+      "provenance": "owned",
+      "note": "Spec sheet calls for 'Solar Panel (Adjustable Mount)' and labels the panel a placeholder elsewhere. 6 V / 3 W class, sized so the array reads as a real panel against a 160 mm box rather than as a matchbox. The adjustable bracket is the point of the callout, not the panel's exact outline.",
+      "w": 200.0,
+      "h": 125.0,
+      "d": 4.0,
+      "frame": 9.0,
+      "pivotX": 52.0,
+      "tiltDeg": 22.0,
+      "tiltProvenance": "sourced",
+      "tiltSource": "I2 in the mast registry: 20 deg for the Indian latitude band; the spec sheet's callout reads 15-30 deg. 22 deg sits inside both.",
+      "pivotRangeDeg": [
+        0.0,
+        45.0
+      ]
+    },
+    "solarMount": {
+      "provenance": "owned",
+      "note": "The 'Adjustable Mount': two gusseted side plates on a pole collar, a pivot bolt through the panel's back lugs, and a row of arc holes the locking bolt moves between so the tilt can be re-set on site.",
+      "plateThick": 5.0,
+      "plateW": 58.0,
+      "plateH": 58.0,
+      "pivotBoltDia": 8.0,
+      "clampBoltDia": 8.0,
+      "collarHeight": 44.0,
+      "arcSlots": 3
+    },
+    "pcb": {
+      "provenance": "spec",
+      "note": "Spec sheet: 'PCB + Standoffs (Rails for mounting)'. The board is the Heltec WiFi LoRa 32 V3 carrier; its outline is the Heltec datasheet figure and is what the 2x18 headers have to clear.",
+      "w": 98.0,
+      "h": 80.0,
+      "t": 1.6,
+      "hNote": "80 mm, not the 100 mm the 160x110 lid face allows. The cavity's remaining 105 mm of height has to carry the terminal blocks and the buck converter somewhere, and the only strip a 13 mm module fits in is the margin above and below the board. A board that filled the cavity would leave nowhere to land the sensor cores.",
+      "railSlotT": 2.4,
+      "standoffDia": 6.0,
+      "standoffH": 6.0,
+      "standoffCount": 4,
+      "boardW": 50.2,
+      "boardH": 25.5,
+      "boardProvenance": "sourced",
+      "boardSource": "Heltec WiFi LoRa 32 V3 datasheet outline 50.2 x 25.5 mm."
+    },
+    "shield": {
+      "provenance": "owned",
+      "note": "The 18650 charge + MOSFET-cut board, 55 x 30 x 22 mm. Size is our choice -- a generic two-cell TP4056-class shield sized to sit under the cell pair inside the Rev 1 cavity. MODELLED BY THE WEB VIEWER ONLY: the Blender build does not draw it yet, and that is recorded here as a known gap rather than papered over. The MOSFET cut it stands for is the documented fix for the Heltec quiescent draw between reads.",
+      "w": 55.0,
+      "h": 30.0,
+      "d": 22.0
+    },
+    "usb": {
+      "provenance": "owned",
+      "note": "USB-C receptacle on the Heltec module's short edge, 9 x 7 x 3 mm. PLACEHOLDER: the exact receptacle fitted to the V3 board is not in the datasheet extract we hold, so this is a standard SMD USB-C envelope with the sourcing labelled unverified. It is drawn from this one number in the viewer, so the placeholder cannot leak into a second file.",
+      "w": 9.0,
+      "h": 7.0,
+      "d": 3.0
+    },
+    "radioModule": {
+      "provenance": "sourced",
+      "note": "Spec sheet: 'Radio Module (LoRa/ESP32) - Appropriate size'. Drawn as the SX1262 shield can over the module, at the datasheet package footprint.",
+      "canW": 15.0,
+      "canH": 15.0,
+      "canD": 2.6,
+      "sx1262Package": [
+        6.0,
+        6.0
+      ]
+    },
+    "oled": {
+      "provenance": "sourced",
+      "note": "Spec sheet: 'OLED Display (Mounted)'. A 0.96 inch SSD1306 I2C module: the glass is 21.7 x 10.8 mm inside a 27.8 mm square PCB.",
+      "moduleW": 27.8,
+      "moduleH": 27.8,
+      "moduleD": 1.6,
+      "glassW": 21.7,
+      "glassH": 10.8
+    },
+    "header": {
+      "provenance": "spec",
+      "note": "Spec sheet: '2 x 18 Header (Correct fit, no interference)'. Pitch is the EIA 2.54 mm standard; the strip length is derived, not guessed.",
+      "rows": 2,
+      "pinsPerRow": 18,
+      "pitch": 2.54,
+      "stripLength": 43.18,
+      "stripLengthDerivation": "(18 - 1) x 2.54 = 43.18 mm centre-to-centre",
+      "pinSq": 0.64,
+      "pinH": 5.0,
+      "bodyH": 2.54,
+      "bodyW": 5.08
+    },
+    "cell18650": {
+      "provenance": "sourced",
+      "note": "Spec sheet: 'Li-ion 18650 x 2 (with proper spacing)'. Diameter is the datasheet MAXIMUM, not a nominal 18: a 2-slot holder has to clear the largest cell that fits.",
+      "d": 18.4,
+      "l": 65.0,
+      "count": 2,
+      "gap": 5.0,
+      "source": "Tenergy ICR18650 datasheet: diameter (max) 18.40 mm, height (max) 65.00 mm.",
+      "holderWall": 2.0,
+      "holderEndCap": 6.0,
+      "holderNote": "The spec sheet's fixed 'Battery Placement' panel shows the two cells cradled in a black retaining frame, side by side, not overlapping and not stacked."
+    },
+    "soilSensor": {
+      "provenance": "spec",
+      "note": "Spec sheet: 'Soil Sensor (Bracket + Tines)'. Three tines, sealed body, clamped to the pole. Replaces the v1.2 fork board, which the spec sheet's 'Sensor Mounting' panel does not show.",
+      "bodyW": 58.0,
+      "bodyH": 52.0,
+      "bodyD": 34.0,
+      "tineL": 160.0,
+      "tineDia": 11.0,
+      "tineCount": 3,
+      "tinePitch": 19.0,
+      "tineTaper": 0.42,
+      "tineDepth": 25.0,
+      "tineDepthProvenance": "owned",
+      "tineDepthNote": "How far the tine tips stand below the soil line, per the sheet's 'Tines at correct depth' fix. The bracket's drop plate is derived BACKWARD from this figure, so the depth is a consequence of the arithmetic rather than an eyeballed arm length.",
+      "bracketArm": 34.0,
+      "bracketClampW": 26.0
+    },
+    "jsn": {
+      "provenance": "sourced",
+      "note": "Spec sheet: 'Ultrasonic Sensor (In Stilling Tube)'. Module figures are the JSN-SR04T-3.0 datasheet.",
+      "moduleW": 41.0,
+      "moduleH": 29.0,
+      "moduleD": 12.0,
+      "headDia": 24.0,
+      "headH": 42.0,
+      "cableL": 3000.0,
+      "cableDia": 6.0,
+      "rangeCm": [
+        21.0,
+        600.0
+      ],
+      "beamDeg": 75.0,
+      "freqKHz": 40.0,
+      "headProvenance": "placeholder",
+      "headNote": "The datasheet gives the PCB module only. The probe head diameter is unverified."
+    },
+    "ds18b20": {
+      "provenance": "sourced",
+      "note": "Submerged in the Rev 1 paddy water. The Maxim datasheet covers the bare chip packages and states no probe dimensions, so the probe body is an aftermarket assembly figure.",
+      "probeDia": 6.0,
+      "probeL": 50.0,
+      "cableL": 1000.0,
+      "cableDia": 4.0,
+      "probeProvenance": "placeholder"
+    },
+    "poleClamp": {
+      "provenance": "owned",
+      "note": "Spec sheet: 'Pole Clamp'. A two-piece galvanised band clamp with two M8 bolts, the standard way to hang a box off a tube mast.",
+      "bandThick": 2.0,
+      "bandWidth": 26.0,
+      "boltDia": 8.0,
+      "boltCount": 2,
+      "standoff": 16.0
+    },
+    "antenna": {
+      "provenance": "sourced",
+      "note": "A quarter wave at 866 MHz is 86.6 mm, so the whip is longer than that with a matching coil. A vertical whip radiates a torus, not a sphere.",
+      "whipDia": 11.0,
+      "whipL": 168.0,
+      "baseDia": 13.0,
+      "baseH": 16.0,
+      "quarterWaveMm": 86.6
+    },
+    "cableGland": {
+      "provenance": "owned",
+      "note": "Spec sheet: 'Cable Glands (Proper routing)'. A PG7/PG9 nylon gland: hex nut, threaded body, domed seal, strain relief.",
+      "nutAcross": 15.0,
+      "nutH": 6.0,
+      "bodyH": 14.0,
+      "domeH": 8.0,
+      "sealDia": 11.0
+    }
+  },
+  "siteContext": {
+    "$comment": "Scene furniture, not product geometry. Labelled as such in the UI and never exported.",
+    "waterLevel": 90.0,
+    "waterLevelProvenance": "owned",
+    "waterLevelNote": "The sheet's realistic view shows the node standing in paddy water with the soil sensor tines and the lower stilling tube submerged. 90 mm is a mid-season AWD depth.",
+    "soilDepth": 300.0,
+    "cycProfileMm": [
+      2200.0,
+      5200.0,
+      3200.0,
+      16000.0
+    ],
+    "cycProfileNote": "Studio backdrop, [flatRadius, wallRadius, wallHeight, topHeight]. Replaces a flat floor disc entirely. A point-above-a-plane camera always sees that plane's horizon: at a 7.4 deg downward optical axis the horizon sits 7.3 deg ABOVE frame centre no matter how far away the disc's edge is, so scaling floorRadius up cannot fix the seam the front view showed across the product. The floor now sweeps up into a wall through a radius, and because it is then one continuous surface there is no horizon at any camera angle.",
+    "paddyRadius": 1500.0
+  },
+  "render": {
+    "$comment": "Render parameters. Not sourced: a conventional PBR approximation. wallThicknessMm and pcbThicknessMm were REMOVED from this block -- they were second copies of revisions.*.enclosure.wall and topology.pcb.t, and a duplicate of a dimension is worse than no dimension, because either copy can be edited alone. signalShellRadiusCm also left: it is a browser-viewer presentation radius with no Blender consumer, and hardware.js keeps its own copy in its RENDER block.",
+    "explodeStepMm": 20.0,
+    "explodeStepNote": "The step the exploded view separates parts by, in mm. Each assembly's own direction vector lives in the build (EXPLODE) as a MULTIPLE of this step, so the web viewer's exploded view and the Blender one separate by the same amount. Read by build_agri_grid_node.py --explode."
+  },
+  "finishes": {
+    "$comment": [
+      "SECOND-ORDER PRINCIPLED INPUTS, keyed by the PALETTE name in the build.",
+      "",
+      "The build's PALETTE carries base colour, roughness, metallic and a bump",
+      "pair -- the four inputs that decide whether a surface reads as plastic or",
+      "as steel. What it cannot express is the difference BETWEEN two plastics at",
+      "the same roughness: a moulded ABS shell has a slight clear-coat sheen, a",
+      "silicone gasket has almost no specular at all, an anodised frame has a",
+      "brushed direction, and a solder mask is glossier than the FR4 under it.",
+      "Those are this block. The build applies each key to the Principled input",
+      "named in its FINISH_INPUTS table and ABORTS on a key it does not know, so a",
+      "typo here fails the build instead of silently rendering as a default.",
+      "",
+      "ZERO IS NOT LISTED. Absence means 'Blender's default for this input'."
+    ],
+    "source": "print and moulding practice for the polymers, surface-finish practice for the metals; engineering judgement, not a datasheet",
+    "absBlack": {
+      "specular": 0.5,
+      "coat": 0.28,
+      "coatRoughness": 0.25
+    },
+    "absGrey": {
+      "specular": 0.5,
+      "coat": 0.3,
+      "coatRoughness": 0.18
+    },
+    "absGreyDeep": {
+      "specular": 0.5,
+      "coat": 0.3,
+      "coatRoughness": 0.22
+    },
+    "brass": {
+      "specular": 0.5,
+      "anisotropic": 0.3
+    },
+    "cellCap": {
+      "specular": 0.5
+    },
+    "cellWrap": {
+      "specular": 0.45,
+      "sheen": 0.15
+    },
+    "epdm": {
+      "specular": 0.22,
+      "sheen": 0.12
+    },
+    "etchDark": {
+      "specular": 0.35
+    },
+    "fr4": {
+      "specular": 0.45
+    },
+    "galvSteel": {
+      "specular": 0.52,
+      "anisotropic": 0.35
+    },
+    "gasket": {
+      "specular": 0.22,
+      "sheen": 0.12
+    },
+    "gold": {
+      "specular": 0.5
+    },
+    "laserMark": {
+      "specular": 0.5
+    },
+    "mud": {
+      "specular": 0.3,
+      "sheen": 0.2
+    },
+    "nickel": {
+      "specular": 0.5,
+      "anisotropic": 0.25
+    },
+    "nylonPa66": {
+      "specular": 0.42,
+      "sheen": 0.12
+    },
+    "oledGlass": {
+      "specular": 0.55,
+      "coat": 0.6,
+      "coatRoughness": 0.08
+    },
+    "paddy": {
+      "specular": 0.35,
+      "sheen": 0.15
+    },
+    "paddyLeaf": {
+      "specular": 0.35,
+      "sheen": 0.18
+    },
+    "paintFill": {
+      "specular": 0.4
+    },
+    "pcbBlue": {
+      "specular": 0.55,
+      "coat": 0.3,
+      "coatRoughness": 0.15
+    },
+    "pcbGreen": {
+      "specular": 0.55,
+      "coat": 0.3,
+      "coatRoughness": 0.15
+    },
+    "pvcPipe": {
+      "specular": 0.48,
+      "coat": 0.22,
+      "coatRoughness": 0.25
+    },
+    "pvcWhite": {
+      "specular": 0.48,
+      "coat": 0.22,
+      "coatRoughness": 0.25
+    },
+    "riceGrain": {
+      "specular": 0.3,
+      "sheen": 0.25
+    },
+    "rubberBlack": {
+      "specular": 0.2,
+      "sheen": 0.15
+    },
+    "shieldCan": {
+      "specular": 0.55,
+      "anisotropic": 0.2
+    },
+    "silkWhite": {
+      "specular": 0.45
+    },
+    "solarCell": {
+      "specular": 0.55,
+      "coat": 0.35,
+      "coatRoughness": 0.12
+    },
+    "solarFrame": {
+      "specular": 0.5,
+      "anisotropic": 0.45
+    },
+    "stainless": {
+      "specular": 0.55,
+      "anisotropic": 0.4
+    },
+    "steelDark": {
+      "specular": 0.52,
+      "anisotropic": 0.3
+    },
+    "farGreen": {
+      "specular": 0.3,
+      "sheen": 0.08
+    },
+    "water": {
+      "specular": 0.5,
+      "coat": 0.15,
+      "coatRoughness": 0.06
+    },
+    "winSmoke": {
+      "specular": 0.55,
+      "coat": 0.5,
+      "coatRoughness": 0.1
+    }
+  },
+  "surfaces": {
+    "$": "Surface structure per material family, in millimetres. A material with one noise bump reads as coloured clay; these are the two scales of real roughness (fine = the tool or the grain, coarse = mould flow, draw lines, laminate weave) plus the spread of roughness they wander through. `grain` selects the coarse stage's pattern: 1 noise, 2 Voronoi (crystal grain). `stretchZ` stretches the pattern along the object's own axis (draw lines, extrusion). Read by surface_stochastic() in the build.",
+    "mouldedPlastic": {
+      "mats": [
+        "absGrey",
+        "absGreyDeep",
+        "absBlack"
+      ],
+      "fineMm": 0.6,
+      "fineDepthMm": 0.25,
+      "coarseMm": 14.0,
+      "coarseDepthMm": 0.09,
+      "roughRange": 0.12,
+      "stretchZ": 1.0,
+      "grain": 1
+    },
+    "mattePlastic": {
+      "mats": [
+        "pvcPipe",
+        "pvcWhite",
+        "nylonPa66",
+        "cellWrap"
+      ],
+      "fineMm": 0.55,
+      "fineDepthMm": 0.3,
+      "coarseMm": 9.0,
+      "coarseDepthMm": 0.08,
+      "roughRange": 0.14,
+      "stretchZ": 1.0,
+      "grain": 1
+    },
+    "paintedMetal": {
+      "mats": [
+        "steelDark",
+        "solarFrame"
+      ],
+      "fineMm": 0.8,
+      "fineDepthMm": 0.22,
+      "coarseMm": 20.0,
+      "coarseDepthMm": 0.07,
+      "roughRange": 0.11,
+      "stretchZ": 1.0,
+      "grain": 1
+    },
+    "anodisedTube": {
+      "mats": [
+        "galvSteel"
+      ],
+      "fineMm": 0.5,
+      "fineDepthMm": 0.12,
+      "coarseMm": 26.0,
+      "coarseDepthMm": 0.05,
+      "roughRange": 0.1,
+      "stretchZ": 0.12,
+      "grain": 1
+    },
+    "machinedMetal": {
+      "mats": [
+        "stainless",
+        "nickel",
+        "brass",
+        "gold",
+        "cellCap"
+      ],
+      "fineMm": 0.35,
+      "fineDepthMm": 0.1,
+      "coarseMm": 4.5,
+      "coarseDepthMm": 0.04,
+      "roughRange": 0.09,
+      "stretchZ": 1.0,
+      "grain": 1
+    },
+    "pcbLaminate": {
+      "mats": [
+        "pcbGreen",
+        "pcbBlue",
+        "fr4"
+      ],
+      "fineMm": 0.7,
+      "fineDepthMm": 0.12,
+      "coarseMm": 1.6,
+      "coarseDepthMm": 0.08,
+      "roughRange": 0.1,
+      "stretchZ": 1.0,
+      "grain": 1
+    },
+    "solarWafer": {
+      "mats": [
+        "solarCell"
+      ],
+      "fineMm": 0.6,
+      "fineDepthMm": 0.05,
+      "coarseMm": 14.0,
+      "coarseDepthMm": 0.09,
+      "roughRange": 0.09,
+      "stretchZ": 1.0,
+      "grain": 2
+    },
+    "rubberElastomer": {
+      "mats": [
+        "epdm",
+        "rubberBlack"
+      ],
+      "fineMm": 0.5,
+      "fineDepthMm": 0.35,
+      "coarseMm": 4.0,
+      "coarseDepthMm": 0.12,
+      "roughRange": 0.12,
+      "stretchZ": 1.0,
+      "grain": 1
+    },
+    "glassPolymer": {
+      "mats": [
+        "oledGlass",
+        "winSmoke"
+      ],
+      "fineMm": 0.3,
+      "fineDepthMm": 0.02,
+      "coarseMm": 8.0,
+      "coarseDepthMm": 0.02,
+      "roughRange": 0.03,
+      "stretchZ": 1.0,
+      "grain": 1
+    },
+    "legendInk": {
+      "mats": [
+        "laserMark",
+        "etchDark",
+        "paintFill",
+        "silkWhite"
+      ],
+      "fineMm": 0.45,
+      "fineDepthMm": 0.08,
+      "coarseMm": 4.0,
+      "coarseDepthMm": 0.05,
+      "roughRange": 0.08,
+      "stretchZ": 1.0,
+      "grain": 1
+    },
+    "leafCuticle": {
+      "mats": [
+        "paddy",
+        "paddyLeaf",
+        "riceGrain",
+        "farGreen"
+      ],
+      "fineMm": 0.8,
+      "fineDepthMm": 0.05,
+      "coarseMm": 12.0,
+      "coarseDepthMm": 0.03,
+      "roughRange": 0.1,
+      "stretchZ": 0.35,
+      "grain": 1,
+      "$": "A leaf is a cuticle over veins, so the pattern is drawn out along the blade's own axis (stretchZ) rather than isotropic. Without it a field of flat strips renders as painted card."
+    },
+    "soilGrain": {
+      "mats": [
+        "mud"
+      ],
+      "fineMm": 1.4,
+      "fineDepthMm": 0.5,
+      "coarseMm": 30.0,
+      "coarseDepthMm": 0.2,
+      "roughRange": 0.08,
+      "stretchZ": 1.0,
+      "grain": 1,
+      "$": "Puddled paddy soil: coarse clods at 30 mm over a 1.4 mm grain. The depth here is the one place where a large bump value is the physically true one."
+    }
+  },
+  "surfaceGrime": {
+    "$": "Dust on field equipment. Not a texture: a mask of world normal-z against world height, patched by noise, mixing a dust colour into the base. Upward faces get it, low and leeward faces stay clean, and `cover` caps how far the mix can go.",
+    "mats": [
+      "absGrey",
+      "absGreyDeep",
+      "absBlack",
+      "galvSteel",
+      "steelDark",
+      "solarFrame",
+      "solarCell",
+      "pvcPipe",
+      "pvcWhite",
+      "stainless",
+      "nickel",
+      "nylonPa66"
+    ],
+    "grainMm": 1.2,
+    "lowMm": 250.0,
+    "highMm": 700.0,
+    "cover": 0.55,
+    "colourHex": "#9A9184",
+    "depthMm": 0.05
+  },
+  "markings": {
+    "$comment": [
+      "ENGRAVED, MOULDED AND PRINTED LEGENDS, as data.",
+      "",
+      "Every entry names the object it sits on, a named anchor the build resolves",
+      "against the real geometry, the legend itself, its cap height, how far it",
+      "stands proud of or sinks into the surface, and the material that gives it",
+      "its colour. Nothing here is decorative: a real enclosure carries a node ID",
+      "and a band, because it has to be found and identified in a field of them.",
+      "",
+      "THE LEGENDS ARE HONEST. The node is a prototype: no IP rating is engraved",
+      "until the assembled box has been tested to one (see the datasheet audit),",
+      "so the pad carries the band and the supply, not a claim.",
+      "",
+      "kind = etch  -> sunk into the moulding, filled by the plate's own colour",
+      "kind = print -> laid ON the surface as a pad-printed or silkscreen legend"
+    ],
+    "items": [
+      {
+        "label": "lidWordmark",
+        "target": "LID_shell",
+        "anchor": "lid_below_window",
+        "text": "AGRI-GRID",
+        "sizeMm": 7.5,
+        "reliefMm": 0.5,
+        "tracking": 1.3,
+        "align": "CENTER",
+        "kind": "etch",
+        "mat": "etchDark"
+      },
+      {
+        "label": "lidModel",
+        "target": "LID_shell",
+        "anchor": "lid_above_window",
+        "text": "FIELD NODE  FN-01",
+        "sizeMm": 3.2,
+        "reliefMm": 0.35,
+        "tracking": 1.1,
+        "align": "CENTER",
+        "kind": "etch",
+        "mat": "etchDark"
+      },
+      {
+        "label": "lidLegend",
+        "target": "LID_shell",
+        "anchor": "lid_rating_pad",
+        "text": "865 MHz \u00b7 12 V \u00b7 SOLAR",
+        "sizeMm": 2.3,
+        "reliefMm": 0.25,
+        "tracking": 1.05,
+        "align": "CENTER",
+        "kind": "print",
+        "mat": "silkWhite"
+      },
+      {
+        "label": "plateAsset",
+        "target": "ENC_plate",
+        "anchor": "plate_outer_face",
+        "text": "AGRI-GRID  FIELD NODE\nASSY FND-01 \u00b7 REV B",
+        "sizeMm": 2.4,
+        "reliefMm": 0.3,
+        "tracking": 1.05,
+        "align": "CENTER",
+        "kind": "print",
+        "mat": "silkWhite"
+      },
+      {
+        "label": "pcbName",
+        "target": "PCB_board",
+        "anchor": "pcb_left_pocket_1",
+        "text": "AGRI-GRID \u00b7 FN-01",
+        "sizeMm": 1.5,
+        "reliefMm": 0.2,
+        "tracking": 1.05,
+        "align": "CENTER",
+        "kind": "print",
+        "mat": "silkWhite"
+      },
+      {
+        "label": "pcbRev",
+        "target": "PCB_board",
+        "anchor": "pcb_left_pocket_2",
+        "text": "MCU-R2 \u00b7 2026-10",
+        "sizeMm": 1.4,
+        "reliefMm": 0.2,
+        "tracking": 1.05,
+        "align": "CENTER",
+        "kind": "print",
+        "mat": "silkWhite"
+      },
+      {
+        "label": "pcbPins",
+        "target": "PCB_board",
+        "anchor": "pcb_right_pocket_1",
+        "text": "3V3 \u00b7 GND \u00b7 TX \u00b7 RX",
+        "sizeMm": 1.4,
+        "reliefMm": 0.2,
+        "tracking": 1.05,
+        "align": "CENTER",
+        "kind": "print",
+        "mat": "silkWhite"
+      },
+      {
+        "label": "pcbBuses",
+        "target": "PCB_board",
+        "anchor": "pcb_right_pocket_2",
+        "text": "1-WIRE \u00b7 I2C \u00b7 UART",
+        "sizeMm": 1.4,
+        "reliefMm": 0.2,
+        "tracking": 1.05,
+        "align": "CENTER",
+        "kind": "print",
+        "mat": "silkWhite"
+      },
+      {
+        "label": "pcbBand",
+        "target": "PCB_board",
+        "anchor": "pcb_top_band",
+        "text": "IN865 \u00b7 865-867 MHz \u00b7 E22-900M22S",
+        "sizeMm": 1.3,
+        "reliefMm": 0.2,
+        "tracking": 1.0,
+        "align": "CENTER",
+        "kind": "print",
+        "mat": "silkWhite"
+      }
+    ]
+  },
+  "objectVariation": {
+    "$": "Per-object tonal variation for materials used by hundreds of instanced objects -- blades, panicles, the far bank. A stand of rice built from two greens is a stand of rice built from two greens, and the eye finds the repeat at once; this gives every object its own tone from the Object Info node's Random output. `spread` is the fraction of the base colour the tone is pulled down and pushed up.",
+    "mats": [
+      "paddy",
+      "paddyLeaf",
+      "riceGrain",
+      "farGreen"
+    ],
+    "spread": 0.38
+  }
+}

@@ -6,7 +6,7 @@ import { idwGrid, waterColor } from '../lib/idw.js';
 
 const stateColor = s => s==='alert' ? '#C94D3D' : s==='watch' ? '#D99A25' : '#2F7D46';
 
-export default function FieldMap({ layer='map', selected='AGRI-001', onSelect, nodesOverride=null }){
+export default function FieldMap({ layer='satellite', selected='AGRI-001', onSelect, nodesOverride=null }){
   const ref = useRef(null); const mapRef = useRef(null);
   const allNodes = nodesOverride || NODES;
   useEffect(()=>{
@@ -14,8 +14,8 @@ export default function FieldMap({ layer='map', selected='AGRI-001', onSelect, n
     const map = L.map(ref.current,{ scrollWheelZoom:true }).setView([18.530,73.855],13);
     mapRef.current = map;
     const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{ maxZoom:19, attribution:'© OpenStreetMap' });
-    const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{ maxZoom:19, attribution:'© Esri' });
-    (layer==='satellite'?sat:osm).addTo(map);
+    const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{ maxZoom:19, attribution:'© Esri World Imagery' });
+    (layer==='map'?osm:sat).addTo(map);
     map._agriBase={osm,sat};
     return ()=>{ map.remove(); mapRef.current=null; };
   },[]);
@@ -30,7 +30,7 @@ export default function FieldMap({ layer='map', selected='AGRI-001', onSelect, n
       const fill = layer==='ndvi' ? (f.health>85?'#2F7D46':f.health>70?'#79C95B':'#D99A25')
         : stateColor(f.state);
       // NOTE: water layer is a computed IDW surface (below), so polygons stay neutral there
-      const poly = L.polygon(f.poly,{ color:isSel?'#2D78B7':'#fff', weight:isSel?3:1.5, fillColor:fill, fillOpacity:layer==='water'?0.12:layer==='map'?0.45:0.62 });
+      const poly = L.polygon(f.poly,{ color:isSel?'#2D78B7':'#fff', weight:isSel?3:1.5, fillColor:fill, fillOpacity:layer==='water'?0.12:layer==='satellite'?0.34:layer==='map'?0.5:0.62 });
       poly._agriOverlay=true;
       poly.bindTooltip(`<b>${f.id}</b><br/>${f.crop} · ${f.state}<br/>Water ${f.water} cm`);
       poly.on('click',()=>onSelect&&onSelect(f.id));

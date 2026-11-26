@@ -20,7 +20,7 @@ export default function FieldDetail(){
     <p className="page-sub">{f.area} ha · {f.stage} · {f.nodes} sensors · Last update {f.updated} {isLive?<span className="badge b-active">LIVE values</span>:<span className="badge b-sim">SIMULATED</span>}</p>
     <div className="layout-hero">
       <div className="card">
-        <div className="field-head"><b style={{fontSize:16}}>Field View</b><div className="map-tools" style={{position:'static',marginLeft:'auto'}}>{['map','satellite','ndvi','water'].map(l=><button key={l} className={layer===l?'on':''} onClick={()=>setLayer(l)}>{l}</button>)}</div></div>
+        <div className="field-head"><b style={{fontSize:16}}>Field View</b><div className="map-tools" style={{position:'static',marginLeft:'auto'}}>{['satellite','map','ndvi','water'].map(l=><button key={l} className={layer===l?'on':''} onClick={()=>setLayer(l)}>{l==='map'?'Street':l==='satellite'?'Satellite':l==='ndvi'?'NDVI':'Water'}</button>)}</div></div>
         <p style={{color:'var(--muted)',fontSize:13.5,marginTop:4}}>Zones · nodes · IDW water surface — click a node below for detail</p>
         <div style={{marginTop:10}}><FieldMap layer={layer} selected={f.id} nodesOverride={nodes}/></div>
         <div style={{marginTop:14}}><IdwPanel poly={f.poly} nodes={nodesOf} height={130}/></div>

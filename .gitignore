@@ -1,0 +1,26 @@
+# --- python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# --- node ---
+node_modules/
+.vite/
+npm-debug.log*
+
+# --- editors / tooling ---
+.idea/
+.vscode/
+.opencode/
+.obsidian/
+*.pid
+
+# --- archives and local scratch (large; not part of the source tree) ---
+*.zip
+capture.pid
+
+# --- superseded 3D exports (replaced by the rebuild in blender/out) ---
+frontend/public/blender/out/superseded-*/
+frontend/public/blender/__pycache__/
