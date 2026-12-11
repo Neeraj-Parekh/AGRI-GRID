@@ -1,51 +1,111 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Satellite, Cpu, Brain, ShieldCheck, Smartphone, Users, Landmark, Leaf, Store, Droplets } from 'lucide-react';
+import { ArrowRight, Satellite, Cpu, Brain, ShieldCheck, Smartphone, Users, Landmark, Leaf, Store, Waves, Gauge, Radio, CheckCircle2, XCircle, FlaskConical, Scale, Activity } from 'lucide-react';
 import SkyBanner from '../components/three/SkyBanner.jsx';
 import StoryScroll from '../components/three/StoryScroll.jsx';
 import Photo from './Photo.jsx';
-import { lazy, Suspense } from 'react';
+import DualTrack from './DualTrack.jsx';
+import CrossCheck from './CrossCheck.jsx';
 import { NODES } from '../data/demo.js';
 import './site.css';
 
-// The cutaway embed pulls in the probe engine, so it is split into its own chunk.
-const ProbeCutaway = lazy(() => import('../probe/embeds/ProbeCutaway.jsx'));
 const heroNodes = NODES.filter(n => n.fieldId === 'AGRI-001').map(n => ({ id: n.id, water: n.water, status: n.status }));
 
 const STATS = [
-  { v: '3.9 Mt', l: 'methane a year from India\'s irrigated paddy fields, slightly more than Germany\'s total methane emissions', s: 'Nature Food study, 2026 (via news summary)' },
+  { v: '3.9 Mt', l: 'methane a year from India\'s irrigated paddy fields, slightly more than Germany\'s total methane emissions', s: '2026 study of Indian paddy emissions, as reported in the press' },
   { v: '30–70%', l: 'less methane when fields follow Alternate Wetting and Drying, with no yield loss', s: 'IRRI' },
   { v: 'up to 30%', l: 'less irrigation water under AWD', s: 'IRRI / CGIAR' },
   { v: '−15 cm', l: 'the AWD re-irrigation point: below the soil, where a farmer cannot see it', s: 'IRRI' },
 ];
 
+// Dual-Track v2.1 is the build for the PCCOE IGC 2026 finals (20–21 Jan 2027).
+const STREAMS = [
+  {
+    icon: Waves, id: '1A', t: 'Ultrasonic water-table well', role: 'Primary AWD reading · saturated paddy',
+    specs: ['110 mm PVC bore, nothing inside it to echo off', 'JSN-SR04T at 5 V, median of 9 pings', 'Air-column DS18B20 corrects the speed of sound', 'Stops above the 15–20 cm plow pan'],
+    claim: 'Tracks the perched water table from +5 to −15 cm. Bench target: within ±0.5 cm.',
+  },
+  {
+    icon: Gauge, id: '1B', t: 'Float and reed-ladder well', role: 'Compact backup · no ultrasonics',
+    specs: ['Ø40 × 30 mm float with two Ø8 mm magnets', 'Smooth 12 mm rod, so the float cannot stick', '6–8 reed switches on one wire to the ADC', '25 mm silt sump and a fine mesh sock'],
+    claim: 'Two wires down the rod and roughly 2 cm per step: coarse, but almost nothing to fail.',
+  },
+  {
+    icon: Radio, id: '2', t: '8–15 MHz C-ring profiler', role: 'Soil moisture where the soil drains',
+    specs: ['Copper C-rings on a 32 mm conduit', '74AC14 oscillator + 74HC4040 ÷256 inside the bore', 'ESP32 pulse counter reads each depth', '120 mm surface collar against bypass flow'],
+    claim: 'Calibrated by oven-drying local soil (ASTM D2216) at a recorded bulk density.',
+  },
+];
+
+const PIPE = [
+  ['Sentinel-1 GRD', 'C-band radar, VV and VH, through cloud, day or night'],
+  ['Prepare', 'Backscatter in dB plus the ratio PR = VV − VH, cut to 512 × 512 tiles'],
+  ['ResNet-34 U-Net', 'Trained on Sen1Floods11: 4,384 weakly and 431 hand-labelled chips, BCE + Dice loss'],
+  ['Field wet fraction', 'The water mask, clipped to each field boundary, gives one number per field'],
+  ['Cross-check', 'Compared with the ground well before any advice goes out'],
+];
+
+const SAR_METRICS = [
+  { v: '0.3817', l: 'mIoU on the official 90-chip test set', s: 'Our headline. Decision threshold fixed on validation, never tuned on test.', tone: 'head' },
+  { v: '0.4122 ± 0.0071', l: 'validation mIoU across 3 training seeds', s: 'How much the score moves from one training run to the next.' },
+  { v: '0.4382', l: 'Bolivia, held out of training', s: '15 chips only. Shows the model travels; we do not use it as a headline.' },
+];
+
 const AI = [
-  { icon: Cpu, t: 'Probe calibration model', d: 'Turns raw capacitance counts into soil water content, fitted to oven-dried samples of the local soil and corrected for temperature.', b: ['b-proto', 'In progress'] },
-  { icon: Brain, t: 'Spatial anomaly detection', d: 'Compares drying rates across neighbouring nodes. One zone draining 27× faster than the rest means a leaking bund, not weather.', b: ['b-sim', 'Prototype · simulated data'] },
-  { icon: Satellite, t: 'SAR water mapping', d: 'A ResNet-34 U-Net on Sentinel-1 VV/VH maps water across whole fields: 0.3817 per-chip mIoU on a clean test set.', b: ['b-active', 'Measured'] },
-  { icon: ShieldCheck, t: 'Discrepancy engine', d: 'When ground and satellite disagree, nothing is averaged. The field is flagged and a person reviews it. That is what makes the record credit-grade.', b: ['b-proto', 'Design · in dashboard'] },
+  { icon: Satellite, t: 'SAR water mapping', d: 'ResNet-34 U-Net on Sentinel-1 VV/VH: 0.3817 mIoU on a clean test set. When the model is not loaded, the code says so instead of inventing a mask.', b: ['b-active', 'Measured'] },
+  { icon: ShieldCheck, t: 'Discrepancy engine', d: 'Ground and space are compared only where the comparison makes no hidden assumption. Disagreement goes to a person, never into an average. 70 self-tests guard the rule.', b: ['b-active', 'Built · tested'] },
+  { icon: Cpu, t: 'Probe calibration', d: 'Turns oscillator counts into volumetric water content, fitted to oven-dried local soil at a recorded bulk density.', b: ['b-proto', 'Bench test planned'] },
+  { icon: Brain, t: 'Spatial anomaly detection', d: 'Compares drying rates across neighbouring wells. One zone draining far faster than the rest points to a leaking bund, not weather.', b: ['b-sim', 'Prototype · simulated data'] },
+];
+
+const EVOLUTION = [
+  ['v4', 'Printed kHz touch probe', 'Dropped: printed PETG can wick water along its layer lines, and kHz readings follow salt and clay films as much as water.'],
+  ['v5', 'One-piece printed tube', 'Archived: a tall print wobbles on a bed-slinger printer, and its reference electrode drifted with temperature.'],
+  ['v2.1', 'Dual-Track', 'Water table read by ultrasound and a float, which no clay film can foul. Soil moisture moved up to 8–15 MHz.'],
+];
+
+const TESTS = [
+  { icon: Activity, t: 'Water-table accuracy', d: 'Three flood-and-drain cycles from +5 to −15 cm in 2.5 cm steps beside a millimetre ruler, logging ultrasound, reeds and both temperatures.', m: 'Target: within ±0.5 cm' },
+  { icon: Scale, t: 'Gravimetric calibration', d: 'Pune clay oven-dried at 105–110 °C, sieved, wetted to set water contents and packed in 3–4 cm layers with the bulk density recorded.', m: 'ASTM D2216 method' },
+  { icon: FlaskConical, t: 'Three-way physics benchmark', d: 'The same copper band read first by kHz touch, then by the 8–15 MHz oscillator, in water, salted clay and draining slurry.', m: 'One change: the frequency' },
+];
+
+const CLAIMS = [
+  ['Tracks perched paddy water tables from +5 to −15 cm, above the plow pan.', 'Works for every crop and every soil.'],
+  ['The 8–15 MHz profiler cuts salt interference sharply compared with kHz touch sensing.', 'Salinity-proof, like a laboratory TDR.'],
+  ['The SAR model scores 0.3817 mIoU on a test set it was never tuned on.', 'A pixel-wise or training-set score as a field-level accuracy.'],
 ];
 
 const WHO = [
   { icon: Smartphone, t: 'Farmer', d: 'One SMS in Marathi, Hindi or English: irrigate, wait, or check a bund.', planned: false },
   { icon: Users, t: 'FPO', d: 'Every member field on one map, with the fields that need a visit first.', planned: false },
   { icon: Landmark, t: 'Agriculture department', d: 'Verified AWD adoption and water saved, by block and district.', planned: false },
-  { icon: Leaf, t: 'Carbon & water credits', d: 'An evidence trail per field: every reading with node, time, signal and a satellite cross-check.', planned: true },
+  { icon: Leaf, t: 'Carbon & water credits', d: 'An evidence trail per field: every reading with its well, time and a satellite cross-check.', planned: true },
   { icon: Store, t: 'Marketplaces', d: 'Low-water rice labels, input and insurance offers tied to verified practice.', planned: true },
 ];
 
 const ROADMAP = [
-  ['Now', 'Prototype', 'Printed probes, ESP nodes, SMS gateway, dashboard, trained SAR model.'],
-  ['Next', 'Field pilot', 'Four nodes on a real paddy plot for a full AWD cycle; calibration and range measured.'],
-  ['Then', 'FPO cluster', 'LoRa 865 MHz nodes, solar enclosures, 20–50 fields, live SAR wiring.'],
-  ['Later', 'Credits & markets', 'Evidence trail registered with a credit standard; marketplace and scheme integrations.'],
+  ['Done', 'Round 2', 'Bench nodes, the dashboard, a trained SAR model and the cross-check rule.'],
+  ['Now', 'Dual-Track build', 'Printing and wiring the wells and the C-ring profiler; bench tests 1 to 3.'],
+  ['Jan 2027', 'Finals demo', 'A 24-hour offline run at the PCCOE IGC finals, logging to SD card.'],
+  ['Next', 'Field pilot', 'Wells on a real paddy plot for a full AWD cycle, checked against live Sentinel-1 passes.'],
 ];
+
+const PHOTOS = [
+  ['prototype-1.jpg', 'Round 1 sensor node on the bench', 'Round 1 node'],
+  ['prototype-2.jpg', 'Inside a Round 1 sensor node', 'Node internals'],
+  ['prototype-4.jpg', 'Two radio boards in a link test', 'Radio link test'],
+  ['prototype-3.jpg', 'Parts laid out for the build', 'Parts for the build'],
+];
+
+// Add members as [name, role]. Only filled entries render.
+const TEAM = [['Neeraj Parekh', 'Team lead']];
 
 export default function Home() {
   return (
     <div className="site">
       <header className="site-nav">
         <a href="#top" className="site-brand"><span className="brand-mark">AG</span> AGRI-GRID</a>
-        <nav aria-label="Sections"><a href="#problem">Problem</a><a href="#how">How it works</a><a href="#probe">Probe</a><a href="#ai">AI</a><a href="#who">Who it helps</a><a href="#team">Team</a></nav>
+        <nav aria-label="Sections"><a href="#problem">Problem</a><a href="#how">How it works</a><a href="#ground">Ground</a><a href="#space">Space</a><a href="#check">Cross-check</a><a href="#proof">Proof</a></nav>
         <Link to="/dashboard" className="btn site-cta">Open dashboard <ArrowRight size={15} /></Link>
       </header>
 
@@ -54,7 +114,7 @@ export default function Home() {
         <div className="site-hero-copy">
           <span className="site-kicker">AI for Climate Change · Paddy water and methane</span>
           <h1>See the water under the mud. Save it, and prove it.</h1>
-          <p>AGRI-GRID combines 3D-printed soil probes with satellite radar and AI to tell rice farmers exactly when to irrigate, cutting water and methane with evidence a buyer or government can trust.</p>
+          <p>AGRI-GRID reads the paddy water table with low-cost printed wells, maps flooding from space with a trained Sentinel-1 radar model, and acts only when the two agree. Farmers get one clear SMS; buyers and governments get evidence they can check.</p>
           <div className="site-actions"><a href="#how" className="btn">See how it works</a><Link to="/dashboard" className="btn ghost">Open the dashboard</Link></div>
         </div>
       </section>
@@ -69,27 +129,44 @@ export default function Home() {
 
       <div id="how"><StoryScroll /></div>
 
-      <section id="probe" className="site-sec">
-        <div className="site-wrap site-split">
-          <div>
-            <span className="site-kicker">Hardware</span>
-            <h2>A printed probe that reads water above and below the soil</h2>
-            <p>A PETG tube with copper electrodes on the inside wall. The plastic wall is the insulator, so no metal touches soil and nothing corrodes.</p>
-            <ul className="site-list">
-              <li><Droplets size={16} /> Water strip: standing water from −5 to +100 mm</li>
-              <li><Droplets size={16} /> Four soil bands: 0–5, 5–10, 10–15, 15–20 cm</li>
-              <li><Droplets size={16} /> Band E1 matches the depth C-band radar sees, so ground and satellite can be compared</li>
-              <li><Droplets size={16} /> Read by ESP32 touch channels; calibrated by the oven-dry method</li>
-            </ul>
-            <p className="site-fine">Principle: capacitance (dielectric) soil sensing, the same family as commercial profile probes. Accuracy figures will be published after calibration.</p>
+      <section id="ground" className="site-sec">
+        <div className="site-wrap">
+          <span className="site-kicker">Ground · Dual-Track v2.1</span>
+          <h2>Three instruments, each matched to the water it measures</h2>
+          <p className="site-lead">Standing and perched water is read by ultrasound and by a float, which no clay film can foul. Soil moisture is read separately, at radio frequency, where the soil drains. Any one stream can fail without taking the others down.</p>
+          <DualTrack />
+          <div className="site-streams">
+            {STREAMS.map(({ icon: I, id, t, role, specs, claim }) => (
+              <article key={id} className="site-stream">
+                <header><span className="site-stream-id">{id}</span><div><h3>{t}</h3><small>{role}</small></div><I size={20} /></header>
+                <ul>{specs.map(x => <li key={x}>{x}</li>)}</ul>
+                <p>{claim}</p>
+              </article>
+            ))}
           </div>
-          <div>
-            <Suspense fallback={<div style={{ height: 460, borderRadius: 18, background: '#e9eef0' }} />}><ProbeCutaway chapter={5} height={460} /></Suspense>
-            <div className="site-gallery two" style={{ marginTop: 14 }}>
-              <Photo name="probe-cutaway.jpg" alt="Printed probe, cutaway" ratio="4 / 3" />
-              <Photo name="printer.jpg" alt="3D printer printing the probe" ratio="4 / 3" />
-            </div>
+          <p className="site-fine">All three streams log to one ESP32 with a microSD card and a DS3231 clock, powered by a 2S Li-ion pack through a quiet linear 5 V regulator, so the demo runs 24 hours offline.</p>
+        </div>
+      </section>
+
+      <section id="space" className="site-sec alt">
+        <div className="site-wrap">
+          <span className="site-kicker">Space · Sentinel-1 SAR model</span>
+          <h2>A water map from radar, with an accuracy we can defend</h2>
+          <p className="site-lead">Monsoon cloud hides paddy fields from optical satellites for weeks. C-band radar sees through it. Our model turns each Sentinel-1 pass into the share of every field that is under water.</p>
+          <ol className="site-pipe">{PIPE.map(([t, d], i) => <li key={t}><small>{String(i + 1).padStart(2, '0')}</small><b>{t}</b><p>{d}</p></li>)}</ol>
+          <div className="site-metrics">
+            {SAR_METRICS.map(m => <div key={m.v} className={`site-metric ${m.tone || ''}`}><b>{m.v}</b><p>{m.l}</p><small>{m.s}</small></div>)}
           </div>
+          <p className="site-fine">All scores are mean intersection-over-union per chip on Sen1Floods11. A global pixel-wise score (0.59–0.65) also exists, but it flatters a field-level claim, so we never present it as one. An older Pune model whose headline was a training-set figure is retired, and its number is not quoted anywhere.</p>
+        </div>
+      </section>
+
+      <section id="check" className="site-sec">
+        <div className="site-wrap">
+          <span className="site-kicker">Cross-check · what makes the record trustworthy</span>
+          <h2>Ground and space must agree before anyone acts</h2>
+          <p className="site-lead">Try it: move the well's water level and the radar's wet area. This runs the same rule as the backend, checked case by case against it.</p>
+          <CrossCheck />
         </div>
       </section>
 
@@ -101,7 +178,23 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="who" className="site-sec">
+      <section id="proof" className="site-sec">
+        <div className="site-wrap">
+          <span className="site-kicker">Method</span>
+          <h2>How we got here, and how we will prove it</h2>
+          <ol className="site-evo">{EVOLUTION.map(([v, t, d]) => <li key={v}><small>{v}</small><b>{t}</b><p>{d}</p></li>)}</ol>
+          <p className="site-fine">The archived v5 probe keeps its interactive walkthrough: <Link to="/probe">open the Probe Explorer</Link>.</p>
+          <h3 className="site-h3">Bench tests before the finals</h3>
+          <div className="site-cards three">{TESTS.map(({ icon: I, t, d, m }) => <div key={t} className="site-card"><I size={22} /><h3>{t}</h3><p>{d}</p><span className="badge b-proto">{m}</span></div>)}</div>
+          <h3 className="site-h3">What we claim, and what we will not</h3>
+          <div className="site-claims" role="table" aria-label="Claims we defend and claims we refuse">
+            <div role="row" className="head"><span role="columnheader"><CheckCircle2 size={16} /> We claim</span><span role="columnheader"><XCircle size={16} /> We never claim</span></div>
+            {CLAIMS.map(([yes, no]) => <div role="row" key={yes}><span role="cell">{yes}</span><span role="cell">{no}</span></div>)}
+          </div>
+        </div>
+      </section>
+
+      <section id="who" className="site-sec alt">
         <div className="site-wrap">
           <span className="site-kicker">Precision decisions</span>
           <h2>One field record, five people who act on it</h2>
@@ -109,42 +202,39 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="site-sec alt">
+      <section className="site-sec">
         <div className="site-wrap">
           <span className="site-kicker">Roadmap</span>
-          <h2>From the table to the cluster</h2>
+          <h2>From the bench to the paddy</h2>
           <ol className="site-road">{ROADMAP.map(([w, t, d]) => <li key={t}><small>{w}</small><b>{t}</b><p>{d}</p></li>)}</ol>
         </div>
       </section>
 
-      <section id="evidence" className="site-sec">
+      <section id="evidence" className="site-sec alt">
         <div className="site-wrap">
           <span className="site-kicker">Evidence</span>
-          <h2>From the field and the bench</h2>
+          <h2>From the bench</h2>
           <div className="site-gallery four">
-            <Photo name="field-1.jpg" alt="Field visit photo" caption="Field visit" />
-            <Photo name="field-2.jpg" alt="Paddy field photo" caption="Paddy plot" />
-            <Photo name="prototype-1.jpg" alt="Prototype node photo" caption="Prototype node" />
-            <Photo name="prototype-2.jpg" alt="Bench test photo" caption="Bench test" />
+            {PHOTOS.map(([f, alt, cap]) => <Photo key={f} name={f} alt={alt} caption={cap} />)}
           </div>
+          <p className="site-fine">Team photos of the Round 1 hardware, July 2026. Dual-Track photos will be added as the build is printed.</p>
         </div>
       </section>
 
-      <section id="team" className="site-sec alt">
-        <div className="site-wrap">
-          <span className="site-kicker">Team FusionForge · MITAOE</span>
-          <h2>The team</h2>
-          <div className="site-team">
-            {[['team-1.jpg', 'Team member 1', 'Role'], ['team-2.jpg', 'Team member 2', 'Role'], ['team-3.jpg', 'Team member 3', 'Role'], ['team-4.jpg', 'Team member 4', 'Role']].map(([f, n, r]) => (
-              <div key={f}><Photo name={f} alt={n} ratio="1 / 1" /><b>{n}</b><small>{r}</small></div>))}
+      <section id="team" className="site-sec">
+        <div className="site-wrap site-team-line">
+          <div>
+            <span className="site-kicker">Team FusionForge · MIT Academy of Engineering, Pune</span>
+            <h2>The team</h2>
           </div>
+          <ul>{TEAM.filter(([n]) => n).map(([n, r]) => <li key={n}><b>{n}</b><small>{r}</small></li>)}</ul>
         </div>
       </section>
 
       <footer className="site-foot">
         <div className="site-wrap">
-          <p><b>AGRI-GRID</b> · prototype for the Indradhanu PCCOE International Grand Challenge 2026. Data in the dashboard is simulated unless marked live; nothing here claims a deployment we have not done.</p>
-          <p className="site-fine">Sources: IRRI, Alternate wetting and drying (ghgmitigation.irri.org); CGIAR CCAFS AWD case study (2014); IWMI (2024) on rice's share of global CH₄; Nature Food study on paddy emissions (2026, reported by Vajiram & Ravi). Weather: Open-Meteo. Satellite imagery, when added: contains modified Copernicus Sentinel data.</p>
+          <p><b>AGRI-GRID</b> · prototype for the Indradhanu PCCOE International Grand Challenge 2026. Dashboard data is simulated unless marked live; nothing here claims a deployment we have not done.</p>
+          <p className="site-fine">Sources: IRRI, Alternate wetting and drying (ghgmitigation.irri.org); CGIAR CCAFS AWD case study (2014); IWMI (2024) on rice's share of global CH₄; 2026 study of Indian paddy methane as reported by The Hindu and others (primary paper to be cited once confirmed). SAR training data: Sen1Floods11 (Bonafilia et al., 2020); contains modified Copernicus Sentinel data. Weather: Open-Meteo. Hero photo: Unsplash, used as reference imagery.</p>
         </div>
       </footer>
     </div>
