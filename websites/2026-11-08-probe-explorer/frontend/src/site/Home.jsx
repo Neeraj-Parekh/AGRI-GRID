@@ -11,10 +11,10 @@ import './site.css';
 const heroNodes = NODES.filter(n => n.fieldId === 'AGRI-001').map(n => ({ id: n.id, water: n.water, status: n.status }));
 
 const STATS = [
-  { v: '3.9 Mt', l: 'methane a year from India\'s irrigated paddy fields, slightly more than Germany\'s total methane emissions', s: '2026 study of Indian paddy emissions, as reported in the press' },
+  { v: '3.9 Mt', l: 'methane a year from India\'s irrigated paddy fields', s: '2026 study of Indian paddy emissions, as reported in the press' },
   { v: '30–70%', l: 'less methane when fields follow Alternate Wetting and Drying, with no yield loss', s: 'IRRI' },
   { v: 'up to 30%', l: 'less irrigation water under AWD', s: 'IRRI / CGIAR' },
-  { v: '−15 cm', l: 'the AWD re-irrigation point: below the soil, where a farmer cannot see it', s: 'IRRI' },
+  { v: '−15 cm', l: 'the AWD re-irrigation point: below the soil surface, checked today by hand with a field-water tube', s: 'IRRI' },
 ];
 
 // Dual-Track v2.1 is the build for the PCCOE IGC 2026 finals (20–21 Jan 2027).
@@ -22,24 +22,24 @@ const STREAMS = [
   {
     icon: Waves, id: '1A', t: 'Ultrasonic water-table well', role: 'Primary AWD reading · saturated paddy',
     specs: ['110 mm PVC bore, nothing inside it to echo off', 'JSN-SR04T at 5 V, median of 9 pings', 'Air-column DS18B20 corrects the speed of sound', 'Stops above the 15–20 cm plow pan'],
-    claim: 'Tracks the perched water table from +5 to −15 cm. Bench target: within ±0.5 cm.',
+    claim: 'Designed to track the perched water table from +5 to −15 cm; bench test 1 will measure it against a ±0.5 cm target.',
   },
   {
     icon: Gauge, id: '1B', t: 'Float and reed-ladder well', role: 'Compact backup · no ultrasonics',
-    specs: ['Ø40 × 30 mm float with two Ø8 mm magnets', 'Smooth 12 mm rod, so the float cannot stick', '6–8 reed switches on one wire to the ADC', '25 mm silt sump and a fine mesh sock'],
-    claim: 'Two wires down the rod and roughly 2 cm per step: coarse, but almost nothing to fail.',
+    specs: ['Ø40 × 30 mm float with two Ø8 mm magnets', 'Smooth 12 mm rod, so the float cannot stick', '6–8 reed switches on a resistor ladder, one ADC pin (GPIO36)', '25 mm silt sump and a fine mesh sock'],
+    claim: 'Two wires down the rod and about 12–15 mm resolution, with almost nothing to fail.',
   },
   {
     icon: Radio, id: '2', t: '8–15 MHz C-ring profiler', role: 'Soil moisture where the soil drains',
     specs: ['Copper C-rings on a 32 mm conduit', '74AC14 oscillator + 74HC4040 ÷256 inside the bore', 'ESP32 pulse counter reads each depth', '120 mm surface collar against bypass flow'],
-    claim: 'Calibrated by oven-drying local soil (ASTM D2216) at a recorded bulk density.',
+    claim: 'To be calibrated by oven-drying local soil (ASTM D2216) at a recorded bulk density.',
   },
 ];
 
 const PIPE = [
   ['Sentinel-1 GRD', 'C-band radar, VV and VH, through cloud, day or night'],
-  ['Prepare', 'Backscatter in dB plus the ratio PR = VV − VH, cut to 512 × 512 tiles'],
-  ['ResNet-34 U-Net', 'Trained on Sen1Floods11: 4,384 weakly and 431 hand-labelled chips, BCE + Dice loss'],
+  ['Prepare', 'VV and VH backscatter in dB, cut to 512 × 512 tiles'],
+  ['ResNet-34 U-Net', 'Sen1Floods11: 4,384 weakly labelled chips for training; 431 hand-labelled chips split into train, validation and test'],
   ['Field wet fraction', 'The water mask, clipped to each field boundary, gives one number per field'],
   ['Cross-check', 'Compared with the ground well before any advice goes out'],
 ];
@@ -47,12 +47,12 @@ const PIPE = [
 const SAR_METRICS = [
   { v: '0.3817', l: 'mIoU on the official 90-chip test set', s: 'Our headline. Decision threshold fixed on validation, never tuned on test.', tone: 'head' },
   { v: '0.4122 ± 0.0071', l: 'validation mIoU across 3 training seeds', s: 'How much the score moves from one training run to the next.' },
-  { v: '0.4382', l: 'Bolivia, held out of training', s: '15 chips only. Shows the model travels; we do not use it as a headline.' },
+  { v: '0.4382', l: 'Bolivia, held out of training', s: 'A hint that the model transfers; 15 chips are too few to headline.' },
 ];
 
 const AI = [
-  { icon: Satellite, t: 'SAR water mapping', d: 'ResNet-34 U-Net on Sentinel-1 VV/VH: 0.3817 mIoU on a clean test set. When the model is not loaded, the code says so instead of inventing a mask.', b: ['b-active', 'Measured'] },
-  { icon: ShieldCheck, t: 'Discrepancy engine', d: 'Ground and space are compared only where the comparison makes no hidden assumption. Disagreement goes to a person, never into an average. 70 self-tests guard the rule.', b: ['b-active', 'Built · tested'] },
+  { icon: Satellite, t: 'SAR water mapping', d: 'ResNet-34 U-Net on Sentinel-1 VV/VH: 0.3817 mIoU on the official Sen1Floods11 test split. When the model is not loaded, the code says so instead of inventing a mask.', b: ['b-active', 'Measured'] },
+  { icon: ShieldCheck, t: 'Discrepancy engine', d: 'Ground and space are compared only where the comparison makes no hidden assumption. Disagreement goes to a person, never into an average. backend/space/sar.py runs 70 self-tests, this rule among them.', b: ['b-active', 'Built · tested'] },
   { icon: Cpu, t: 'Probe calibration', d: 'Turns oscillator counts into volumetric water content, fitted to oven-dried local soil at a recorded bulk density.', b: ['b-proto', 'Bench test planned'] },
   { icon: Brain, t: 'Spatial anomaly detection', d: 'Compares drying rates across neighbouring wells. One zone draining far faster than the rest points to a leaking bund, not weather.', b: ['b-sim', 'Prototype · simulated data'] },
 ];
@@ -60,25 +60,25 @@ const AI = [
 const EVOLUTION = [
   ['v4', 'Printed kHz touch probe', 'Dropped: printed PETG can wick water along its layer lines, and kHz readings follow salt and clay films as much as water.'],
   ['v5', 'One-piece printed tube', 'Archived: a tall print wobbles on a bed-slinger printer, and its reference electrode drifted with temperature.'],
-  ['v2.1', 'Dual-Track', 'Water table read by ultrasound and a float, which no clay film can foul. Soil moisture moved up to 8–15 MHz.'],
+  ['v6', 'Dual-Track v2.1', 'Water table read by ultrasound and a float, which no clay film can foul. Soil moisture moved up to 8–15 MHz.'],
 ];
 
 const TESTS = [
   { icon: Activity, t: 'Water-table accuracy', d: 'Three flood-and-drain cycles from +5 to −15 cm in 2.5 cm steps beside a millimetre ruler, logging ultrasound, reeds and both temperatures.', m: 'Target: within ±0.5 cm' },
   { icon: Scale, t: 'Gravimetric calibration', d: 'Pune clay oven-dried at 105–110 °C, sieved, wetted to set water contents and packed in 3–4 cm layers with the bulk density recorded.', m: 'ASTM D2216 method' },
-  { icon: FlaskConical, t: 'Three-way physics benchmark', d: 'The same copper band read first by kHz touch, then by the 8–15 MHz oscillator, in water, salted clay and draining slurry.', m: 'One change: the frequency' },
+  { icon: FlaskConical, t: 'kHz vs MHz salt benchmark', d: 'The same copper band read first by kHz touch, then by the 8–15 MHz oscillator, in water, salted clay and draining slurry.', m: 'Same band and soils; only the read-out changes' },
 ];
 
 const CLAIMS = [
-  ['Tracks perched paddy water tables from +5 to −15 cm, above the plow pan.', 'Works for every crop and every soil.'],
-  ['The 8–15 MHz profiler cuts salt interference sharply compared with kHz touch sensing.', 'Salinity-proof, like a laboratory TDR.'],
+  ['Designed to track perched paddy water tables from +5 to −15 cm above the plow pan; bench test 1 will measure it.', 'Works for every crop and every soil.'],
+  ['We expect the 8–15 MHz profiler to be far less salt-sensitive than kHz touch sensing; bench test 3 will measure by how much.', 'Salinity-proof, like a laboratory TDR.'],
   ['The SAR model scores 0.3817 mIoU on a test set it was never tuned on.', 'A pixel-wise or training-set score as a field-level accuracy.'],
 ];
 
 const WHO = [
   { icon: Smartphone, t: 'Farmer', d: 'One SMS in Marathi, Hindi or English: irrigate, wait, or check a bund.', planned: false },
   { icon: Users, t: 'FPO', d: 'Every member field on one map, with the fields that need a visit first.', planned: false },
-  { icon: Landmark, t: 'Agriculture department', d: 'Verified AWD adoption and water saved, by block and district.', planned: false },
+  { icon: Landmark, t: 'Agriculture department', d: 'AWD adoption and water saved, by block and district, with per-field evidence.', planned: false },
   { icon: Leaf, t: 'Carbon & water credits', d: 'An evidence trail per field: every reading with its well, time and a satellite cross-check.', planned: true },
   { icon: Store, t: 'Marketplaces', d: 'Low-water rice labels, input and insurance offers tied to verified practice.', planned: true },
 ];
@@ -114,7 +114,7 @@ export default function Home() {
         <div className="site-hero-copy">
           <span className="site-kicker">AI for Climate Change · Paddy water and methane</span>
           <h1>See the water under the mud. Save it, and prove it.</h1>
-          <p>AGRI-GRID reads the paddy water table with low-cost printed wells, maps flooding from space with a trained Sentinel-1 radar model, and acts only when the two agree. Farmers get one clear SMS; buyers and governments get evidence they can check.</p>
+          <p>AGRI-GRID reads the paddy water table with low-cost PVC wells and printed parts, maps flooding from space with a trained Sentinel-1 radar model, and uses every radar pass to audit the ground record. Where the two disagree, a person reviews the field. Farmers get one clear SMS; buyers and governments get evidence they can check.</p>
           <div className="site-actions"><a href="#how" className="btn">See how it works</a><Link to="/dashboard" className="btn ghost">Open the dashboard</Link></div>
         </div>
       </section>
@@ -122,7 +122,7 @@ export default function Home() {
       <section id="problem" className="site-sec">
         <div className="site-wrap">
           <h2>Flooded rice is a methane factory, and the fix is already known</h2>
-          <p className="site-lead">Alternate Wetting and Drying works. Farmers rarely use it because nobody can see 15 cm under the soil across a whole field, every day, and nobody can prove it was done.</p>
+          <p className="site-lead">Alternate Wetting and Drying works. Checking a field-water tube by hand, in every field, every day, is the bottleneck, and nobody can prove it was done.</p>
           <div className="site-stats">{STATS.map(s => <div key={s.v} className="site-stat"><b>{s.v}</b><p>{s.l}</p><small>{s.s}</small></div>)}</div>
         </div>
       </section>
@@ -133,7 +133,7 @@ export default function Home() {
         <div className="site-wrap">
           <span className="site-kicker">Ground · Dual-Track v2.1</span>
           <h2>Three instruments, each matched to the water it measures</h2>
-          <p className="site-lead">Standing and perched water is read by ultrasound and by a float, which no clay film can foul. Soil moisture is read separately, at radio frequency, where the soil drains. Any one stream can fail without taking the others down.</p>
+          <p className="site-lead">Standing and perched water is read by ultrasound and by a float, which no clay film can foul. Soil moisture is read separately, at radio frequency, where the soil drains. If one water-table stream fails, the other still reads; all three share one logger.</p>
           <DualTrack />
           <div className="site-streams">
             {STREAMS.map(({ icon: I, id, t, role, specs, claim }) => (
@@ -144,7 +144,7 @@ export default function Home() {
               </article>
             ))}
           </div>
-          <p className="site-fine">All three streams log to one ESP32 with a microSD card and a DS3231 clock, powered by a 2S Li-ion pack through a quiet linear 5 V regulator, so the demo runs 24 hours offline.</p>
+          <p className="site-fine">All three streams log to one ESP32 with a microSD card and a DS3231 clock, powered by a 2S Li-ion pack through a quiet linear 5 V regulator, sized for a 24-hour offline run.</p>
         </div>
       </section>
 
@@ -152,20 +152,20 @@ export default function Home() {
         <div className="site-wrap">
           <span className="site-kicker">Space · Sentinel-1 SAR model</span>
           <h2>A water map from radar, with an accuracy we can defend</h2>
-          <p className="site-lead">Monsoon cloud hides paddy fields from optical satellites for weeks. C-band radar sees through it. Our model turns each Sentinel-1 pass into the share of every field that is under water.</p>
+          <p className="site-lead">Monsoon cloud hides paddy fields from optical satellites for weeks. C-band radar sees through it. Our model turns each Sentinel-1 pass into the share of every field that is under water. It has not yet been validated on paddy fields; the ground wells are how we will check it.</p>
           <ol className="site-pipe">{PIPE.map(([t, d], i) => <li key={t}><small>{String(i + 1).padStart(2, '0')}</small><b>{t}</b><p>{d}</p></li>)}</ol>
           <div className="site-metrics">
             {SAR_METRICS.map(m => <div key={m.v} className={`site-metric ${m.tone || ''}`}><b>{m.v}</b><p>{m.l}</p><small>{m.s}</small></div>)}
           </div>
-          <p className="site-fine">All scores are mean intersection-over-union per chip on Sen1Floods11. A global pixel-wise score (0.59–0.65) also exists, but it flatters a field-level claim, so we never present it as one. An older Pune model whose headline was a training-set figure is retired, and its number is not quoted anywhere.</p>
+          <p className="site-fine">All scores are mean intersection-over-union per chip on Sen1Floods11; 0.3817 is the mean over the 89 readable chips of the 90-chip test split. 82.7% of the weakly labelled training chips share a flood event with validation or test; our audit estimates this lifts validation mIoU by about 0.036. A global pixel-wise score (0.59–0.65) also exists, but it flatters a field-level claim, so we never present it as one. An older Pune model whose headline was a training-set figure is retired, and its number is not quoted anywhere.</p>
         </div>
       </section>
 
       <section id="check" className="site-sec">
         <div className="site-wrap">
           <span className="site-kicker">Cross-check · what makes the record trustworthy</span>
-          <h2>Ground and space must agree before anyone acts</h2>
-          <p className="site-lead">Try it: move the well's water level and the radar's wet area. This runs the same rule as the backend, checked case by case against it.</p>
+          <h2>Each radar pass audits the ground record</h2>
+          <p className="site-lead">The well drives the daily advice. Every 6 to 12 days a Sentinel-1 pass checks it. Try it: move the well's water level and the radar's wet area. This page's copy of the rule matches the backend on 168 test cases.</p>
           <CrossCheck />
         </div>
       </section>
@@ -173,7 +173,7 @@ export default function Home() {
       <section id="ai" className="site-sec alt">
         <div className="site-wrap">
           <span className="site-kicker">AI</span>
-          <h2>Four AI layers, each labelled with how far along it is</h2>
+          <h2>Four software layers, each labelled with how far along it is</h2>
           <div className="site-cards four">{AI.map(({ icon: I, t, d, b }) => <div key={t} className="site-card"><I size={22} /><h3>{t}</h3><p>{d}</p><span className={`badge ${b[0]}`}>{b[1]}</span></div>)}</div>
         </div>
       </section>

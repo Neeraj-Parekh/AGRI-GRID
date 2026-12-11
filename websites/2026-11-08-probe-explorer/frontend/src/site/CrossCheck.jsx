@@ -2,10 +2,10 @@ import { useId, useState } from 'react';
 import { crossCheck, DRY_CM, WET_CM, DRY_MAX_FRACTION, WET_MIN_FRACTION } from './crossCheck.js';
 
 const TONE = {
-  CONSISTENT: ['ok', 'Channels agree', 'Advice can go out automatically.'],
+  CONSISTENT: ['ok', 'Channels agree', 'Logged as corroborated evidence for this field.'],
   DISCREPANCY: ['bad', 'Channels disagree', 'Nothing is averaged. The field goes to a person for review.'],
-  INDETERMINATE: ['warn', 'Not comparable here', 'Between 0 and 3 cm a depth does not predict a wet area, so no verdict is claimed.'],
-  'NO SPACE OBSERVATION': ['idle', 'No satellite pass', 'One sensor is a reading, not evidence. Nothing is corroborated.'],
+  INDETERMINATE: ['warn', 'Not comparable here', 'Between 0 and +3 cm of standing water, depth does not predict a wet area, so no verdict is claimed.'],
+  'NO SPACE OBSERVATION': ['idle', 'No satellite pass', 'The well still drives today\'s advice; the record stays uncorroborated until the next pass.'],
 };
 
 const PRESETS = [
@@ -38,23 +38,25 @@ export default function CrossCheck() {
 
         <label className="xc-field" htmlFor={`${id}-g`}>
           <span><b>Ground</b> · water level at the well <em>{cm(ground)}</em></span>
-          <input id={`${id}-g`} type="range" min={-15} max={8} step={0.5} value={ground} onChange={(e) => setGround(Number(e.target.value))} />
-          <small><span>−15 cm (AWD re-irrigation point)</span><span>soil surface</span><span>+8 cm</span></small>
+          <input id={`${id}-g`} type="range" min={-15} max={8} step={0.5} value={ground} aria-valuetext={cm(ground)} onChange={(e) => setGround(Number(e.target.value))} />
+          <small><span>−15 cm (AWD re-irrigation point)</span><span>+8 cm</span></small>
         </label>
 
         <label className="xc-field" htmlFor={`${id}-f`}>
           <span><b>Space</b> · field area the SAR model calls wet <em>{pass ? pct(fraction) : 'no pass'}</em></span>
-          <input id={`${id}-f`} type="range" min={0} max={1} step={0.01} value={fraction} disabled={!pass} onChange={(e) => setFraction(Number(e.target.value))} />
+          <input id={`${id}-f`} type="range" min={0} max={1} step={0.01} value={fraction} aria-valuetext={pass ? pct(fraction) : 'no pass'} disabled={!pass} onChange={(e) => setFraction(Number(e.target.value))} />
           <small><span>0%</span><span>100%</span></small>
         </label>
 
         <label className="xc-toggle"><input type="checkbox" checked={pass} onChange={(e) => setPass(e.target.checked)} /> Sentinel-1 pass available</label>
       </div>
 
-      <div className={`xc-verdict ${tone}`} aria-live="polite">
+      <div className={`xc-verdict ${tone}`}>
         <small>Verdict</small>
-        <b>{r.status}</b>
-        <p><strong>{head}.</strong> {line}</p>
+        <div aria-live="polite" aria-atomic="true">
+          <b>{r.status}</b>
+          <p><strong>{head}.</strong> {line}</p>
+        </div>
         <dl>
           <div><dt>Ground says</dt><dd>{r.groundSays}</dd></div>
           <div><dt>Space says</dt><dd>{r.sarSays ?? '—'}</dd></div>

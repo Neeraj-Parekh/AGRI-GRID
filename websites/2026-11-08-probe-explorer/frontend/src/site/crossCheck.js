@@ -27,6 +27,7 @@ export function crossCheck(groundCm, fraction) {
   if (typeof groundCm !== 'number' || !Number.isFinite(groundCm)) {
     return { status: 'INVALID GROUND OBSERVATION', review: 'GROUND DEPTH UNREADABLE -- not a sensor disagreement', groundSays: 'UNKNOWN', sarSays: null };
   }
+  groundCm = Math.round(groundCm * 1e4) / 1e4; // sar.py _as_number rounds to 4 places
   if (fraction == null) {
     return { status: 'NO SPACE OBSERVATION', review: 'SPACE OBSERVATION UNAVAILABLE', groundSays: classifyDepth(groundCm), sarSays: null };
   }

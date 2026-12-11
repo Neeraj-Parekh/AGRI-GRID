@@ -9,7 +9,7 @@ const BOM = [
   ['1B', 'Ø40 × 30 mm float, 2 × Ø8 × 3 mm N52 magnets', 'Rides a smooth 12 mm rod in the 60 mm well'],
   ['1B', '6–8 reed switches on a resistor ladder', 'One analogue wire (GPIO36) gives the float step'],
   ['2', '74AC14 + 74HC4040 (÷256)', '8–15 MHz oscillator in the 32 mm bore, counted by the ESP32'],
-  ['2', 'Copper C-rings', 'Capacitive bands at −6, −14, −22 and −30 cm'],
+  ['2', 'Copper C-rings', 'Capacitive bands at several depths inside the root zone'],
   ['Logger', 'ESP32 DevKit V1, microSD, DS3231', 'Logs every stream with a real-time clock, offline'],
   ['Power', '2S Li-ion + LM2940-5.0', 'Quiet linear 5 V rail for the ultrasonic and logic'],
 ];
@@ -17,7 +17,7 @@ const BOM = [
 const TESTS = [
   ['Water-table accuracy', 'Flood-and-drain, +5 to −15 cm in 2.5 cm steps, against a ruler', 'within ±0.5 cm'],
   ['Gravimetric calibration', 'Oven-dried Pune clay (ASTM D2216), packed at a recorded bulk density', 'counts → water content curve'],
-  ['Three-way physics benchmark', 'kHz touch vs 8–15 MHz on the same band, in water, salted clay and slurry', 'salt sensitivity'],
+  ['kHz vs MHz salt benchmark', 'Same copper band and soils read by kHz touch, then by the 8–15 MHz oscillator', 'salt sensitivity'],
 ];
 
 export default function Hardware() {
@@ -27,7 +27,7 @@ export default function Hardware() {
 
     <div className="card" style={{ marginBottom: 16 }}>
       <h3 style={{ margin: '0 0 4px', fontSize: 18, fontWeight: 700 }}>Three streams, one logger</h3>
-      <p style={{ color: 'var(--muted)', fontSize: 13.5, margin: '0 0 12px' }}>Water table by ultrasound (1A) and by float (1B); soil moisture by an 8–15 MHz C-ring profiler (2). Drawn to scale.</p>
+      <p style={{ color: 'var(--muted)', fontSize: 13.5, margin: '0 0 12px' }}>Water table by ultrasound (1A) and by float (1B); soil moisture by an 8–15 MHz C-ring profiler (2). Depths and pipe diameters to scale.</p>
       <DualTrack />
     </div>
 
@@ -49,7 +49,7 @@ export default function Hardware() {
           <tbody>{TESTS.map(([t, m, g]) => <tr key={t}><td><b>{t}</b></td><td>{m}</td><td>{g}</td></tr>)}</tbody>
         </table>
         <p style={{ fontSize: 13.5, lineHeight: 1.6, marginTop: 14 }}>
-          Anomaly flags use an IsolationForest (<code className="inline">backend/anomaly_detector.py</code>); ground-vs-satellite checks use <code className="inline">backend/space/sar.py</code>.
+          The bund-leak flag compares drying rates between neighbouring wells and runs on simulated data for now. Ground-vs-satellite checks use <code className="inline">backend/space/sar.py</code>.
           The archived v5 probe is still explorable in the <Link to="/probe">Probe Explorer</Link>.
         </p>
       </div>

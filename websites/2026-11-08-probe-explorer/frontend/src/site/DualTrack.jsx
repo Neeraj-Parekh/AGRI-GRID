@@ -1,33 +1,37 @@
-// Cross-section of the Dual-Track v2.1 field station, drawn to one vertical scale
-// (6 px per cm) so the depths and bore widths are honest relative to each other.
-// Source of every dimension: master_dual_track_plan.md (Dual-Track v2.1), the
-// authoritative build for the PCCOE IGC 2026 finals. Bore widths use the same scale.
+// Cross-section of the Dual-Track v2.1 field station. Depths and pipe diameters share one
+// scale (6 px per cm); spacing, sensor heads and the logger box are schematic.
+// Dimensions: master_dual_track_plan.md (Dual-Track v2.1), the build for the PCCOE IGC 2026
+// finals. The plan gives no C-ring depths, so those are illustrative.
 const S = 6;            // px per cm
 const SURF = 250;       // y of the soil surface
 const y = (cm) => SURF - cm * S; // cm above (+) or below (−) the surface → svg y
 
 const TICKS = [10, 5, 0, -5, -10, -15, -20, -25, -30, -35];
+const PAN = -20; // plow pan drawn at the deep end of its usual 15–20 cm
+const minus = (t) => String(t).replace('-', '\u2212');
 
 function Label({ x, y: ty, anchor = 'start', children, strong }) {
   return <text x={x} y={ty} textAnchor={anchor} className={strong ? 'dt-lab strong' : 'dt-lab'}>{children}</text>;
 }
 
 export default function DualTrack({ waterCm = -8 }) {
-  const wy = y(waterCm);
+  const w = Math.min(5, Math.max(-15, waterCm));
+  const wy = y(w);
   // Stream 1A: 110 mm well (≈104 mm bore), top ~30 cm above soil, bottom above the plow pan
-  const a = { cx: 210, w: 11 * S, top: y(30), bot: y(-15) };
-  // Stream 1B: 60 mm well, Ø40×30 mm float on a 12 mm rod
-  const b = { cx: 380, w: 6 * S, top: y(20), bot: y(-15) };
+  const a = { cx: 210, w: 11 * S, top: y(30), bot: y(-18) };
+  // Stream 1B: 60 mm well, Ø40×30 mm float on a 12 mm rod; deep enough that the float
+  // centre reaches −15 cm with the 25 mm silt sump below it
+  const b = { cx: 380, w: 6 * S, top: y(20), bot: y(-19.5) };
   // Stream 2: 32 mm conduit C-ring profiler with 120 mm surface collar
-  const c = { cx: 540, w: 3.2 * S, top: y(12), bot: y(-38) };
-  const rings = [-6, -14, -22, -30];
+  const c = { cx: 540, w: 3.2 * S, top: y(12), bot: y(-19) };
+  const rings = [-4, -9, -14];
 
   return (
     <figure className="dt">
-      <div className="dt-scroll">
+      <div className="dt-scroll" tabIndex={0} aria-label="Cross-section diagram; scroll sideways on small screens">
         <svg viewBox="0 0 860 540" role="img" aria-labelledby="dt-title dt-desc">
           <title id="dt-title">Dual-Track v2.1 field station, cross-section</title>
-          <desc id="dt-desc">Three instruments in one paddy plot: a 110 mm ultrasonic water-table well, a 60 mm float and reed-switch backup well, and a 32 mm C-ring soil-moisture profiler, all wired to one logger box. Drawn to one vertical scale.</desc>
+          <desc id="dt-desc">Three instruments in one paddy plot: a 110 mm ultrasonic water-table well, a 60 mm float and reed-switch backup well, and a 32 mm C-ring soil-moisture profiler, all wired to one logger box. Depths and pipe diameters drawn to one scale.</desc>
           <defs>
             <linearGradient id="dt-soil" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stopColor="#7a5b3e" /><stop offset="1" stopColor="#4d3826" />
@@ -41,7 +45,7 @@ export default function DualTrack({ waterCm = -8 }) {
           {/* ground, ponding, plow pan */}
           <rect x="70" y={y(5)} width="780" height={5 * S} fill="#cfe5f3" opacity=".6" />
           <rect x="70" y={SURF} width="780" height={y(-40) - SURF} fill="url(#dt-soil)" />
-          <rect x="70" y={y(-15)} width="780" height={5 * S} fill="url(#dt-pan)" />
+          <rect x="70" y={y(PAN)} width="780" height={5 * S} fill="url(#dt-pan)" />
           <line x1="70" x2="850" y1={SURF} y2={SURF} stroke="#2b1f14" strokeWidth="2" />
           <line x1="70" x2="850" y1={wy} y2={wy} stroke="#6FB6D9" strokeWidth="1.5" strokeDasharray="6 5" />
 
@@ -50,7 +54,7 @@ export default function DualTrack({ waterCm = -8 }) {
           {TICKS.map((t) => (
             <g key={t}>
               <line x1="52" x2="58" y1={y(t)} y2={y(t)} stroke="#65716B" />
-              <text x="48" y={y(t) + 4} textAnchor="end" className="dt-tick">{t > 0 ? `+${t}` : t}</text>
+              <text x="48" y={y(t) + 4} textAnchor="end" className="dt-tick">{t > 0 ? `+${t}` : minus(t)}</text>
             </g>
           ))}
           <text x="14" y={y(12) - 6} className="dt-tick">cm</text>
@@ -59,7 +63,7 @@ export default function DualTrack({ waterCm = -8 }) {
           <line x1="846" x2="846" y1={y(5)} y2={y(-15)} stroke="#2D78B7" strokeWidth="2" markerStart="url(#dt-arr)" markerEnd="url(#dt-arr)" />
           <Label x={838} y={y(-3)} anchor="end" strong>AWD range</Label>
           <Label x={838} y={y(-3) + 15} anchor="end">+5 to −15 cm</Label>
-          <Label x={74} y={y(-15) + 19}>plow pan, 15–20 cm: the wells stop above it</Label>
+          <Label x={74} y={y(PAN) + 19}>plow pan (usually 15–20 cm down): all three stop above it</Label>
           <Label x={74} y={wy - 6}>water table</Label>
 
           {/* Stream 1A: ultrasonic well */}
@@ -114,17 +118,18 @@ export default function DualTrack({ waterCm = -8 }) {
 
           {/* callouts */}
           <Label x={a.cx + a.w / 2 + 8} y={a.top + 8}>JSN-SR04T, median of 9</Label>
-          <Label x={a.cx + a.w / 2 + 8} y={a.top + 38}>air DS18B20 for c(T)</Label>
+          <Label x={a.cx - a.w / 2 - 8} y={a.top + 38} anchor="end">air DS18B20</Label>
+          <Label x={a.cx - a.w / 2 - 8} y={a.top + 53} anchor="end">(speed of sound)</Label>
           <Label x={a.cx + a.w / 2 + 8} y={a.bot - 10}>water DS18B20</Label>
-          <Label x={b.cx + b.w / 2 + 8} y={wy + 4}>Ø40 × 30 mm float, magnets</Label>
-          <Label x={b.cx + b.w / 2 + 8} y={y(1)}>8 reeds, 1-wire ladder</Label>
+          <Label x={b.cx + b.w / 2 + 8} y={wy + 4}>Ø40×30 float</Label>
+          <Label x={b.cx + b.w / 2 + 8} y={y(1)}>6–8 reed ladder</Label>
           <Label x={b.cx + b.w / 2 + 8} y={b.bot - 4}>25 mm silt sump</Label>
           <Label x={c.cx + c.w / 2 + 8} y={c.top + 22}>8–15 MHz oscillator</Label>
           <Label x={c.cx + c.w / 2 + 8} y={y(-14) + 4}>copper C-rings</Label>
           <Label x={c.cx + c.w / 2 + 8} y={SURF - 10}>120 mm collar</Label>
         </svg>
       </div>
-      <figcaption>Cross-section drawn to one scale, depths and bore widths alike. Water table shown at {waterCm} cm. Dimensions from the Dual-Track v2.1 build plan.</figcaption>
+      <figcaption>Depths and pipe diameters drawn to one scale (6 px = 1 cm); spacing, the logger box and the C-ring depths are schematic. Water table shown at {minus(w)} cm. Dimensions from the Dual-Track v2.1 build plan.</figcaption>
     </figure>
   );
 }
