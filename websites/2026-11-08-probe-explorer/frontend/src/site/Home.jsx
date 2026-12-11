@@ -31,9 +31,22 @@ const STREAMS = [
   },
   {
     icon: Radio, id: '2', t: '8–15 MHz C-ring profiler', role: 'Soil moisture where the soil drains',
-    specs: ['Copper C-rings on a 32 mm conduit', '74AC14 oscillator + 74HC4040 ÷256 inside the bore', 'ESP32 pulse counter reads each depth', '120 mm surface collar against bypass flow'],
+    specs: ['Two printed C-ring cartridges on a 32 mm conduit: CH1 at −10 cm, CH2 at −20 cm', '74AC14 oscillator + 74HC4040 ÷256 beside each band', 'ESP32 pulse counter reads each depth (GPIO34/35)', '120 mm surface collar against bypass flow'],
     claim: 'To be calibrated by oven-drying local soil (ASTM D2216) at a recorded bulk density.',
   },
+];
+
+const SELF_CHECK = [
+  ['AGREE', 'Ultrasound (1A) and float (1B) agree within ±12.5 mm, and the soil bands fit that water table. The level is sent on.'],
+  ['SPLIT_1A_1B', 'The two wells disagree by more than ±12.5 mm. The record is marked ground suspect before any satellite comparison.'],
+  ['SOIL_CONTRADICTS_TABLE', 'The wells say the soil is saturated but CH1 reads dry, or the reverse. One of them is wrong, and the node says so.'],
+  ['BELOW_WELL_RANGE', 'The water table has dropped below the wells (about −15 cm). Only the soil bands still read, and the record says that.'],
+];
+
+const HYPOTHESES = [
+  ['H1', '1A and 1B agree within ±12.5 mm over flood-and-drain cycles from +5 to −15 cm', 'Bench test 1, against a mm ruler', 'Not done'],
+  ['H2', 'CH1\'s frequency shifts clearly when the water table crosses its depth (−10 cm)', 'The same bucket test, with Stream 2 beside 1A', 'Not done'],
+  ['H3', 'On overpass days, the node\'s flooded (≥ 3 cm) and dry (≤ 0 cm) readings match the radar\'s wet fraction at the extremes more often than chance, and every miss traces to one channel', 'A field season with the model wired in', 'Future work'],
 ];
 
 const PIPE = [
@@ -145,6 +158,27 @@ export default function Home() {
             ))}
           </div>
           <p className="site-fine">All three streams log to one ESP32 with a microSD card and a DS3231 clock, powered by a 2S Li-ion pack through a quiet linear 5 V regulator, sized for a 24-hour offline run.</p>
+
+          <div className="site-selfcheck">
+            <div>
+              <span className="site-kicker">The node checks itself first</span>
+              <h3>One quantity, measured two ways, then checked against a third physics</h3>
+              <p>Published IoT water loggers agreed with manual readings only about 90% of the time in one 2026 field study, so a single sensor's fault looks like data. Ours compares sound, a magnetic float and soil capacitance, and attaches the result to every reading. If the node disagrees with itself, the record says so and the satellite is not blamed. These states are the design; the firmware rule is not written yet.</p>
+            </div>
+            <dl>{SELF_CHECK.map(([k, d]) => <div key={k}><dt><code>{k}</code></dt><dd>{d}</dd></div>)}</dl>
+          </div>
+
+          <div className="site-cad">
+            <div className="site-cad-head">
+              <span className="site-kicker">Print-ready parts · CAD v2.3, 12 Dec 2026</span>
+              <h3>Every part drawn to size and checked before printing</h3>
+              <p>17 parts for a Bambu Lab A1 in PETG. Each one is checked to be watertight and a single body, to fit the bed, and to slice without warnings, with real slicer weights: about 1.1 kg of filament and 53 hours of printing. The well and conduit depths in the diagram above come from these files. Nothing has been printed yet.</p>
+            </div>
+            <div className="site-cad-figs">
+              <Photo name="cad-parts-v2.3.jpg" ratio="1600 / 1085" alt="Rendered sheet of the 17 printed parts: well segments, sump cap, float, caps, C-ring cartridges, nose plug, collar and the logger enclosure" caption="All printed parts, rendered from the CAD files. Target design, not printed yet." />
+              <Photo name="cad-sections-v2.3.jpg" ratio="1800 / 1050" alt="Cut-away section drawings of the assembled wells and the C-ring conduit" caption="Assembly sections: how the parts stack in each well and in the conduit." />
+            </div>
+          </div>
         </div>
       </section>
 
@@ -186,6 +220,14 @@ export default function Home() {
           <p className="site-fine">The archived v5 probe keeps its interactive walkthrough: <Link to="/probe">open the Probe Explorer</Link>.</p>
           <h3 className="site-h3">Bench tests before the finals</h3>
           <div className="site-cards three">{TESTS.map(({ icon: I, t, d, m }) => <div key={t} className="site-card"><I size={22} /><h3>{t}</h3><p>{d}</p><span className="badge b-proto">{m}</span></div>)}</div>
+          <h3 className="site-h3">The research question and what each test settles</h3>
+          <p className="site-fine">Can a cheap node that checks itself make each radar pass a fair audit of the ground record, so that a disagreement points to one faulty channel instead of being averaged away?</p>
+          <div className="site-hyp" style={{ overflowX: 'auto' }}>
+            <table className="tbl">
+              <thead><tr><th>#</th><th>Hypothesis</th><th>How it is tested</th><th>Status</th></tr></thead>
+              <tbody>{HYPOTHESES.map(([h, t, m, st]) => <tr key={h}><td><b>{h}</b></td><td>{t}</td><td>{m}</td><td><span className="badge b-proto">{st}</span></td></tr>)}</tbody>
+            </table>
+          </div>
           <h3 className="site-h3">What we claim, and what we will not</h3>
           <div className="site-claims" role="table" aria-label="Claims we defend and claims we refuse">
             <div role="row" className="head"><span role="columnheader"><CheckCircle2 size={16} /> We claim</span><span role="columnheader"><XCircle size={16} /> We never claim</span></div>
