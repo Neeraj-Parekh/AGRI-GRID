@@ -9,7 +9,7 @@ const BOM = [
   ['1B', 'Ø40 × 30 mm float, 2 × Ø8 × 3 mm N52 magnets', 'Rides a smooth 12 mm rod in the 60 mm well'],
   ['1B', '6–8 reed switches on a resistor ladder', 'One analogue wire (GPIO36) gives the float step'],
   ['2', '74AC14 + 74HC4040 (÷256)', '8–15 MHz oscillator in the 32 mm bore, counted by the ESP32'],
-  ['2', 'Copper C-rings in 2 printed cartridges', 'CH1 centred at −10 cm and CH2 at −20 cm (CAD v2.3)'],
+  ['2', 'Copper C-rings in 2 printed cartridges', 'CH1 centred at −10 cm and CH2 at −20 cm (CAD v2.4)'],
   ['Logger', 'ESP32 DevKit V1, microSD, DS3231', 'Logs every stream with a real-time clock, offline, in the printed E-01 box'],
   ['Power', '2S Li-ion + LM2940-5.0', 'Quiet linear 5 V rail for the ultrasonic and logic'],
 ];
@@ -32,11 +32,12 @@ export default function Hardware() {
     </div>
 
     <div className="card" style={{ marginBottom: 16 }}>
-      <h3 style={{ margin: '0 0 4px', fontSize: 18, fontWeight: 700 }}>Printed parts · CAD v2.3</h3>
-      <p style={{ color: 'var(--muted)', fontSize: 13.5, margin: '0 0 12px' }}>17 parts for a Bambu Lab A1 in PETG: about 1.1 kg of filament and 53 hours of printing. Each part is checked to be watertight, to fit the bed and to slice without warnings. Not printed yet.</p>
+      <h3 style={{ margin: '0 0 4px', fontSize: 18, fontWeight: 700 }}>Printed parts · CAD v2.4</h3>
+      <p style={{ color: 'var(--muted)', fontSize: 13.5, margin: '0 0 12px' }}>20 parts for a Bambu Lab A1 in PETG: about 1.3 kg of filament and 63 hours of printing. Each part is checked to be watertight, to fit the bed and to slice without warnings. The box hangs glands-down on a post bracket, and every gland is engraved with its cable. Not printed yet.</p>
       <div className="site-cad-figs">
-        <Photo name="cad-parts-v2.3.jpg" ratio="1600 / 1085" alt="Rendered sheet of the 17 printed parts" caption="All printed parts, rendered from the CAD files." />
-        <Photo name="cad-sections-v2.3.jpg" ratio="1800 / 1050" alt="Cut-away section drawings of the assembled wells and conduit" caption="Assembly sections of each well and the C-ring conduit." />
+        <Photo name="cad-parts-v2.4.jpg" ratio="1600 / 1000" alt="Rendered sheet of the 20 printed parts" caption="All printed parts, rendered from the CAD files." />
+        <Photo name="cad-field-layout-v2.4.jpg" ratio="1600 / 853" alt="Plan and side view of one node in the field, with cable runs" caption="Field layout: well spacing, heights and the cable for each gland." />
+        <Photo name="cad-sections-v2.4.jpg" className="wide" ratio="1600 / 386" alt="Half sections of the float well, the ultrasonic cap, the C-ring probe and the open enclosure" caption="Assembly sections: float well, ultrasonic cap, C-ring probe and enclosure." />
       </div>
     </div>
 

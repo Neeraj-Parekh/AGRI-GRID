@@ -170,13 +170,13 @@ export default function Home() {
 
           <div className="site-cad">
             <div className="site-cad-head">
-              <span className="site-kicker">Print-ready parts · CAD v2.3, 12 Dec 2026</span>
+              <span className="site-kicker">Print-ready parts · CAD v2.4, 12 Dec 2026</span>
               <h3>Every part drawn to size and checked before printing</h3>
-              <p>17 parts for a Bambu Lab A1 in PETG. Each one is checked to be watertight and a single body, to fit the bed, and to slice without warnings, with real slicer weights: about 1.1 kg of filament and 53 hours of printing. The well and conduit depths in the diagram above come from these files. Nothing has been printed yet.</p>
+              <p>20 parts for a Bambu Lab A1 in PETG, about 1.3 kg of filament and 63 hours of printing. Each one is checked to be watertight and a single body, to fit the bed, and to slice without warnings. The oscillator boards, their cables and the post bracket are modelled inside the assembly, so nothing clashes, and two independent reviews checked the design. The depths in the diagram above come from these files. Nothing has been printed yet.</p>
             </div>
             <div className="site-cad-figs">
-              <Photo name="cad-parts-v2.3.jpg" ratio="1600 / 1085" alt="Rendered sheet of the 17 printed parts: well segments, sump cap, float, caps, C-ring cartridges, nose plug, collar and the logger enclosure" caption="All printed parts, rendered from the CAD files. Target design, not printed yet." />
-              <Photo name="cad-sections-v2.3.jpg" ratio="1800 / 1050" alt="Cut-away section drawings of the assembled wells and the C-ring conduit" caption="Assembly sections: how the parts stack in each well and in the conduit." />
+              <Photo name="cad-parts-v2.4.jpg" ratio="1600 / 1000" alt="Rendered sheet of the 20 printed parts: well segments, sump cap, float, caps, C-ring cartridges, spacers, nose plug, collar, the logger enclosure and its post bracket" caption="All printed parts, rendered from the CAD files. Target design, not printed yet." />
+              <Photo name="cad-field-layout-v2.4.jpg" ratio="1600 / 853" alt="Plan and side view of one node in the field: the three wells 30 to 40 cm apart around a post, with every cable run measured" caption="One node in the field. The whole node fits inside one 10 m Sentinel-1 pixel." />
             </div>
           </div>
         </div>

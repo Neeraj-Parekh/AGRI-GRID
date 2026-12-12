@@ -11,9 +11,10 @@ Each file here replaces a dashed placeholder automatically. Keep each image unde
 
 Do not use the optical water-segmentation images from `frontend/imagery/` as SAR output: they are optical scenes, not radar.
 
-## CAD v2.3 renders (added 12 Dec 2026)
+## CAD v2.4 renders (updated 12 Dec 2026)
 
-- `cad-parts-v2.3.jpg`: the 17-part sheet rendered from the team's CAD v2.3 package (`renders/` in that package), title row cropped.
-- `cad-sections-v2.3.jpg`: assembly section plots from the same package.
+- `cad-parts-v2.4.jpg`: the 20-part sheet from the team's CAD v2.4 package (`renders/parts_sheet.png`).
+- `cad-field-layout-v2.4.jpg`: plan and side view of one node in the field (`renders/field_layout.png`).
+- `cad-sections-v2.4.jpg`: assembly half sections (`renders/assembly_sections.png`), cropped to the drawings.
 
 These are renders of the design, not photos. Nothing has been printed yet. Re-export them from the CAD package when it changes.

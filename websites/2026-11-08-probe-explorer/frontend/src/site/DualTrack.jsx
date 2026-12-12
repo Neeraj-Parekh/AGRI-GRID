@@ -1,6 +1,6 @@
 // Cross-section of the Dual-Track v2.1 field station. Depths and pipe diameters share one
 // scale (6 px per cm); spacing, sensor heads and the logger box are schematic.
-// Dimensions: master_dual_track_plan.md (Dual-Track v2.1) and the team's print-ready CAD v2.3
+// Dimensions: master_dual_track_plan.md (Dual-Track v2.1) and the team's print-ready CAD v2.4
 // (C-ring bands at −10 and −20 cm, conduit nose at −33.5 cm, 1A transducer ≥ 30 cm above +5 cm).
 const S = 6;            // px per cm
 const SURF = 280;       // y of the soil surface
@@ -17,13 +17,13 @@ function Label({ x, y: ty, anchor = 'start', children, strong }) {
 export default function DualTrack({ waterCm = -8 }) {
   const w = Math.min(5, Math.max(-15, waterCm));
   const wy = y(w);
-  // Stream 1A: 110 mm well (≈104 mm bore), top ~30 cm above soil, bottom above the plow pan
-  const a = { cx: 210, w: 11 * S, top: y(36), bot: y(-18) };
+  // Stream 1A: 110 mm well (≈104 mm bore), top 37 cm above soil (CAD v2.4), bottom above the plow pan
+  const a = { cx: 210, w: 11 * S, top: y(37), bot: y(-18) };
   // Stream 1B: 60 mm well, Ø40×30 mm float on a 12 mm rod; deep enough that the float
   // centre reaches −15 cm with the 25 mm silt sump below it
-  const b = { cx: 380, w: 6 * S, top: y(20), bot: y(-19.5) };
+  const b = { cx: 380, w: 6 * S, top: y(9), bot: y(-19.5) };
   // Stream 2: 32 mm conduit, two C-ring cartridges (CH1 −10 cm, CH2 −20 cm), 120 mm surface collar
-  const c = { cx: 540, w: 3.2 * S, top: y(16.5), bot: y(-33.5) };
+  const c = { cx: 540, w: 3.2 * S, top: y(15), bot: y(-30) };
   const rings = [-10, -20];
 
   return (
@@ -31,7 +31,7 @@ export default function DualTrack({ waterCm = -8 }) {
       <div className="dt-scroll" tabIndex={0} aria-label="Cross-section diagram; scroll sideways on small screens">
         <svg viewBox="0 0 860 560" role="img" aria-labelledby="dt-title dt-desc">
           <title id="dt-title">Dual-Track v2.1 field station, cross-section</title>
-          <desc id="dt-desc">Three instruments in one paddy plot: a 110 mm ultrasonic water-table well, a 60 mm float and reed-switch backup well, and a 32 mm C-ring soil-moisture profiler, all wired to one logger box. Depths and pipe diameters drawn to one scale; dimensions from CAD v2.3.</desc>
+          <desc id="dt-desc">Three instruments in one paddy plot: a 110 mm ultrasonic water-table well, a 60 mm float and reed-switch backup well, and a 32 mm C-ring soil-moisture profiler, all wired to one logger box. Depths and pipe diameters drawn to one scale; dimensions from CAD v2.4.</desc>
           <defs>
             <linearGradient id="dt-soil" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stopColor="#7a5b3e" /><stop offset="1" stopColor="#4d3826" />
@@ -130,7 +130,7 @@ export default function DualTrack({ waterCm = -8 }) {
           <Label x={c.cx + c.w / 2 + 8} y={SURF - 10}>120 mm collar</Label>
         </svg>
       </div>
-      <figcaption>Depths and pipe diameters drawn to one scale (6 px = 1 cm); spacing and the logger box are schematic. Water table shown at {minus(w)} cm. Dimensions from the Dual-Track v2.1 plan and the team's CAD v2.3.</figcaption>
+      <figcaption>Depths and pipe diameters drawn to one scale (6 px = 1 cm); spacing and the logger box are schematic. Water table shown at {minus(w)} cm. Dimensions from the Dual-Track v2.1 plan and the team's CAD v2.4.</figcaption>
     </figure>
   );
 }
