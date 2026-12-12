@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root{
-  --bg:#F5F6F1; --surface:#FFFFFF; --text:#16231D; --muted:#65716B;
+  --bg:#F5F6F1; --surface:#FFFFFF; --text:#16231D; --muted:#5A6660;
   --dark:#073B2A; --forest:#0B2E22; --green:#2F7D46; --accent:#79C95B;
   --water:#2D78B7; --soft:#6FB6D9; --amber:#D99A25; --red:#C94D3D;
   --border:#E4E7E0; --radius:14px;
@@ -174,7 +174,7 @@ pre.code{background:var(--forest);color:#D9EBDD;padding:16px 18px;border-radius:
   .chips{gap:6px}
   .chip{padding:8px 12px;font-size:13px}
 }
-:focus-visible{outline:3px solid var(--soft);outline-offset:2px}
+:focus-visible{outline:3px solid var(--water);outline-offset:2px}
 ::selection{background:rgba(47,125,70,.2)}
 
 /* added: decision rows stack on narrow screens */
