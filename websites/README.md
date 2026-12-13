@@ -22,13 +22,6 @@ the probe chapters and the mirror. Port **5173 is the canonical site**: it is th
 and the one the video script's `/probe?record=1` links assume. Port 5174 serves the previous
 4 Nov build only as a rollback.
 
-
-### Why the Yenprotek mirror must stay local
-
-It is a rebranded copy of `yenprotek.com`. The photography, case studies and copy are not ours
-to publish. Keep it on the laptop as a visual reference for framing, lighting and section
-order; never add it to a Vercel project or the submission repo.
-
 ## The latest build (this folder)
 
 `2026-11-08-probe-explorer/` is a complete source snapshot of commit `6c57bd5`, taken from
