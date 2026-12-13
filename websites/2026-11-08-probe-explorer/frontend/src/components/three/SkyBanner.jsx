@@ -13,7 +13,7 @@ function webglOK() {
  * props: nodes [{id:'A1', water:cm, status:'normal'|'watch'|'alert'}], lat, lng,
  *        height (css), liveWeather (bool), showControls (bool), interactive (bool), stage (0..1), sar (bool), className
  */
-export default function SkyBanner({ nodes, lat = 18.52, lng = 73.85, height = 300, liveWeather = true, showControls = true, interactive = false, stage, sar, sarImage, className = '', caption, weatherData = null }) {
+export default function SkyBanner({ nodes, lat = 18.52, lng = 73.85, height = 300, liveWeather = true, showControls = true, interactive = false, stage, sar, sarImage, className = '', caption, weatherData = null, fallbackImage = 'media/paddy-hero.jpg', fallbackCredit = 'Reference photo · Unsplash' }) {
   const ref = useRef(null);
   const api = useRef(null);
   const [time, setTime] = useState('live');
@@ -40,7 +40,9 @@ export default function SkyBanner({ nodes, lat = 18.52, lng = 73.85, height = 30
 
   return (
     <div className={`ag-sky ${className}`} style={{ height }}>
-      {failed ? <div className="ag-sky-fallback" role="img" aria-label="Paddy field with sensor nodes (3D view unavailable on this device)" /> : <div ref={ref} className="ag-sky-canvas" />}
+      {failed
+        ? <div className="ag-sky-fallback photo" role="img" aria-label="Paddy field (photo shown because the 3D view needs WebGL)" style={fallbackImage ? { backgroundImage: `url(${import.meta.env.BASE_URL}${fallbackImage})` } : undefined}>{fallbackImage && fallbackCredit && <span className="ag-sky-credit">{fallbackCredit}</span>}</div>
+        : <div ref={ref} className="ag-sky-canvas" />}
       {caption && <div className="ag-sky-caption">{caption}</div>}
       {showControls && !failed && (
         <div className="ag-sky-times" role="group" aria-label="Time of day">
