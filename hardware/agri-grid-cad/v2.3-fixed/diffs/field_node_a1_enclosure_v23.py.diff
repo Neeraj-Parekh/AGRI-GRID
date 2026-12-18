@@ -1,0 +1,213 @@
+--- v2.3/field_node_a1_enclosure_v23.py
++++ v2.3a/field_node_a1_enclosure_v23.py
+@@ -1,5 +1,14 @@
+ """
+-AGRI-GRID P1 — Field Node A1 Weatherproof Enclosure (v2.3)
++AGRI-GRID P1 — Field Node A1 Weatherproof Enclosure (v2.3a)
++
++v2.3a review fixes (19 Dec 2026):
++  - Lid tongue 1.60 -> 0.50 mm: a 2.0 mm cord in the 2.0 mm groove is now squeezed
++    about 25% (normal for a static face seal) instead of ~80% (lid would not close).
++  - The five loose-module boss sets are replaced by one carrier board (the AGRI-GRID
++    Node A1 mainboard, 95 x 60 mm, or the 90 x 70 mm perfboard cut to 95 x 60) on four
++    8 mm M3 bosses, plus the 2S2P holder turned lengthwise along the left wall.
++    Real ESP32 DevKit, buck, RTC and microSD modules do not have four corner holes.
++  - Output folder can be set with the AGRI_ENCLOSURE_OUT environment variable.
+ Target Printer: Bambu Lab A1 (256 x 256 x 256 mm, 0.4 mm nozzle, PETG HS, 0.20 mm layers)
+ 
+ Outer Envelope: 150.0 x 110.0 x 70.0 mm (Base 58.0 mm + Lid 12.0 mm)
+@@ -8,20 +17,19 @@
+   (a) 01_enclosure_base (150 x 110 x 58 mm):
+       - 3.0 mm perimeter walls & 3.0 mm solid waterproof floor, R=8.0 mm outer corners.
+       - Internal M3 mounting bosses (Ø6.4 mm OD, Ø2.8 mm pilot, 6.0 mm standoff height)
+-        arranged with >= 5 mm routing channels and zero clash for:
+-          * 2S2P 18650 Battery Holder (76 x 42 mm)
+-          * ESP32-WROOM-32 DevKit V1 (55 x 28 mm)
+-          * 5V Synchronous Buck Converter (43 x 21 mm)
+-          * MicroSD VSPI Module (42 x 24 mm)
+-          * DS3231 RTC I2C Module (38 x 22 mm)
++        arranged with >= 4 mm routing channels and zero clash for (v2.3a):
++          * 2S2P 18650 Battery Holder (42 x 76 mm, lengthwise on the left wall)
++          * Node A1 carrier board 95 x 60 mm on 4x 8 mm M3 bosses at the board's own
++            holes (ESP32 DevKit, RTC, microSD and 5 V regulator all sit on the board)
+       - 4 full-height corner M4 bosses at (+/-65.0, +/-45.0 mm) with blind top M4
+         lid-screw bores (14 mm deep) and blind rear M4 pole-bracket bores (10 mm deep,
+         zero floor penetration into the waterproof electronics cavity).
+       - 2.5 mm wide x 2.0 mm deep perimeter gasket groove on the 5.5 mm upper rim lip.
+       - 3 cable gland ports on bottom (-Y) wall: 2x PG7 (Ø12.5 mm) + 1x PG9 (Ø15.2 mm).
+   (b) 02_enclosure_lid (150 x 110 x 12 mm):
+-      - Perimeter compression tongue (2.10 mm wide x 1.60 mm tall -> 0.20 mm radial
+-        clearance on both walls of the 2.50 mm base gasket groove, 0.40 mm gasket crush space).
++      - Perimeter compression tongue (2.10 mm wide x 0.50 mm tall -> 0.20 mm radial
++        clearance on both walls of the 2.50 mm base gasket groove; squeezes a 2.0 mm
++        silicone cord by 0.5 mm = 25%).
+       - 4 counterbored M4 holes (Ø4.4 mm through, Ø8.2 x 4.5 mm SHCS counterbore).
+   (c) 03_pole_mount_bracket:
+       - Rear cylindrical saddle engineered for 110 mm OD PVC stilling well riser
+@@ -34,7 +42,7 @@
+ import os
+ import cadquery as cq
+ 
+-OUT_DIR = "/home/mitaoe/agri-grid-dual-track/enclosure_v23"
++OUT_DIR = os.environ.get("AGRI_ENCLOSURE_OUT", "/home/mitaoe/agri-grid-dual-track/enclosure_v23")
+ STEP_DIR = os.path.join(OUT_DIR, "step")
+ STL_DIR = os.path.join(OUT_DIR, "stl_print")
+ os.makedirs(STEP_DIR, exist_ok=True)
+@@ -59,7 +67,9 @@
+ GROOVE_OUTER_OFF = 1.50 # Distance from outer perimeter to groove outer edge
+ TONGUE_CLEAR = 0.20     # Clearance on BOTH inner & outer walls of groove
+ TONGUE_W = GROOVE_W - 2.0 * TONGUE_CLEAR  # 2.10 mm
+-TONGUE_H = 1.60         # Leaves 0.40 mm axial space for silicone O-ring / TPU seal
++TONGUE_H = 0.50         # v2.3a: was 1.60 (crushed a 2 mm cord by 80%). 0.50 -> 25% squeeze
++GASKET_CORD_D = 2.00    # Ø2.0 mm silicone cord laid in the groove
++GASKET_SQUEEZE_RANGE = (0.15, 0.35)  # usual static face-seal squeeze
+ 
+ # 4 Corner M4 Bosses (solid full-height columns cleanly merged into rim shelf)
+ CORNER_BOSS_XY = [(-65.5, -45.5), (65.5, -45.5), (-65.5, 45.5), (65.5, 45.5)]
+@@ -79,14 +89,21 @@
+     ("PG7_right",  38.0, PG7_D),
+ ]
+ 
+-# Internal PCB Modules: (name, cx, cy, size_x, size_y, hole_inset)
++# Internal boards (v2.3a): (name, cx, cy, size_x, size_y, [boss xy...], boss_height)
++# Carrier board frame: KiCad x right / y down from the board's top-left corner,
++# mapped as X = -24.5 + x_pcb, Y = 30.0 - y_pcb (screw terminals face the -Y glands).
++CARRIER_X0, CARRIER_Y0 = -24.5, 30.0
++CARRIER_HOLES_PCB = [(3.5, 3.5), (91.5, 3.5), (4.0, 40.3), (88.5, 56.5)]
++CARRIER_BOSS_H = 8.0    # clears THT leads and solder on the underside
++BATT_CX, BATT_CY, BATT_SX, BATT_SY, BATT_INSET = -49.5, -2.0, 42.0, 76.0, 4.0
+ MODULES = [
+-    ("battery_2s2p_18650", -21.0,  23.0, 76.0, 42.0, 4.0),
+-    ("microsd_vspi",        43.0,  26.0, 42.0, 24.0, 3.0),
+-    ("ds3231_rtc",          43.0,  -3.0, 38.0, 22.0, 3.0),
+-    ("esp32_wroom_32",     -31.0, -19.0, 55.0, 28.0, 3.0),
+-    ("buck_5v_sync",        28.0, -29.5, 43.0, 21.0, 3.0),
++    ("battery_2s2p_18650", BATT_CX, BATT_CY, BATT_SX, BATT_SY,
++     [(BATT_CX + sx * (BATT_SX / 2 - BATT_INSET), BATT_CY + sy * (BATT_SY / 2 - BATT_INSET))
++      for sx in (-1, 1) for sy in (-1, 1)], 6.0),
++    ("node_a1_carrier_95x60", CARRIER_X0 + 47.5, CARRIER_Y0 - 30.0, 95.0, 60.0,
++     [(CARRIER_X0 + x, CARRIER_Y0 - y) for x, y in CARRIER_HOLES_PCB], CARRIER_BOSS_H),
+ ]
++WALL_MARGIN = 1.5
+ 
+ M3_BOSS_OD = 6.4
+ M3_BOSS_H = 6.0         # Standoff height above internal floor (top at Z=9.0 mm)
+@@ -125,11 +142,13 @@
+     inner_x = BOX_L / 2.0 - WALL_T  # 72.0
+     inner_y = BOX_W / 2.0 - WALL_T  # 52.0
+     boxes = []
+-    for name, cx, cy, sx, sy, inset in MODULES:
++    for name, cx, cy, sx, sy, holes, _bh in MODULES:
+         x0, x1 = cx - sx / 2.0, cx + sx / 2.0
+         y0, y1 = cy - sy / 2.0, cy + sy / 2.0
+-        assert x0 >= -inner_x + 2.0 and x1 <= inner_x - 2.0, f"{name} breaches X wall"
+-        assert y0 >= -inner_y + 8.0 and y1 <= inner_y - 2.0, f"{name} breaches Y wall/glands"
++        assert x0 >= -inner_x + WALL_MARGIN and x1 <= inner_x - WALL_MARGIN, f"{name} breaches X wall"
++        assert y0 >= -inner_y + 8.0 and y1 <= inner_y - WALL_MARGIN, f"{name} breaches Y wall/glands"
++        for hx, hy in holes:
++            assert x0 + 3.0 <= hx <= x1 - 3.0 and y0 + 3.0 <= hy <= y1 - 3.0, f"{name} boss off board"
+         for bx, by in CORNER_BOSS_XY:
+             br = CORNER_BOSS_OD / 2.0 + 0.5
+             # Check bounding box clearance against corner boss circle
+@@ -231,23 +250,18 @@
+     # 5. Internal M3 mounting bosses for all 5 electronics modules
+     boss_solid = None
+     hole_solid = None
+-    for _, cx, cy, sx, sy, inset in MODULES:
+-        hx = sx / 2.0 - inset
+-        hy = sy / 2.0 - inset
+-        for sx_sign in (-1.0, 1.0):
+-            for sy_sign in (-1.0, 1.0):
+-                px = cx + sx_sign * hx
+-                py = cy + sy_sign * hy
++    for _, cx, cy, sx, sy, holes, boss_h in MODULES:
++        for px, py in holes:
+                 b = (
+                     cq.Workplane("XY")
+                     .workplane(offset=FLOOR_T - 0.5)
+                     .center(px, py)
+                     .circle(M3_BOSS_OD / 2.0)
+-                    .extrude(M3_BOSS_H + 0.5)
++                    .extrude(boss_h + 0.5)
+                 )
+                 h = (
+                     cq.Workplane("XY")
+-                    .workplane(offset=FLOOR_T + M3_BOSS_H - M3_PILOT_DEPTH)
++                    .workplane(offset=FLOOR_T + boss_h - M3_PILOT_DEPTH)
+                     .center(px, py)
+                     .circle(M3_PILOT_D / 2.0)
+                     .extrude(M3_PILOT_DEPTH + 0.5)
+@@ -464,7 +478,7 @@
+     p_lid = make_enclosure_lid()
+     p_bracket = make_pole_mount_bracket()
+ 
+-    print("=== Field Node A1 Enclosure v2.3 Part Exports ===")
++    print("=== Field Node A1 Enclosure v2.3a Part Exports ===")
+     parts_audit = [
+         export_part("01_enclosure_base", p_base, print_rot_x=0.0),
+         export_part("02_enclosure_lid", p_lid, print_rot_x=180.0),
+@@ -481,6 +495,18 @@
+     assert abs(box_bb.ylen - BOX_W) < 0.05, f"Outer Y mismatch: {box_bb.ylen}"
+     assert abs(box_bb.zlen - TOTAL_H) < 0.05, f"Outer Z mismatch: {box_bb.zlen}"
+ 
++    # v2.3a: gasket squeeze check. The cord fills the groove to the rim face (Z=58);
++    # the tongue presses it down by TONGUE_H when the lid seats on the rim.
++    squeeze = TONGUE_H / GASKET_CORD_D
++    assert GROOVE_D >= GASKET_CORD_D - 1e-6, "groove shallower than cord"
++    assert GASKET_SQUEEZE_RANGE[0] <= squeeze <= GASKET_SQUEEZE_RANGE[1], f"cord squeeze {squeeze:.2f}"
++    tongue_probe = asm_lid.intersect(
++        cq.Workplane("XY").box(BOX_L, BOX_W, 5.0, centered=(True, True, False)).translate((0, 0, BASE_H - 5.0))
++    )
++    tz = tongue_probe.val().BoundingBox()
++    assert abs(tz.zmin - (BASE_H - TONGUE_H)) < 0.01, f"tongue bottom at {tz.zmin}"
++    print(f"  gasket: tongue {TONGUE_W:.2f} x {TONGUE_H:.2f} mm in {GROOVE_W:.2f} x {GROOVE_D:.2f} groove -> cord squeeze {100*squeeze:.0f}%")
++
+     # Verify ZERO clash across all 3 assembled parts
+     asm_shapes = [
+         ("enclosure_base", asm_base),
+@@ -499,12 +525,12 @@
+     assy = cq.Assembly()
+     for nm_k, shp in asm_shapes:
+         assy.add(shp, name=nm_k)
+-    assy.save(os.path.join(STEP_DIR, "AGRI_GRID_FieldNodeA1_Enclosure_v2_3_assembly.step"))
++    assy.save(os.path.join(STEP_DIR, "AGRI_GRID_FieldNodeA1_Enclosure_v2_3a_assembly.step"))
+ 
+     total_vol = sum(p["volume_cm3"] for p in parts_audit)
+     total_mass = sum(p["est_petg_mass_g"] for p in parts_audit)
+     audit = {
+-        "version": "FieldNodeA1_Enclosure_v2.3",
++        "version": "FieldNodeA1_Enclosure_v2.3a",
+         "outer_housing_mm": [BOX_L, BOX_W, TOTAL_H],
+         "base_height_mm": BASE_H,
+         "lid_height_mm": LID_H,
+@@ -514,6 +540,8 @@
+             "width": TONGUE_W,
+             "height": TONGUE_H,
+             "radial_clearance": TONGUE_CLEAR,
++            "gasket_cord_d": GASKET_CORD_D,
++            "cord_squeeze_pct": round(100.0 * squeeze, 1),
+         },
+         "cable_gland_ports_mm": [
+             {"name": n, "x_mm": x, "z_mm": GLAND_Z, "diameter_mm": d}
+@@ -524,9 +552,10 @@
+                 "name": n,
+                 "center_xy_mm": [cx, cy],
+                 "footprint_mm": [sx, sy],
+-                "boss_spec": "4x M3 (OD 6.4 mm, pilot 2.8 mm, H 6.0 mm)",
++                "boss_xy_mm": [[round(x, 2), round(y, 2)] for x, y in holes],
++                "boss_spec": f"{len(holes)}x M3 (OD 6.4 mm, pilot 2.8 mm, H {bh:.1f} mm)",
+             }
+-            for n, cx, cy, sx, sy, _ in MODULES
++            for n, cx, cy, sx, sy, holes, bh in MODULES
+         ],
+         "pole_mount_pvc_od_mm": PVC_RISER_OD,
+         "stl_tolerance_mm": STL_TOLERANCE_MM,
+@@ -540,7 +569,7 @@
+         json.dump(audit, f, indent=2)
+ 
+     print(
+-        f"Enclosure v2.3 COMPLETE | outer={box_bb.xlen:.1f}x{box_bb.ylen:.1f}x{box_bb.zlen:.1f} mm "
++        f"Enclosure v2.3a COMPLETE | outer={box_bb.xlen:.1f}x{box_bb.ylen:.1f}x{box_bb.zlen:.1f} mm "
+         f"| total_vol={total_vol:.2f} cm3 | est_mass={total_mass:.1f} g | max_clash={max_clash:.6f} mm3"
+     )
+ 

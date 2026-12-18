@@ -1,0 +1,161 @@
+--- v2.3/node_a1_esp32_espnow_sender.ino
++++ v2.3a/node_a1_esp32_espnow_sender.ino
+@@ -1,14 +1,20 @@
+ /*
+- * AGRI-GRID P1 — Unit 1 Hero Field Node A1 Firmware (v2.3)
++ * AGRI-GRID P1 — Unit 1 Hero Field Node A1 Firmware (v2.3a)
+  * Target: ESP32-WROOM-32 DevKit V1 (Wet Side, inside 150x110x70 mm Field Node A1 Enclosure v2.3)
+  *
++ * v2.3a (19 Dec 2026, review fixes):
++ *   - Reed table computed from the fitted pull-down (REED_PULLDOWN_OHMS; 1M on the
++ *     AGRI-GRID PCB) so all 8 reeds decode correctly.
++ *   - Last reed level held while the float sits between reeds (flag bit 3).
++ *   - Only single-reed levels matched (midpoints cannot occur at 5 cm spacing).
++ *
+  * v2.3 Upgrades (over v2.2):
+  *   - Fixed DS3231 12-hour % 12 bug: hour = (raw12 % 12) + (pm ? 12 : 0)
+  *     so 12 AM = 00 and 12 PM = 12.
+  *   - Upgraded Stream 1B reed-switch decoding to 3-wire potentiometer-style
+  *     voltage divider (8 equal 1 kOhm rungs + 1 kOhm bottom guard across 3.3 V
+- *     -> 366.7 mV steps, 183.3 mV monotonic midpoints, 15 discrete levels from
+- *     -20.0 cm to +15.0 cm at 2.5 cm resolution).
++ *     -> 366.7 mV steps, 183.3 mV monotonic midpoints, 8 reed positions from
++ *     -20.0 cm to +15.0 cm, 5 cm apart; v2.3a holds the last level between reeds).
+  *   - Added constexpr float MAGNET_WATERLINE_OFFSET_CM = 1.815f (18.15 mm float
+  *     magnet-to-waterline datum offset) applied to Stream 1B depth so wt_reed_cm
+  *     aligns with Stream 1A ultrasonic datum (WELL_DATUM_OFFSET_CM = 35.0f).
+@@ -40,7 +46,7 @@
+ static constexpr int PIN_ONEWIRE    = 4;
+ static constexpr int PIN_US_TRIG    = 16;   // Safe on WROOM-32 (do not use WROVER PSRAM)
+ static constexpr int PIN_US_ECHO    = 17;   // 2.2k / 3.3k divider from 5V ECHO -> 3.00V
+-static constexpr int PIN_REED_ADC   = 36;   // ADC1_CH0 (VP) + 100 nF cap + 100k pull-down
++static constexpr int PIN_REED_ADC   = 36;   // ADC1_CH0 (VP) + 100 nF cap + 1M pull-down (v2.3a; see REED_PULLDOWN_OHMS)
+ static constexpr int PIN_VBAT_ADC   = 39;   // ADC1_CH3 (VN) 100k/33k divider (2S 8.4V -> 2.08V)
+ static constexpr int PIN_PCNT_CH1   = 34;   // Input-only; 1k series from Pin 13 (div 256)
+ static constexpr int PIN_PCNT_CH2   = 35;   // Input-only; 1k series from Pin 13 (div 256)
+@@ -77,17 +83,35 @@
+ static constexpr float    VWC_SAT_MHZ                = 11.0f;
+ static constexpr float    VWC_SAT_PCT                = 50.0f;
+ 
++// v2.3a fix 1: the wiper's pull-down resistor loads the ladder. Set this to the resistor
++// actually fitted. 1M (AGRI-GRID PCB and perfboard) keeps every level within about 1% of
++// ideal. 100k (original v2.3 wiring) pulls the levels down by up to 290 mV, enough to
++// decode reeds 3-8 two levels low, so the table is now computed from the real network.
++static constexpr float REED_PULLDOWN_OHMS = 1000000.0f;
++static constexpr float REED_RUNG_OHMS     = 1000.0f;
++static constexpr float REED_BRANCH_OHMS   = 10000.0f;
++// v2.3a fix 2: reeds are 5 cm apart and each one closes only within about 6 mm of the
++// float magnet, so between reeds the ladder reads open (wiper near 0 V). Below this
++// voltage the ladder counts as open and the last decoded level is held (flag bit 3).
++static constexpr float REED_OPEN_MV       = 150.0f;
++// Two-reed midpoints cannot happen with reeds 5 cm apart, and with a 100k pull-down they
++// sit only ~36 mV from a single-reed level. Matching single-reed levels only keeps the
++// decode robust to ADC noise. Set true only if reeds are moved to about 25 mm spacing.
++static constexpr bool  REED_USE_MIDPOINTS = false;
++
+ // ── Stream 1B 3-Wire Potentiometer-Style Reed Divider Lookup Table ─────────
+ // 8 equal 1 kOhm rungs + 1 kOhm bottom guard = 9 kOhm across 3.3 V (0.37 mA):
+ //   - Single-reed steps: 366.7 mV (366.7 .. 2933.3 mV)
+ //   - Adjacent two-reed midpoints: 183.3 mV monotonic spacing
+-//   - 15 discrete levels covering -20.0 cm to +15.0 cm at 2.5 cm resolution
++//   - 8 reed positions, -20.0 cm to +15.0 cm, 5 cm apart. Two-reed midpoints need
++//     reeds about 25 mm apart; at 5 cm they do not occur (v2.3a review).
+ static constexpr int   REED_NUM_LEVELS      = 15;
+ static constexpr float REED_STEP_MV         = 3300.0f / 9.0f;       // 366.6667 mV
+ static constexpr float REED_HALF_STEP_MV    = REED_STEP_MV / 2.0f;  // 183.3333 mV
+ static constexpr float REED_MATCH_WINDOW_MV = REED_HALF_STEP_MV * 0.5f; // +/- 91.67 mV
+ 
+-static constexpr float REED_LEVEL_MV[REED_NUM_LEVELS] = {
++// Ideal (unloaded) values; computeReedLevels() replaces them at boot.
++static float REED_LEVEL_MV[REED_NUM_LEVELS] = {
+    366.7f,  550.0f,  733.3f,  916.7f, 1100.0f,
+   1283.3f, 1466.7f, 1650.0f, 1833.3f, 2016.7f,
+   2200.0f, 2383.3f, 2566.7f, 2750.0f, 2933.3f
+@@ -118,7 +142,7 @@
+   float    ch2_mhz;        // Stream 2 Cartridge 2 oscillator freq (MHz)
+   float    vwc_pct;        // VWC estimate (%) from ch1_mhz, NAN if invalid
+   float    batt_v;         // 2S2P 18650 pack voltage (V), 0.0 if unpopulated
+-  uint8_t  flags;          // Bit0: ultrasonic valid, Bit1: reed valid, Bit2: local relay ON
++  uint8_t  flags;          // Bit0: ultrasonic valid, Bit1: reed valid, Bit2: local relay ON, Bit3: reed level held
+ } AgriGridPacket;
+ 
+ static_assert(sizeof(AgriGridPacket) <= 250, "AgriGridPacket exceeds ESP-NOW 250B limit");
+@@ -282,6 +306,7 @@
+   int bestIdx = 0;
+   float bestErr = fabsf(reedMv - REED_LEVEL_MV[0]);
+   for (int i = 1; i < REED_NUM_LEVELS; i++) {
++    if (!REED_USE_MIDPOINTS && (i % 2) == 1) continue;
+     float err = fabsf(reedMv - REED_LEVEL_MV[i]);
+     if (err < bestErr) {
+       bestErr = err;
+@@ -293,6 +318,44 @@
+   return REED_LEVEL_MAG_CM[bestIdx] + MAGNET_WATERLINE_OFFSET_CM;
+ }
+ 
++// Thevenin model of each tap k (k = 1..8): V = 3300 * k / 9 mV,
++// R = rung * k * (9 - k) / 9 + branch. Even entries are one closed reed,
++// odd entries two neighbouring reeds (rare with 5 cm spacing, kept for completeness).
++void computeReedLevels() {
++  for (int i = 0; i < REED_NUM_LEVELS; i++) {
++    float num = 0.0f;
++    float den = 1.0f / REED_PULLDOWN_OHMS;
++    int kA = i / 2 + 1;
++    int nReeds = (i % 2 == 0) ? 1 : 2;
++    for (int r = 0; r < nReeds; r++) {
++      int k = kA + r;
++      float vTap = 3300.0f * (float)k / 9.0f;
++      float rTh  = REED_RUNG_OHMS * (float)k * (float)(9 - k) / 9.0f + REED_BRANCH_OHMS;
++      num += vTap / rTh;
++      den += 1.0f / rTh;
++    }
++    REED_LEVEL_MV[i] = num / den;
++  }
++}
++
++static float g_lastReedCm = NAN;
++
++// Decode, and hold the last good level while the float sits between two reeds.
++// A reading that is neither a valid level nor "open" is a fault and returns NAN.
++float decodeReedWithHold(float reedMv, bool* held) {
++  *held = false;
++  float cm = decodeReedWaterTableCm(reedMv);
++  if (!isnan(cm)) {
++    g_lastReedCm = cm;
++    return cm;
++  }
++  if (!isnan(reedMv) && reedMv < REED_OPEN_MV && !isnan(g_lastReedCm)) {
++    *held = true;
++    return g_lastReedCm;
++  }
++  return NAN;
++}
++
+ float readBatteryVoltage() {
+   uint32_t sum = 0;
+   for (uint8_t i = 0; i < 8; i++) {
+@@ -319,6 +382,7 @@
+ }
+ 
+ void setup() {
++  computeReedLevels();   // v2.3a: table matches the fitted pull-down
+   Serial.begin(115200);
+   delay(200);
+ 
+@@ -360,7 +424,8 @@
+   float usCm     = measureUltrasonicCm(tAir);
+   float wtUsCm   = (usCm >= 20.0f) ? (WELL_DATUM_OFFSET_CM - usCm) : NAN;
+   float reedMv   = readReedLadderMv();
+-  float wtReedCm = decodeReedWaterTableCm(reedMv);
++  bool  reedHeld = false;
++  float wtReedCm = decodeReedWithHold(reedMv, &reedHeld);
+   float f1MHz    = measureOscMHz(PCNT_UNIT_0, PIN_EN_CH1);
+   float f2MHz    = measureOscMHz(PCNT_UNIT_1, PIN_EN_CH2);
+   float vwcPct   = estimateVwcPct(f1MHz);
+@@ -369,6 +434,7 @@
+   uint8_t flags = 0;
+   if (usCm >= 20.0f && !isnan(wtUsCm)) flags |= 0x01;
+   if (!isnan(wtReedCm))                flags |= 0x02;
++  if (reedHeld)                        flags |= 0x08;   // v2.3a: held between reeds
+ 
+   // Local fallback relay logic (prefers Stream 1A ultrasonic, falls back to Stream 1B reed)
+   float activeWt = (flags & 0x01) ? wtUsCm : ((flags & 0x02) ? wtReedCm : NAN);

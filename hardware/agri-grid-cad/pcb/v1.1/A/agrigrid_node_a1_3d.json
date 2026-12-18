@@ -1,0 +1,13 @@
+{
+  "board_mm": [
+    95.0,
+    60.0,
+    1.6
+  ],
+  "parts": 73,
+  "tallest_above_board_mm": 13.5,
+  "in_enclosure_clashes": [],
+  "highest_part_z_mm": 26.1,
+  "lid_seat_z_mm": 58.0,
+  "headroom_to_rim_mm": 31.9
+}

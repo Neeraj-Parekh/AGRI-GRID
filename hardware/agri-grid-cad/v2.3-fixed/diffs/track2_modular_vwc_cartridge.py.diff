@@ -1,0 +1,179 @@
+--- v2.3/track2_modular_vwc_cartridge.py
++++ v2.3a/track2_modular_vwc_cartridge.py
+@@ -1,7 +1,19 @@
+ """
+-AGRI-GRID P1 — Stream 2 (Track 2 v2.3 — Sealed Solid Nose-Plug & Witness-Ring Flush):
++AGRI-GRID P1 — Stream 2 (Track 2 v2.3a — Sealed Solid Nose-Plug & Witness-Ring Flush):
+ Modular Spring-Flex C-Ring MHz VWC Probe inside Seamless 32 mm Indian PVC Conduit.
+ 
++v2.3a (19 Dec 2026, review fixes):
++- Indian 32 mm conduit is sold with inner diameters from about 26.2 to 29.0 mm
++  (wall thickness differs by make and class). A cartridge built for 28.4 mm only
++  fits one of them. The conduit ID is now a parameter:
++    AGRI_CONDUIT_ID=27.4 python3 track2_modular_vwc_cartridge.py   (one size)
++    python3 track2_modular_vwc_cartridge.py --all-sizes            (all 9 sizes)
++  --all-sizes writes by_conduit_ID/ID_26.2 ... ID_29.0 plus one stepped fit coupon
++  (00_conduit_id_coupon) to find which set fits your pipe.
++- Nose plug solidity is checked against its exact analytic volume (the old fixed
++  20.6 cm3 limit only held for 28.4 mm).
++- Output folder can be set with AGRI_TRACK2_OUT.
++
+ v2.3 Fixes (Burial Waterproofing & Tolerance Audit):
+ - CRITICAL WATERPROOF SEAL FIX (02_bottom_nose_plug):
+   * Completely removed/sealed the v2.2 Ø3.5 mm through-hole breather in the
+@@ -23,19 +35,25 @@
+ """
+ 
+ import json
++import math
+ import os
++import subprocess
++import sys
+ import cadquery as cq
+ 
+-OUT_DIR = "/home/mitaoe/agri-grid-dual-track/track2"
++OUT_DIR = os.environ.get("AGRI_TRACK2_OUT", "/home/mitaoe/agri-grid-dual-track/track2")
+ STEP_DIR = os.path.join(OUT_DIR, "step")
+ STL_DIR = os.path.join(OUT_DIR, "stl_print")
+ os.makedirs(STEP_DIR, exist_ok=True)
+ os.makedirs(STL_DIR, exist_ok=True)
+ 
+ PVC_OD = 32.0
+-PVC_ID = 28.4
++PVC_ID = float(os.environ.get("AGRI_CONDUIT_ID", "28.4"))   # measure yours: see coupon
++CONDUIT_IDS = (26.2, 26.6, 27.0, 27.4, 27.8, 28.2, 28.4, 28.6, 29.0)
++COUPON_STEPS = (26.2, 26.6, 27.0, 27.4, 27.8, 28.2, 28.6, 29.0)   # tip -> base
++assert 25.0 <= PVC_ID <= 30.0, f"conduit ID {PVC_ID} outside the 32 mm conduit range"
+ PRELOAD_RADIAL = 0.15   # Gentle 0.15 mm radial preload (OD 28.70 mm)
+-CART_OD = PVC_ID + 2.0 * PRELOAD_RADIAL  # 28.70 mm
++CART_OD = PVC_ID + 2.0 * PRELOAD_RADIAL  # 28.70 mm for a 28.4 mm ID
+ CART_ID = 20.0          # Houses 16x35 mm SOIC-14 74AC14 + 74VHC4040/74HC4040 board
+ CART_H = 100.0
+ SLIT_W = 2.6            # Axial flex slit + copper tuck-in slot + air vent
+@@ -150,6 +168,44 @@
+     return ring.cut(slit)
+ 
+ 
++def make_conduit_id_coupon():
++    """Stepped plug: 8 steps, 6 mm tall, OD 26.2 (tip) to 29.0 mm (base) in 0.4 mm steps.
++    Push the tip into a clean cut end of your conduit. The widest step that goes in
++    fully by hand is your conduit ID (within 0.4 mm). One small tick per step on the
++    side (1 tick = 26.2 ... 8 ticks = 29.0) so the step can be read after the test."""
++    step_h = 6.0
++    n = len(COUPON_STEPS)
++    body = None
++    for i, d in enumerate(reversed(COUPON_STEPS)):          # base (29.0) at Z=0, prints upright
++        z0 = i * step_h
++        cyl = cq.Workplane("XY").workplane(offset=z0).circle(d / 2.0).extrude(step_h)
++        body = cyl if body is None else body.union(cyl)
++    body = body.faces(">Z").edges().chamfer(0.4)
++    body = body.cut(cq.Workplane("XY").circle(9.0).extrude(n * step_h + 1.0))   # hollow, saves PETG
++    for i, d in enumerate(reversed(COUPON_STEPS)):
++        ticks = n - i                                        # base = 8 ticks
++        z_mid = i * step_h + step_h / 2.0
++        for t in range(ticks):
++            ang = math.radians(-60.0 + t * 12.0)   # 1.2 mm tick, ~1.7 mm land between
++            r = d / 2.0
++            tick = (
++                cq.Workplane("XY").workplane(offset=z_mid - 1.5)
++                .center(r * math.cos(ang), r * math.sin(ang))
++                .rect(1.2, 1.2).extrude(3.0)
++                .rotate((r * math.cos(ang), r * math.sin(ang), 0), (r * math.cos(ang), r * math.sin(ang), 1), math.degrees(ang))
++            )
++            body = body.cut(tick)
++    return body
++
++
++def nose_plug_expected_volume_mm3():
++    r1, r2, h = 4.0, PVC_OD / 2.0, 22.0
++    cone = math.pi * h / 3.0 * (r1 * r1 + r1 * r2 + r2 * r2)
++    shoulder = math.pi * r2 * r2 * 4.0
++    spigot = math.pi * ((PVC_ID - 0.5) / 2.0) ** 2 * 16.0
++    return cone + shoulder + spigot
++
++
+ def make_surface_anti_bypass_collar():
+     skirt = (
+         cq.Workplane("XY")
+@@ -222,7 +278,7 @@
+     p4 = make_pvc_fit_gauge()
+     p5 = make_surface_anti_bypass_collar()
+ 
+-    print("=== Track 2 v2.3 Part Exports ===")
++    print(f"=== Track 2 v2.3a Part Exports (conduit ID {PVC_ID:.1f} mm, cartridge OD {CART_OD:.2f} mm) ===")
+     parts_audit = [
+         export_part("01_flex_cartridge_100mm", p1, print_flip_x=False),
+         export_part("02_bottom_nose_plug", p2, print_flip_x=True),
+@@ -230,10 +286,15 @@
+         export_part("04_pvc_fit_gauge", p4, print_flip_x=False),
+         export_part("05_surface_anti_bypass_collar", p5, print_flip_x=False),
+     ]
+-    # Verify solid nose plug volume (>20.6 cm3 proves Ø3.5 mm breather hole is eliminated)
+-    assert parts_audit[1]["volume_cm3"] > 20.6, (
+-        f"Expected solid sealed nose-plug >20.6 cm3, got {parts_audit[1]['volume_cm3']}"
+-    )
++    # Verify the nose plug is fully solid: its volume must equal the analytic solid volume
++    exp_cm3 = nose_plug_expected_volume_mm3() / 1000.0
++    got_cm3 = p2.val().Volume() / 1000.0
++    assert abs(got_cm3 - exp_cm3) / exp_cm3 < 0.002, (
++        f"Nose plug not solid: {got_cm3:.3f} cm3 vs solid {exp_cm3:.3f} cm3"
++    )
++    # Cartridge must have real wall around the 20 mm board bore at this conduit size
++    cart_wall = (CART_OD - CART_ID) / 2.0
++    assert cart_wall >= 3.0, f"cartridge wall {cart_wall:.2f} mm too thin for ID {PVC_ID}"
+ 
+     asm_shapes = [
+         ("nose_plug", p2),
+@@ -254,11 +315,15 @@
+     assy = cq.Assembly()
+     for nm_k, shp in asm_shapes:
+         assy.add(shp, name=nm_k)
+-    assy.save(os.path.join(STEP_DIR, "AGRI_GRID_Track2_v2_3_ModularVWC_assembly.step"))
++    assy.save(os.path.join(STEP_DIR, "AGRI_GRID_Track2_v2_3a_ModularVWC_assembly.step"))
+ 
+     total_vol = sum(p["volume_cm3"] for p in parts_audit)
+     audit = {
+-        "version": "Track2_v2.3_SealedSolidNosePlug",
++        "version": "Track2_v2.3a_SealedSolidNosePlug",
++        "conduit_id_mm": PVC_ID,
++        "cartridge_od_mm": round(CART_OD, 3),
++        "cartridge_wall_mm": round(cart_wall, 3),
++        "nose_plug_volume_cm3": {"model": round(got_cm3, 3), "solid_analytic": round(exp_cm3, 3)},
+         "groove_depth_mm": GROOVE_DEPTH,
+         "radial_preload_mm": PRELOAD_RADIAL,
+         "stl_tolerance_mm": STL_TOLERANCE_MM,
+@@ -282,10 +347,32 @@
+         json.dump(audit, f, indent=2)
+ 
+     print(
+-        f"Track 2 v2.3 COMPLETE | total_vol={total_vol:.2f} cm3 "
++        f"Track 2 v2.3a COMPLETE (ID {PVC_ID:.1f}) | total_vol={total_vol:.2f} cm3 "
+         f"| max_clash={max_clash:.6f} mm3 | tol={STL_TOLERANCE_MM} mm | nose_solid=True"
+     )
+ 
+ 
++def build_all_sizes():
++    """Run this script once per conduit ID (each run gets its own constants), then the coupon."""
++    base = os.environ.get("AGRI_TRACK2_OUT", OUT_DIR)
++    summary = []
++    for cid in CONDUIT_IDS:
++        out = os.path.join(base, "by_conduit_ID", f"ID_{cid:.1f}")
++        env = dict(os.environ, AGRI_CONDUIT_ID=f"{cid:.1f}", AGRI_TRACK2_OUT=out)
++        subprocess.run([sys.executable, os.path.abspath(__file__)], env=env, check=True)
++        with open(os.path.join(out, "track2_audit.json")) as f:
++            a = json.load(f)
++        summary.append({"conduit_id_mm": cid, "cartridge_od_mm": a["cartridge_od_mm"],
++                        "max_clash_mm3": a["max_clash_mm3"], "folder": f"by_conduit_ID/ID_{cid:.1f}"})
++    coupon = make_conduit_id_coupon()
++    rec = export_part("00_conduit_id_coupon", coupon, print_flip_x=False)
++    with open(os.path.join(base, "conduit_sizes_index.json"), "w") as f:
++        json.dump({"sizes": summary, "coupon": rec, "coupon_steps_tip_to_base_mm": list(COUPON_STEPS)}, f, indent=2)
++    print(f"All {len(CONDUIT_IDS)} conduit sizes built + ID coupon -> {base}")
++
++
+ if __name__ == "__main__":
+-    main()
++    if "--all-sizes" in sys.argv:
++        build_all_sizes()
++    else:
++        main()

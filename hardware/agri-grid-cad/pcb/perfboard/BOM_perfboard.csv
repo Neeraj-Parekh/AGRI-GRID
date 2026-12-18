@@ -1,0 +1,31 @@
+Qty,Refs,Value,Kind,Note
+2,XA XB,1x15 female,socket,"DevKit pin 1 (EN / D23) at col 17, USB end at col 3"
+2,R2 R26,2.2k,res,echo divider top
+1,R3,3.3k,res,echo divider bottom (3.0 V max)
+1,R1,4.7k,res,DS18B20 pull-up
+3,R4 R8 R13,1k,res,reed series
+1,R5,1M,res,"reed pull-down: 1M, NOT 100k"
+1,R6,100k 1%,res,battery divider top
+1,R7,33k 1%,res,battery divider bottom
+2,R11 R16,100R,res,probe 1 series
+2,R12 R17,100k,res,probe 1 pull-down
+6,R18 R19 R10 R9 R15 R14,10k,res,relay OFF at boot
+4,C2 C3 C9 C12,100nF,cer,reed ADC filter
+1,F1,PTC 0.5A,ptc,"radial PTC, 0.5 A hold (RXEF050)"
+1,D1,1N5819,diode,"reverse-polarity, band toward col 7"
+1,U3,K7805-1000R3,sip3,"5 V switching regulator, pin 1 = +Vin"
+1,C10,10uF 25V,elec,"buck input, + at row 17"
+1,C11,22uF 16V,elec,buck output
+1,C1,100uF 16V,elec,ultrasonic burst reserve
+1,D2,LED 3mm,led,"power LED, long leg row 17"
+2,Q2 Q3,BC557B,to92,TO-92 flat face toward row 0: C-B-E
+2,C4 C5,1uF,cer,probe rail decoupling
+1,J1,BATT 2S 7.4V,tb,KF301 5.08 mm screw terminal
+1,J4,JSN-SR04T,tb,KF301 5.08 mm screw terminal
+1,J2,DS18B20 air,tb,KF301 5.08 mm screw terminal
+1,J3,DS18B20 water,tb,KF301 5.08 mm screw terminal
+1,J5,reed ladder,tb,KF301 5.08 mm screw terminal
+1,J6,VWC probe,tb,"KF301 x3 (2P), wire entry toward right edge"
+1,H1,1x4 male,hdr,DS3231 ZS-042 (VCC GND SDA SCL)
+2,H2 H4,1x6 male,hdr,microSD module (GND VCC MISO MOSI SCK CS)
+1,H3,1x3 male,hdr,opto-relay (VCC IN GND)

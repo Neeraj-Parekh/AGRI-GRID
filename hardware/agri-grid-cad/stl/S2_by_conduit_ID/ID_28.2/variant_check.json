@@ -1,0 +1,14 @@
+{
+ "conduit_id_mm": 28.2,
+ "cartridge_od_mm": 27.9,
+ "watertight": {
+  "S2_01_cring_cartridge": true,
+  "S2_02_spacer_A_30mm": true,
+  "S2_02_spacer_B_45mm": true,
+  "S2_03_nose_plug": true,
+  "S2_06_spacer_C1_109.0mm": true,
+  "S2_06_spacer_C2_top_109.0mm": true
+ },
+ "cap_vs_C2_clash_mm3": 0.0,
+ "cap_chamber_radial_gap_mm": 0.95
+}

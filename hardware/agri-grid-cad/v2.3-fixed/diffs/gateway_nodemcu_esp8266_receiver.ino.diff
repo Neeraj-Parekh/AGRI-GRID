@@ -1,0 +1,11 @@
+--- v2.3/gateway_nodemcu_esp8266_receiver.ino
++++ v2.3a/gateway_nodemcu_esp8266_receiver.ino
+@@ -51,7 +51,7 @@
+   float    ch2_mhz;        // Stream 2 Cartridge 2 oscillator freq (MHz)
+   float    vwc_pct;        // VWC estimate (%) from ch1_mhz, NAN if invalid
+   float    batt_v;         // 2S2P 18650 pack voltage (V)
+-  uint8_t  flags;          // Bit0: ultrasonic valid, Bit1: reed valid, Bit2: local relay ON
++  uint8_t  flags;          // Bit0: ultrasonic valid, Bit1: reed valid, Bit2: local relay ON, Bit3: reed level held (v2.3a)
+ } AgriGridPacket;
+ 
+ static_assert(sizeof(AgriGridPacket) <= 250, "AgriGridPacket exceeds ESP-NOW 250B limit");
