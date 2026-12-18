@@ -1,0 +1,9 @@
+{
+  "board_mm": [
+    16.0,
+    40.0,
+    1.6
+  ],
+  "parts": 22,
+  "tallest_above_board_mm": 1.75
+}

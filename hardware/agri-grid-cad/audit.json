@@ -1,0 +1,1491 @@
+{
+ "version": "Dual-Track v2.4 CAD",
+ "printer": "Bambu Lab A1 256^3, 0.4 nozzle, PETG HF",
+ "parameters": {
+  "conduit_id_assumed": 28.0,
+  "cart_od": 27.7,
+  "pvc110_socket_d": 111.0,
+  "rod_tube": [
+   12.0,
+   8.0
+  ]
+ },
+ "parts": [
+  {
+   "name": "01_perf_segment_120mm",
+   "qty": 2,
+   "valid_brep": true,
+   "print_bbox_mm": [
+    60.04,
+    60.04,
+    130.03
+   ],
+   "fits_A1_256": true,
+   "solid_volume_cm3": 88.13,
+   "est_filament_g_each": 104.2,
+   "printed_upside_down": false,
+   "watertight": true,
+   "winding_consistent": true,
+   "shells": 1,
+   "solid_bodies": 1,
+   "sealed_cavities": 0,
+   "triangles": 18772,
+   "overhang_area_mm2_gt45deg": 574.6,
+   "flat_ceiling_area_mm2": 81.6,
+   "bed_contact_area_mm2": 572.4,
+   "flat_ceiling_regions": [
+    {
+     "min_span_mm": 3.42,
+     "area_mm2": 3.4,
+     "z_mm": 94.46,
+     "xy": [
+      19.8,
+      19.8
+     ]
+    },
+    {
+     "min_span_mm": 3.42,
+     "area_mm2": 3.4,
+     "z_mm": 94.46,
+     "xy": [
+      -19.8,
+      19.8
+     ]
+    },
+    {
+     "min_span_mm": 3.42,
+     "area_mm2": 3.4,
+     "z_mm": 94.46,
+     "xy": [
+      -19.8,
+      -19.8
+     ]
+    },
+    {
+     "min_span_mm": 3.42,
+     "area_mm2": 3.4,
+     "z_mm": 94.46,
+     "xy": [
+      19.8,
+      -19.8
+     ]
+    },
+    {
+     "min_span_mm": 3.42,
+     "area_mm2": 3.4,
+     "z_mm": 30.46,
+     "xy": [
+      19.8,
+      19.8
+     ]
+    },
+    {
+     "min_span_mm": 3.42,
+     "area_mm2": 3.4,
+     "z_mm": 30.46,
+     "xy": [
+      -19.8,
+      19.8
+     ]
+    }
+   ],
+   "slicer_g": 100.14,
+   "slicer_minutes": 323,
+   "slicer_warnings": [],
+   "returncode": 0,
+   "infill": "25%"
+  },
+  {
+   "name": "02_bottom_silt_sump_cap",
+   "qty": 1,
+   "valid_brep": true,
+   "print_bbox_mm": [
+    66.02,
+    66.0,
+    37.02
+   ],
+   "fits_A1_256": true,
+   "solid_volume_cm3": 60.87,
+   "est_filament_g_each": 54.2,
+   "printed_upside_down": false,
+   "watertight": true,
+   "winding_consistent": true,
+   "shells": 1,
+   "solid_bodies": 1,
+   "sealed_cavities": 0,
+   "triangles": 2516,
+   "overhang_area_mm2_gt45deg": 0.0,
+   "flat_ceiling_area_mm2": 0.0,
+   "bed_contact_area_mm2": 3419.8,
+   "slicer_g": 47.58,
+   "slicer_minutes": 139,
+   "slicer_warnings": [],
+   "returncode": 0,
+   "infill": "25%"
+  },
+  {
+   "name": "03_mag_float_anti_jam",
+   "qty": 1,
+   "valid_brep": true,
+   "print_bbox_mm": [
+    40.02,
+    40.01,
+    30.03
+   ],
+   "fits_A1_256": true,
+   "solid_volume_cm3": 32.94,
+   "est_filament_g_each": 22.5,
+   "printed_upside_down": false,
+   "watertight": true,
+   "winding_consistent": true,
+   "shells": 3,
+   "solid_bodies": 1,
+   "sealed_cavities": 2,
+   "triangles": 3520,
+   "overhang_area_mm2_gt45deg": 130.7,
+   "flat_ceiling_area_mm2": 113.4,
+   "bed_contact_area_mm2": 970.7,
+   "flat_ceiling_regions": [
+    {
+     "min_span_mm": 8.5,
+     "area_mm2": 56.7,
+     "z_mm": 16.4,
+     "xy": [
+      13.4,
+      0.0
+     ]
+    },
+    {
+     "min_span_mm": 8.5,
+     "area_mm2": 56.7,
+     "z_mm": 16.4,
+     "xy": [
+      -13.4,
+      0.0
+     ]
+    }
+   ],
+   "notes": {
+    "pause_before_layer": 83,
+    "pause_at_layer_top_z_mm": 16.6,
+    "pocket_top_z_mm": 16.4,
+    "magnet_top_after_insert_z_mm": 16.0
+   },
+   "slicer_g": 17.87,
+   "slicer_minutes": 55,
+   "slicer_warnings": [],
+   "returncode": 0,
+   "infill": "15%"
+  },
+  {
+   "name": "04_reed_top_cap_60mm",
+   "qty": 1,
+   "valid_brep": true,
+   "print_bbox_mm": [
+    66.02,
+    66.0,
+    30.02
+   ],
+   "fits_A1_256": true,
+   "solid_volume_cm3": 43.47,
+   "est_filament_g_each": 41.5,
+   "printed_upside_down": true,
+   "watertight": true,
+   "winding_consistent": true,
+   "shells": 1,
+   "solid_bodies": 1,
+   "sealed_cavities": 0,
+   "triangles": 3032,
+   "overhang_area_mm2_gt45deg": 0.0,
+   "flat_ceiling_area_mm2": 0.0,
+   "bed_contact_area_mm2": 3258.8,
+   "slicer_g": 35.24,
+   "slicer_minutes": 106,
+   "slicer_warnings": [],
+   "returncode": 0,
+   "infill": "25%"
+  },
+  {
+   "name": "05_smartwt_110mm_ultrasonic_cap",
+   "qty": 1,
+   "valid_brep": true,
+   "print_bbox_mm": [
+    119.07,
+    119.07,
+    40.07
+   ],
+   "fits_A1_256": true,
+   "solid_volume_cm3": 161.21,
+   "est_filament_g_each": 127.7,
+   "printed_upside_down": true,
+   "watertight": true,
+   "winding_consistent": true,
+   "shells": 1,
+   "solid_bodies": 1,
+   "sealed_cavities": 0,
+   "triangles": 7636,
+   "overhang_area_mm2_gt45deg": 268.0,
+   "flat_ceiling_area_mm2": 152.5,
+   "bed_contact_area_mm2": 10518.3,
+   "flat_ceiling_regions": [
+    {
+     "min_span_mm": 25.99,
+     "area_mm2": 115.4,
+     "z_mm": 1.5,
+     "xy": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "min_span_mm": 6.82,
+     "area_mm2": 8.3,
+     "z_mm": 16.45,
+     "xy": [
+      39.0,
+      -39.0
+     ]
+    },
+    {
+     "min_span_mm": 6.82,
+     "area_mm2": 8.3,
+     "z_mm": 16.45,
+     "xy": [
+      -39.0,
+      -39.0
+     ]
+    },
+    {
+     "min_span_mm": 6.82,
+     "area_mm2": 8.3,
+     "z_mm": 16.45,
+     "xy": [
+      -39.0,
+      39.0
+     ]
+    },
+    {
+     "min_span_mm": 6.82,
+     "area_mm2": 8.3,
+     "z_mm": 16.45,
+     "xy": [
+      39.0,
+      39.0
+     ]
+    },
+    {
+     "min_span_mm": 0.48,
+     "area_mm2": 1.9,
+     "z_mm": 30.38,
+     "xy": [
+      0.0,
+      -57.5
+     ]
+    }
+   ],
+   "slicer_g": 113.01,
+   "slicer_minutes": 360,
+   "slicer_warnings": [],
+   "returncode": 0,
+   "infill": "25%"
+  },
+  {
+   "name": "05b_110_socket_fit_ring",
+   "qty": 1,
+   "valid_brep": true,
+   "print_bbox_mm": [
+    119.04,
+    119.0,
+    8.04
+   ],
+   "fits_A1_256": true,
+   "solid_volume_cm3": 11.39,
+   "est_filament_g_each": 14.5,
+   "printed_upside_down": false,
+   "watertight": true,
+   "winding_consistent": true,
+   "shells": 1,
+   "solid_bodies": 1,
+   "sealed_cavities": 0,
+   "triangles": 1260,
+   "overhang_area_mm2_gt45deg": 0.0,
+   "flat_ceiling_area_mm2": 0.0,
+   "bed_contact_area_mm2": 1096.3,
+   "slicer_g": 13.5,
+   "slicer_minutes": 32,
+   "slicer_warnings": [],
+   "returncode": 0,
+   "infill": "25%"
+  },
+  {
+   "name": "06_reed_ladder_jig",
+   "qty": 1,
+   "valid_brep": true,
+   "print_bbox_mm": [
+    205.0,
+    6.6,
+    3.0
+   ],
+   "fits_A1_256": true,
+   "solid_volume_cm3": 3.1,
+   "est_filament_g_each": 3.9,
+   "printed_upside_down": false,
+   "watertight": true,
+   "winding_consistent": true,
+   "shells": 1,
+   "solid_bodies": 1,
+   "sealed_cavities": 0,
+   "triangles": 300,
+   "overhang_area_mm2_gt45deg": 4.0,
+   "flat_ceiling_area_mm2": 4.0,
+   "bed_contact_area_mm2": 1342.6,
+   "flat_ceiling_regions": [
+    {
+     "min_span_mm": 0.6,
+     "area_mm2": 4.0,
+     "z_mm": 0.5,
+     "xy": [
+      -100.0,
+      0.0
+     ]
+    }
+   ],
+   "notes": {
+    "length_mm": 205.0,
+    "pitch_mm": 25.0,
+    "reeds": 8,
+    "first_reed_from_end_mm": 15.0
+   },
+   "slicer_g": 3.97,
+   "slicer_minutes": 15,
+   "slicer_warnings": [],
+   "returncode": 0,
+   "infill": "25%"
+  },
+  {
+   "name": "S2_00_conduit_fit_coupon",
+   "qty": 1,
+   "valid_brep": true,
+   "print_bbox_mm": [
+    29.01,
+    29.0,
+    40.01
+   ],
+   "fits_A1_256": true,
+   "solid_volume_cm3": 17.74,
+   "est_filament_g_each": 15.9,
+   "printed_upside_down": false,
+   "watertight": true,
+   "winding_consistent": true,
+   "shells": 1,
+   "solid_bodies": 1,
+   "sealed_cavities": 0,
+   "triangles": 5496,
+   "overhang_area_mm2_gt45deg": 30.0,
+   "flat_ceiling_area_mm2": 30.0,
+   "bed_contact_area_mm2": 506.4,
+   "flat_ceiling_regions": [
+    {
+     "min_span_mm": 1.3,
+     "area_mm2": 0.8,
+     "z_mm": 3.5,
+     "xy": [
+      10.8,
+      9.1
+     ]
+    },
+    {
+     "min_span_mm": 1.3,
+     "area_mm2": 0.8,
+     "z_mm": 3.5,
+     "xy": [
+      -10.8,
+      9.1
+     ]
+    },
+    {
+     "min_span_mm": 1.3,
+     "area_mm2": 0.8,
+     "z_mm": 8.5,
+     "xy": [
+      10.7,
+      9.0
+     ]
+    },
+    {
+     "min_span_mm": 1.3,
+     "area_mm2": 0.8,
+     "z_mm": 13.5,
+     "xy": [
+      10.5,
+      8.8
+     ]
+    },
+    {
+     "min_span_mm": 1.3,
+     "area_mm2": 0.8,
+     "z_mm": 18.5,
+     "xy": [
+      10.4,
+      8.7
+     ]
+    },
+    {
+     "min_span_mm": 1.3,
+     "area_mm2": 0.8,
+     "z_mm": 23.5,
+     "xy": [
+      10.2,
+      8.6
+     ]
+    }
+   ],
+   "notes": {
+    "tiers_bottom_to_top_od_mm": [
+     29.0,
+     28.6,
+     28.2,
+     27.8,
+     27.4,
+     27.0,
+     26.6,
+     26.2
+    ],
+    "notches_bottom_to_top": [
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1
+    ]
+   },
+   "slicer_g": 14.56,
+   "slicer_minutes": 49,
+   "slicer_warnings": [],
+   "returncode": 0,
+   "infill": "25%"
+  },
+  {
+   "name": "S2_01_cring_cartridge",
+   "qty": 2,
+   "valid_brep": true,
+   "print_bbox_mm": [
+    27.71,
+    27.71,
+    70.01
+   ],
+   "fits_A1_256": true,
+   "solid_volume_cm3": 19.61,
+   "est_filament_g_each": 24.9,
+   "printed_upside_down": false,
+   "watertight": true,
+   "winding_consistent": true,
+   "shells": 1,
+   "solid_bodies": 1,
+   "sealed_cavities": 0,
+   "triangles": 3532,
+   "overhang_area_mm2_gt45deg": 21.9,
+   "flat_ceiling_area_mm2": 21.9,
+   "bed_contact_area_mm2": 249.2,
+   "flat_ceiling_regions": [
+    {
+     "min_span_mm": 27.56,
+     "area_mm2": 10.9,
+     "z_mm": 50.2,
+     "xy": [
+      -0.1,
+      0.0
+     ]
+    },
+    {
+     "min_span_mm": 27.56,
+     "area_mm2": 10.9,
+     "z_mm": 30.0,
+     "xy": [
+      -0.1,
+      0.0
+     ]
+    }
+   ],
+   "slicer_g": 25.81,
+   "slicer_minutes": 75,
+   "slicer_warnings": [],
+   "returncode": 0,
+   "infill": "25%"
+  },
+  {
+   "name": "S2_02_spacer_A_30mm",
+   "qty": 1,
+   "valid_brep": true,
+   "print_bbox_mm": [
+    27.71,
+    27.7,
+    30.01
+   ],
+   "fits_A1_256": true,
+   "solid_volume_cm3": 8.49,
+   "est_filament_g_each": 10.8,
+   "printed_upside_down": false,
+   "watertight": true,
+   "winding_consistent": true,
+   "shells": 1,
+   "solid_bodies": 1,
+   "sealed_cavities": 0,
+   "triangles": 1492,
+   "overhang_area_mm2_gt45deg": 0.0,
+   "flat_ceiling_area_mm2": 0.0,
+   "bed_contact_area_mm2": 249.0,
+   "slicer_g": 11.2,
+   "slicer_minutes": 25,
+   "slicer_warnings": [],
+   "returncode": 0,
+   "infill": "25%"
+  },
+  {
+   "name": "S2_02_spacer_B_45mm",
+   "qty": 1,
+   "valid_brep": true,
+   "print_bbox_mm": [
+    27.71,
+    27.7,
+    45.01
+   ],
+   "fits_A1_256": true,
+   "solid_volume_cm3": 12.74,
+   "est_filament_g_each": 15.9,
+   "printed_upside_down": false,
+   "watertight": true,
+   "winding_consistent": true,
+   "shells": 1,
+   "solid_bodies": 1,
+   "sealed_cavities": 0,
+   "triangles": 1492,
+   "overhang_area_mm2_gt45deg": 0.0,
+   "flat_ceiling_area_mm2": 0.0,
+   "bed_contact_area_mm2": 249.0,
+   "slicer_g": 16.8,
+   "slicer_minutes": 36,
+   "slicer_warnings": [],
+   "returncode": 0,
+   "infill": "25%"
+  },
+  {
+   "name": "S2_03_nose_plug",
+   "qty": 1,
+   "valid_brep": true,
+   "print_bbox_mm": [
+    32.06,
+    32.05,
+    55.04
+   ],
+   "fits_A1_256": true,
+   "solid_volume_cm3": 28.34,
+   "est_filament_g_each": 19.1,
+   "printed_upside_down": false,
+   "watertight": true,
+   "winding_consistent": true,
+   "shells": 1,
+   "solid_bodies": 1,
+   "sealed_cavities": 0,
+   "triangles": 5922,
+   "overhang_area_mm2_gt45deg": 108.1,
+   "flat_ceiling_area_mm2": 102.1,
+   "bed_contact_area_mm2": 162.7,
+   "flat_ceiling_regions": [
+    {
+     "min_span_mm": 27.69,
+     "area_mm2": 51.1,
+     "z_mm": 50.0,
+     "xy": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "min_span_mm": 27.69,
+     "area_mm2": 51.1,
+     "z_mm": 43.0,
+     "xy": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "slicer_g": 17.85,
+   "slicer_minutes": 81,
+   "slicer_warnings": [],
+   "returncode": 0,
+   "infill": "25%"
+  },
+  {
+   "name": "S2_04_top_cap_pg7",
+   "qty": 1,
+   "valid_brep": true,
+   "print_bbox_mm": [
+    38.42,
+    38.41,
+    40.02
+   ],
+   "fits_A1_256": true,
+   "solid_volume_cm3": 16.36,
+   "est_filament_g_each": 20.8,
+   "printed_upside_down": true,
+   "watertight": true,
+   "winding_consistent": true,
+   "shells": 1,
+   "solid_bodies": 1,
+   "sealed_cavities": 0,
+   "triangles": 4794,
+   "overhang_area_mm2_gt45deg": 211.4,
+   "flat_ceiling_area_mm2": 1.9,
+   "bed_contact_area_mm2": 1027.0,
+   "flat_ceiling_regions": [
+    {
+     "min_span_mm": 0.51,
+     "area_mm2": 1.2,
+     "z_mm": 22.37,
+     "xy": [
+      -0.0,
+      -17.4
+     ]
+    },
+    {
+     "min_span_mm": 0.5,
+     "area_mm2": 0.7,
+     "z_mm": 24.94,
+     "xy": [
+      -0.0,
+      -18.9
+     ]
+    }
+   ],
+   "notes": {
+    "oring_groove_dia": 35.2,
+    "oring_suggested": "31 x 2 NBR (30 x 2 also fits)"
+   },
+   "slicer_g": 18.91,
+   "slicer_minutes": 43,
+   "slicer_warnings": [],
+   "returncode": 0,
+   "infill": "25%"
+  },
+  {
+   "name": "S2_05_surface_collar_120",
+   "qty": 1,
+   "valid_brep": true,
+   "print_bbox_mm": [
+    120.5,
+    120.46,
+    24.03
+   ],
+   "fits_A1_256": true,
+   "solid_volume_cm3": 46.41,
+   "est_filament_g_each": 58.6,
+   "printed_upside_down": false,
+   "watertight": true,
+   "winding_consistent": true,
+   "shells": 1,
+   "solid_bodies": 1,
+   "sealed_cavities": 0,
+   "triangles": 2484,
+   "overhang_area_mm2_gt45deg": 28.3,
+   "flat_ceiling_area_mm2": 6.3,
+   "bed_contact_area_mm2": 10480.9,
+   "flat_ceiling_regions": [
+    {
+     "min_span_mm": 0.46,
+     "area_mm2": 6.3,
+     "z_mm": 15.28,
+     "xy": [
+      23.2,
+      -0.0
+     ]
+    }
+   ],
+   "slicer_g": 45.46,
+   "slicer_minutes": 128,
+   "slicer_warnings": [],
+   "returncode": 0,
+   "infill": "25%"
+  },
+  {
+   "name": "E_01_enclosure_base",
+   "qty": 1,
+   "valid_brep": true,
+   "print_bbox_mm": [
+    228.8,
+    170.8,
+    65.01
+   ],
+   "fits_A1_256": true,
+   "solid_volume_cm3": 310.83,
+   "est_filament_g_each": 345.1,
+   "printed_upside_down": false,
+   "watertight": true,
+   "winding_consistent": true,
+   "shells": 1,
+   "solid_bodies": 1,
+   "sealed_cavities": 0,
+   "triangles": 42982,
+   "overhang_area_mm2_gt45deg": 248.2,
+   "flat_ceiling_area_mm2": 220.3,
+   "bed_contact_area_mm2": 30499.9,
+   "flat_ceiling_regions": [
+    {
+     "min_span_mm": 3.0,
+     "area_mm2": 11.9,
+     "z_mm": 56.0,
+     "xy": [
+      103.9,
+      -39.0
+     ]
+    },
+    {
+     "min_span_mm": 3.0,
+     "area_mm2": 11.9,
+     "z_mm": 56.0,
+     "xy": [
+      103.9,
+      -13.0
+     ]
+    },
+    {
+     "min_span_mm": 3.0,
+     "area_mm2": 11.9,
+     "z_mm": 56.0,
+     "xy": [
+      103.9,
+      13.0
+     ]
+    },
+    {
+     "min_span_mm": 3.0,
+     "area_mm2": 11.9,
+     "z_mm": 56.0,
+     "xy": [
+      103.9,
+      39.0
+     ]
+    },
+    {
+     "min_span_mm": 3.0,
+     "area_mm2": 11.9,
+     "z_mm": 32.0,
+     "xy": [
+      103.9,
+      -39.0
+     ]
+    },
+    {
+     "min_span_mm": 3.0,
+     "area_mm2": 11.9,
+     "z_mm": 32.0,
+     "xy": [
+      103.9,
+      -13.0
+     ]
+    }
+   ],
+   "slicer_g": 296.65,
+   "slicer_minutes": 849,
+   "slicer_warnings": [],
+   "returncode": 0,
+   "infill": "25%"
+  },
+  {
+   "name": "E_02_enclosure_lid",
+   "qty": 1,
+   "valid_brep": true,
+   "print_bbox_mm": [
+    228.8,
+    158.8,
+    5.1
+   ],
+   "fits_A1_256": true,
+   "solid_volume_cm3": 106.79,
+   "est_filament_g_each": 135.6,
+   "printed_upside_down": false,
+   "watertight": true,
+   "winding_consistent": true,
+   "shells": 1,
+   "solid_bodies": 1,
+   "sealed_cavities": 0,
+   "triangles": 51504,
+   "overhang_area_mm2_gt45deg": 0.0,
+   "flat_ceiling_area_mm2": 0.0,
+   "bed_contact_area_mm2": 30003.1,
+   "slicer_g": 100.64,
+   "slicer_minutes": 264,
+   "slicer_warnings": [],
+   "returncode": 0,
+   "infill": "25%"
+  },
+  {
+   "name": "E_03_component_tray",
+   "qty": 1,
+   "valid_brep": true,
+   "print_bbox_mm": [
+    196.0,
+    126.0,
+    10.99
+   ],
+   "fits_A1_256": true,
+   "solid_volume_cm3": 93.26,
+   "est_filament_g_each": 118.4,
+   "printed_upside_down": false,
+   "watertight": true,
+   "winding_consistent": true,
+   "shells": 1,
+   "solid_bodies": 1,
+   "sealed_cavities": 0,
+   "triangles": 61344,
+   "overhang_area_mm2_gt45deg": 0.0,
+   "flat_ceiling_area_mm2": 0.0,
+   "bed_contact_area_mm2": 24163.6,
+   "slicer_g": 97.71,
+   "slicer_minutes": 265,
+   "slicer_warnings": [],
+   "returncode": 0,
+   "infill": "25%"
+  },
+  {
+   "name": "S2_06_spacer_C1_109.0mm",
+   "qty": 1,
+   "valid_brep": true,
+   "print_bbox_mm": [
+    27.71,
+    27.7,
+    109.01
+   ],
+   "fits_A1_256": true,
+   "solid_volume_cm3": 31.43,
+   "est_filament_g_each": 37.0,
+   "printed_upside_down": false,
+   "watertight": true,
+   "winding_consistent": true,
+   "shells": 1,
+   "solid_bodies": 1,
+   "sealed_cavities": 0,
+   "triangles": 1512,
+   "overhang_area_mm2_gt45deg": 0.0,
+   "flat_ceiling_area_mm2": 0.0,
+   "bed_contact_area_mm2": 254.0,
+   "notes": {
+    "stack": "sits on CH1, under C2"
+   },
+   "slicer_g": 36.76,
+   "slicer_minutes": 101,
+   "slicer_warnings": [],
+   "returncode": 0,
+   "infill": "25%"
+  },
+  {
+   "name": "S2_06_spacer_C2_top_109.0mm",
+   "qty": 1,
+   "valid_brep": true,
+   "print_bbox_mm": [
+    27.71,
+    27.7,
+    109.02
+   ],
+   "fits_A1_256": true,
+   "solid_volume_cm3": 29.71,
+   "est_filament_g_each": 36.4,
+   "printed_upside_down": false,
+   "watertight": true,
+   "winding_consistent": true,
+   "shells": 1,
+   "solid_bodies": 1,
+   "sealed_cavities": 0,
+   "triangles": 2520,
+   "overhang_area_mm2_gt45deg": 44.6,
+   "flat_ceiling_area_mm2": 0.0,
+   "bed_contact_area_mm2": 254.0,
+   "notes": {
+    "stack": "top spacer, pokes 3 mm into the cap chamber; relief groove round the M3 x 6 cap pin"
+   },
+   "slicer_g": 34.99,
+   "slicer_minutes": 94,
+   "slicer_warnings": [],
+   "returncode": 0,
+   "infill": "25%"
+  },
+  {
+   "name": "E_04_post_bracket",
+   "qty": 1,
+   "valid_brep": true,
+   "print_bbox_mm": [
+    152.0,
+    174.8,
+    29.99
+   ],
+   "fits_A1_256": true,
+   "solid_volume_cm3": 146.18,
+   "est_filament_g_each": 117.2,
+   "printed_upside_down": false,
+   "watertight": true,
+   "winding_consistent": true,
+   "shells": 1,
+   "solid_bodies": 1,
+   "sealed_cavities": 0,
+   "triangles": 7242,
+   "overhang_area_mm2_gt45deg": 1456.0,
+   "flat_ceiling_area_mm2": 1456.0,
+   "bed_contact_area_mm2": 13150.3,
+   "flat_ceiling_regions": [
+    {
+     "min_span_mm": 14.0,
+     "area_mm2": 728.0,
+     "z_mm": 5.5,
+     "xy": [
+      -40.0,
+      0.0
+     ]
+    },
+    {
+     "min_span_mm": 14.0,
+     "area_mm2": 728.0,
+     "z_mm": 5.5,
+     "xy": [
+      40.0,
+      0.0
+     ]
+    }
+   ],
+   "notes": {
+    "post_dia_range_mm": [
+     25.0,
+     50.0
+    ]
+   },
+   "slicer_g": 97.18,
+   "slicer_minutes": 329,
+   "slicer_warnings": [],
+   "returncode": 0,
+   "infill": "25%"
+  }
+ ],
+ "checks": {
+  "float_inner_wall_mm": 2.4,
+  "float_outer_wall_mm": 2.4,
+  "float_pocket_floor_mm": 13.0,
+  "float_pocket_roof_mm": 13.6,
+  "float_displacement_full_g": 33.2,
+  "float_est_mass_g": 24.8,
+  "float_draft_mm_est": 22.4,
+  "float_radial_play_on_rod_mm": 0.7,
+  "float_radial_gap_to_well_mm": 6.0,
+  "float_radial_gap_to_spigot_ring_mm": 3.75,
+  "cartridge_wall_at_band_mm": 3.81,
+  "cartridge_wall_at_card_slot_mm": 2.65,
+  "cartridge_band_centres_local_mm": [
+   24.9,
+   45.1
+  ],
+  "cartridge_band_arc_length_mm": 83.0,
+  "copper_tape_cut_length_per_band_mm": 91.0,
+  "cap110_socket_wall_mm": 4.0,
+  "cap110_rim_seat_mm_typeB": 0.4,
+  "cap110_diametral_clear_vs_max_mean_od_mm": 0.6,
+  "enclosure_gasket_side_walls_mm": 1.35,
+  "enclosure_gasket_squeeze_pct": 25.0,
+  "enclosure_gasket_fill_pct": 77.6,
+  "enclosure_gasket_corner_radius_mm": 6.3,
+  "enclosure_wall_at_gland_nut_mm": 3.0,
+  "cap110_ds18_bore_radius_mm": 44.0,
+  "cap110_ds18_bore_edge_to_pipe_ID_min_mm": 3.9,
+  "spacer_lengths_mm": {
+   "A": 30.0,
+   "B": 45.0,
+   "C1": 109.0,
+   "C2": 109.0
+  },
+  "fits": [
+   {
+    "hole_or_socket": "1B well segment bore",
+    "size_a_mm": 52.0,
+    "shaft_or_part": "next segment spigot",
+    "size_b_mm": 51.5,
+    "clearance_mm": 0.5,
+    "kind": "slip, glue",
+    "note": "0.25 per side"
+   },
+   {
+    "hole_or_socket": "sump rod socket",
+    "size_a_mm": 12.35,
+    "shaft_or_part": "12 mm rod tube",
+    "size_b_mm": 12.0,
+    "clearance_mm": 0.35,
+    "kind": "snug, glue",
+    "note": ""
+   },
+   {
+    "hole_or_socket": "1B top cap rod hole",
+    "size_a_mm": 12.35,
+    "shaft_or_part": "12 mm rod tube",
+    "size_b_mm": 12.0,
+    "clearance_mm": 0.35,
+    "kind": "slip",
+    "note": ""
+   },
+   {
+    "hole_or_socket": "float bore",
+    "size_a_mm": 13.4,
+    "shaft_or_part": "12 mm rod tube",
+    "size_b_mm": 12.0,
+    "clearance_mm": 1.4,
+    "kind": "running",
+    "note": "float must slide freely"
+   },
+   {
+    "hole_or_socket": "1B well bore",
+    "size_a_mm": 52.0,
+    "shaft_or_part": "float",
+    "size_b_mm": 40.0,
+    "clearance_mm": 12.0,
+    "kind": "running",
+    "note": ""
+   },
+   {
+    "hole_or_socket": "float magnet pocket dia",
+    "size_a_mm": 8.5,
+    "shaft_or_part": "8 x 3 N52 magnet",
+    "size_b_mm": 8.0,
+    "clearance_mm": 0.5,
+    "kind": "drop-in",
+    "note": ""
+   },
+   {
+    "hole_or_socket": "float magnet pocket depth",
+    "size_a_mm": 3.4,
+    "shaft_or_part": "8 x 3 N52 magnet",
+    "size_b_mm": 3.0,
+    "clearance_mm": 0.4,
+    "kind": "drop-in",
+    "note": ""
+   },
+   {
+    "hole_or_socket": "1A cap socket",
+    "size_a_mm": 111.0,
+    "shaft_or_part": "110 mm SWR pipe (max mean OD)",
+    "size_b_mm": 110.4,
+    "clearance_mm": 0.6,
+    "kind": "slip",
+    "note": "2 x M3 x 10 self-tapping hold it"
+   },
+   {
+    "hole_or_socket": "1A transducer bore",
+    "size_a_mm": 23.0,
+    "shaft_or_part": "JSN-SR04T head body (21.5-23)",
+    "size_b_mm": 22.0,
+    "clearance_mm": 1.0,
+    "kind": "rubber-sleeve grip",
+    "note": "the transducer's rubber sleeve grips a 22-23 hole"
+   },
+   {
+    "hole_or_socket": "1A DS18B20 bores",
+    "size_a_mm": 6.6,
+    "shaft_or_part": "DS18B20 capsule",
+    "size_b_mm": 6.0,
+    "clearance_mm": 0.6,
+    "kind": "slip, sealant",
+    "note": ""
+   },
+   {
+    "hole_or_socket": "32 mm conduit bore (assumed)",
+    "size_a_mm": 28.0,
+    "shaft_or_part": "cartridges and spacers",
+    "size_b_mm": 27.7,
+    "clearance_mm": 0.3,
+    "kind": "slide",
+    "note": "print S2_00 coupon and pick the ID folder"
+   },
+   {
+    "hole_or_socket": "32 mm conduit bore (assumed)",
+    "size_a_mm": 28.0,
+    "shaft_or_part": "nose spigot",
+    "size_b_mm": 27.7,
+    "clearance_mm": 0.3,
+    "kind": "glue",
+    "note": ""
+   },
+   {
+    "hole_or_socket": "card slot width",
+    "size_a_mm": 2.0,
+    "shaft_or_part": "1.6 mm perfboard strip",
+    "size_b_mm": 1.6,
+    "clearance_mm": 0.4,
+    "kind": "slide",
+    "note": ""
+   },
+   {
+    "hole_or_socket": "slot-to-slot",
+    "size_a_mm": 22.4,
+    "shaft_or_part": "perfboard strip width",
+    "size_b_mm": 22.0,
+    "clearance_mm": 0.4,
+    "kind": "slide",
+    "note": "sand a 9-row strip to 22.0"
+   },
+   {
+    "hole_or_socket": "cartridge length",
+    "size_a_mm": 70.0,
+    "shaft_or_part": "perfboard strip length",
+    "size_b_mm": 68.6,
+    "clearance_mm": 1.4,
+    "kind": "trapped by spacer ends",
+    "note": ""
+   },
+   {
+    "hole_or_socket": "S2 cap socket",
+    "size_a_mm": 32.4,
+    "shaft_or_part": "32 mm conduit OD",
+    "size_b_mm": 32.0,
+    "clearance_mm": 0.4,
+    "kind": "slip + O-ring",
+    "note": "31 x 2 NBR, groove dia 35.2"
+   },
+   {
+    "hole_or_socket": "S2 cap chamber",
+    "size_a_mm": 29.8,
+    "shaft_or_part": "top spacer C2 end",
+    "size_b_mm": 27.7,
+    "clearance_mm": 2.1,
+    "kind": "slide",
+    "note": "fixed 29.8, fits every conduit variant"
+   },
+   {
+    "hole_or_socket": "PG7 holes (box, horizontal teardrop)",
+    "size_a_mm": 12.7,
+    "shaft_or_part": "PG7 thread major dia",
+    "size_b_mm": 12.5,
+    "clearance_mm": 0.2,
+    "kind": "clearance + lock nut",
+    "note": ""
+   },
+   {
+    "hole_or_socket": "PG7 hole (S2 cap roof, vertical)",
+    "size_a_mm": 12.9,
+    "shaft_or_part": "PG7 thread major dia",
+    "size_b_mm": 12.5,
+    "clearance_mm": 0.4,
+    "kind": "clearance + lock nut",
+    "note": ""
+   },
+   {
+    "hole_or_socket": "heat-set hole",
+    "size_a_mm": 4.0,
+    "shaft_or_part": "M3 x 5.7 insert OD",
+    "size_b_mm": 4.6,
+    "clearance_mm": -0.6,
+    "kind": "melt-in",
+    "note": "about 0.6 interference by design"
+   },
+   {
+    "hole_or_socket": "lid / tray screw holes",
+    "size_a_mm": 3.4,
+    "shaft_or_part": "M3 screw",
+    "size_b_mm": 3.0,
+    "clearance_mm": 0.4,
+    "kind": "clearance",
+    "note": ""
+   },
+   {
+    "hole_or_socket": "bracket bolt holes",
+    "size_a_mm": 5.5,
+    "shaft_or_part": "M5 bolt",
+    "size_b_mm": 5.0,
+    "clearance_mm": 0.5,
+    "kind": "clearance",
+    "note": ""
+   },
+   {
+    "hole_or_socket": "box ear holes",
+    "size_a_mm": 5.5,
+    "shaft_or_part": "M5 x 16 bolt",
+    "size_b_mm": 5.0,
+    "clearance_mm": 0.5,
+    "kind": "clearance",
+    "note": ""
+   },
+   {
+    "hole_or_socket": "bracket nut trap (across flats)",
+    "size_a_mm": 8.3,
+    "shaft_or_part": "M5 nut",
+    "size_b_mm": 8.0,
+    "clearance_mm": 0.3,
+    "kind": "captive",
+    "note": ""
+   }
+  ],
+  "float_mass_from_slicer_g_incl_magnets": 20.1,
+  "float_draft_from_slicer_mm": 18.2,
+  "float_reserve_buoyancy_g": 13.1
+ },
+ "assemblies": {
+  "stream1B_well": {
+   "clash_mm3": {},
+   "max_clash_mm3": 0.0,
+   "float_travel_mm": 197.0,
+   "rod_length_mm": 279.0,
+   "min_gap_float_rod_mm": 0.7
+  },
+  "stream1A_cap": {
+   "clash_mm3": {},
+   "max_clash_mm3": 0.0,
+   "transducer_face_z_above_pipe_rim_mm": -2.0,
+   "vent_centre_above_pipe_rim_mm": 4.0
+  },
+  "stream2_probe": {
+   "clash_mm3": {},
+   "max_clash_mm3": 0.0,
+   "band_centres_depth_mm": {
+    "CH1": [
+     -110.1,
+     -89.9
+    ],
+    "CH2": [
+     -210.1,
+     -189.9
+    ]
+   },
+   "conduit_cut_length_mm": 450.0,
+   "stack_contact_check": {
+    "nose_top_to_spacerB": 0.0,
+    "spacerB_top": -235.0,
+    "CH2_bottom": -235.0,
+    "spacerA_top": -135.0,
+    "CH1_bottom": -135.0,
+    "CH1_top": -65.0,
+    "spacerC2_top": 153.0
+   },
+   "inside": {
+    "min_gaps_mm": {
+     "CH1_adapter14_to_cartridge": 0.78,
+     "CH1_ic14_to_cartridge": 4.56,
+     "CH1_adapter16_to_cartridge": 0.93,
+     "CH1_ic16_to_cartridge": 4.56,
+     "CH1_passives_low_to_cartridge": 0.69,
+     "CH1_wire_pads_to_cartridge": 3.57,
+     "CH1_pin_tails_to_cartridge": 0.67,
+     "CH1_passive_tails_to_cartridge": 1.27,
+     "CH2_adapter14_to_cartridge": 0.78,
+     "CH2_ic14_to_cartridge": 4.56,
+     "CH2_adapter16_to_cartridge": 0.93,
+     "CH2_ic16_to_cartridge": 4.56,
+     "CH2_passives_low_to_cartridge": 0.69,
+     "CH2_wire_pads_to_cartridge": 3.57,
+     "CH2_pin_tails_to_cartridge": 0.67,
+     "CH2_passive_tails_to_cartridge": 1.27,
+     "cable6_in_CH1_to_pin_tails": 4.51,
+     "cap_pin_tip_to_spacer_C2": 0.4,
+     "spacer_C2_top_to_locknut": 4.0,
+     "carrier_axial_play_total": 1.4
+    },
+    "inside_parts": [
+     "CH1_board",
+     "CH1_adapter14",
+     "CH1_ic14",
+     "CH1_adapter16",
+     "CH1_ic16",
+     "CH1_passives_low",
+     "CH1_wire_pads",
+     "CH1_pin_tails",
+     "CH1_passive_tails",
+     "CH2_board",
+     "CH2_adapter14",
+     "CH2_ic14",
+     "CH2_adapter16",
+     "CH2_ic16",
+     "CH2_passives_low",
+     "CH2_wire_pads",
+     "CH2_pin_tails",
+     "CH2_passive_tails",
+     "cable6_axis",
+     "cable6_bend",
+     "cable6_in_CH1",
+     "bundle_CH1_to_CH2",
+     "pg7_locknut",
+     "cap_pin_M3x6"
+    ],
+    "wiring": {
+     "cable": "6-core shielded 0.25 mm2: EN1, OUT1, EN2, OUT2, GND, GND; shield to GND at the box only",
+     "bundle_CH1_to_CH2_len_mm": 140.0
+    }
+   }
+  },
+  "enclosure": {
+   "clash_mm3": {},
+   "max_clash_mm3": 0.0,
+   "outer_without_lugs_mm": [
+    210.8,
+    140.8,
+    65.0
+   ],
+   "headroom_over_tallest_module_mm": 14.0,
+   "post_centre_below_box_floor_mm": {
+    "25": 25.7,
+    "32": 30.6,
+    "40": 36.3,
+    "50": 43.4
+   },
+   "post_gap_to_V_flat_mm": {
+    "25": 1.2,
+    "32": 2.6,
+    "40": 4.3,
+    "50": 6.4
+   },
+   "mounted_orientation": "gland wall (+X) down, lid facing out",
+   "gland_map": {
+    "1A-US": "Stream 1A ultrasonic transducer coax (JSN-SR04T, 2.5 m)",
+    "1A-TA": "Stream 1A DS18B20 air probe (in the 110 mm cap)",
+    "1A-TW": "Stream 1A DS18B20 water probe (hangs in the 110 mm well)",
+    "1B-RD": "Stream 1B reed ladder, 2-core shielded",
+    "S2-CR": "Stream 2 C-ring probe, 6-core shielded",
+    "PUMP": "Relay output to the 12 V pump (2-core)",
+    "DC-IN": "Charger / solar input to the 2S BMS",
+    "VENT": "PG7 or M12 breather vent (keeps condensation out)"
+   }
+  }
+ },
+ "total_est_filament_g": 1453.0,
+ "all_watertight": true,
+ "all_fit_A1": true,
+ "all_single_body": true,
+ "total_slicer_filament_g": 1271.8,
+ "total_slicer_hours": 62.8,
+ "slicer_warnings_any": false,
+ "slicer_profile": "a1_petg.ini",
+ "conduit_variants": [
+  {
+   "conduit_id_mm": 26.2,
+   "cartridge_od_mm": 25.9,
+   "watertight": {
+    "S2_01_cring_cartridge": true,
+    "S2_02_spacer_A_30mm": true,
+    "S2_02_spacer_B_45mm": true,
+    "S2_03_nose_plug": true,
+    "S2_06_spacer_C1_109.0mm": true,
+    "S2_06_spacer_C2_top_109.0mm": true
+   },
+   "cap_vs_C2_clash_mm3": 0.0,
+   "cap_chamber_radial_gap_mm": 1.95
+  },
+  {
+   "conduit_id_mm": 26.6,
+   "cartridge_od_mm": 26.3,
+   "watertight": {
+    "S2_01_cring_cartridge": true,
+    "S2_02_spacer_A_30mm": true,
+    "S2_02_spacer_B_45mm": true,
+    "S2_03_nose_plug": true,
+    "S2_06_spacer_C1_109.0mm": true,
+    "S2_06_spacer_C2_top_109.0mm": true
+   },
+   "cap_vs_C2_clash_mm3": 0.0,
+   "cap_chamber_radial_gap_mm": 1.75
+  },
+  {
+   "conduit_id_mm": 27.0,
+   "cartridge_od_mm": 26.7,
+   "watertight": {
+    "S2_01_cring_cartridge": true,
+    "S2_02_spacer_A_30mm": true,
+    "S2_02_spacer_B_45mm": true,
+    "S2_03_nose_plug": true,
+    "S2_06_spacer_C1_109.0mm": true,
+    "S2_06_spacer_C2_top_109.0mm": true
+   },
+   "cap_vs_C2_clash_mm3": 0.0,
+   "cap_chamber_radial_gap_mm": 1.55
+  },
+  {
+   "conduit_id_mm": 27.4,
+   "cartridge_od_mm": 27.1,
+   "watertight": {
+    "S2_01_cring_cartridge": true,
+    "S2_02_spacer_A_30mm": true,
+    "S2_02_spacer_B_45mm": true,
+    "S2_03_nose_plug": true,
+    "S2_06_spacer_C1_109.0mm": true,
+    "S2_06_spacer_C2_top_109.0mm": true
+   },
+   "cap_vs_C2_clash_mm3": 0.0,
+   "cap_chamber_radial_gap_mm": 1.35
+  },
+  {
+   "conduit_id_mm": 27.8,
+   "cartridge_od_mm": 27.5,
+   "watertight": {
+    "S2_01_cring_cartridge": true,
+    "S2_02_spacer_A_30mm": true,
+    "S2_02_spacer_B_45mm": true,
+    "S2_03_nose_plug": true,
+    "S2_06_spacer_C1_109.0mm": true,
+    "S2_06_spacer_C2_top_109.0mm": true
+   },
+   "cap_vs_C2_clash_mm3": 0.0,
+   "cap_chamber_radial_gap_mm": 1.15
+  },
+  {
+   "conduit_id_mm": 28.0,
+   "cartridge_od_mm": 27.7,
+   "watertight": {
+    "S2_01_cring_cartridge": true,
+    "S2_02_spacer_A_30mm": true,
+    "S2_02_spacer_B_45mm": true,
+    "S2_03_nose_plug": true,
+    "S2_06_spacer_C1_109.0mm": true,
+    "S2_06_spacer_C2_top_109.0mm": true
+   },
+   "cap_vs_C2_clash_mm3": 0.0,
+   "cap_chamber_radial_gap_mm": 1.05
+  },
+  {
+   "conduit_id_mm": 28.2,
+   "cartridge_od_mm": 27.9,
+   "watertight": {
+    "S2_01_cring_cartridge": true,
+    "S2_02_spacer_A_30mm": true,
+    "S2_02_spacer_B_45mm": true,
+    "S2_03_nose_plug": true,
+    "S2_06_spacer_C1_109.0mm": true,
+    "S2_06_spacer_C2_top_109.0mm": true
+   },
+   "cap_vs_C2_clash_mm3": 0.0,
+   "cap_chamber_radial_gap_mm": 0.95
+  },
+  {
+   "conduit_id_mm": 28.6,
+   "cartridge_od_mm": 28.3,
+   "watertight": {
+    "S2_01_cring_cartridge": true,
+    "S2_02_spacer_A_30mm": true,
+    "S2_02_spacer_B_45mm": true,
+    "S2_03_nose_plug": true,
+    "S2_06_spacer_C1_109.0mm": true,
+    "S2_06_spacer_C2_top_109.0mm": true
+   },
+   "cap_vs_C2_clash_mm3": 0.0,
+   "cap_chamber_radial_gap_mm": 0.75
+  },
+  {
+   "conduit_id_mm": 29.0,
+   "cartridge_od_mm": 28.7,
+   "watertight": {
+    "S2_01_cring_cartridge": true,
+    "S2_02_spacer_A_30mm": true,
+    "S2_02_spacer_B_45mm": true,
+    "S2_03_nose_plug": true,
+    "S2_06_spacer_C1_109.0mm": true,
+    "S2_06_spacer_C2_top_109.0mm": true
+   },
+   "cap_vs_C2_clash_mm3": 0.0,
+   "cap_chamber_radial_gap_mm": 0.55
+  }
+ ],
+ "conduit_variants_all_ok": true
+}

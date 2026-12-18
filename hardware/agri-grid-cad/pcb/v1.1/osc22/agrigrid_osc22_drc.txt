@@ -1,0 +1,58 @@
+** Drc report for outB/agrigrid_osc22.kicad_pcb **
+** Created on 2026-12-18 19:14:04 **
+
+** Found 16 DRC violations **
+[lib_footprint_issues]: Footprint 'C_0805_2012Metric' not found in library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(16.9000 mm, 28.0000 mm): Footprint C1
+[lib_footprint_issues]: Footprint 'TestPoint_THTPad_D2.0mm_Drill1.0mm' not found in library 'TestPoint'.
+    Local override; Severity: warning
+    @(15.5000 mm, 2.6000 mm): Footprint P3
+[lib_footprint_issues]: Footprint 'R_0805_2012Metric' not found in library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(11.0000 mm, 7.0000 mm): Footprint R3
+[lib_footprint_issues]: Footprint 'R_0805_2012Metric' not found in library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(5.1000 mm, 21.8000 mm): Footprint R2
+[lib_footprint_issues]: Footprint 'C_0805_2012Metric' not found in library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(15.0000 mm, 7.0000 mm): Footprint C3
+[lib_footprint_issues]: Footprint 'C_0805_2012Metric' not found in library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(16.9000 mm, 15.5000 mm): Footprint C2
+[lib_footprint_issues]: Footprint 'R_0805_2012Metric' not found in library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(7.0000 mm, 7.0000 mm): Footprint R4
+[lib_footprint_issues]: Footprint 'SOIC-16_3.9x9.9mm_P1.27mm' not found in library 'Package_SO'.
+    Local override; Severity: warning
+    @(11.0000 mm, 15.5000 mm): Footprint U2
+[lib_footprint_issues]: Footprint 'TestPoint_THTPad_D2.0mm_Drill1.0mm' not found in library 'TestPoint'.
+    Local override; Severity: warning
+    @(6.5000 mm, 66.0000 mm): Footprint P5
+[lib_footprint_issues]: Footprint 'TestPoint_THTPad_D2.0mm_Drill1.0mm' not found in library 'TestPoint'.
+    Local override; Severity: warning
+    @(15.5000 mm, 66.0000 mm): Footprint P6
+[lib_footprint_issues]: Footprint 'TestPoint_THTPad_D2.0mm_Drill1.0mm' not found in library 'TestPoint'.
+    Local override; Severity: warning
+    @(6.5000 mm, 2.6000 mm): Footprint P1
+[lib_footprint_issues]: Footprint 'C_0805_2012Metric' not found in library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(16.9000 mm, 32.8000 mm): Footprint C4
+[lib_footprint_issues]: Footprint 'TestPoint_THTPad_D2.0mm_Drill1.0mm' not found in library 'TestPoint'.
+    Local override; Severity: warning
+    @(11.0000 mm, 66.0000 mm): Footprint P4
+[lib_footprint_issues]: Footprint 'TestPoint_THTPad_D2.0mm_Drill1.0mm' not found in library 'TestPoint'.
+    Local override; Severity: warning
+    @(11.0000 mm, 2.6000 mm): Footprint P2
+[lib_footprint_issues]: Footprint 'SOIC-14_3.9x8.7mm_P1.27mm' not found in library 'Package_SO'.
+    Local override; Severity: warning
+    @(11.0000 mm, 28.0000 mm): Footprint U1
+[lib_footprint_issues]: Footprint 'R_0805_2012Metric' not found in library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(5.1000 mm, 27.0000 mm): Footprint R1
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **

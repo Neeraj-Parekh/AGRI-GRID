@@ -1,0 +1,163 @@
+{
+  "version": "FieldNodeA1_Enclosure_v2.3a",
+  "outer_housing_mm": [
+    150.0,
+    110.0,
+    70.0
+  ],
+  "base_height_mm": 58.0,
+  "lid_height_mm": 12.0,
+  "wall_thickness_mm": 3.0,
+  "gasket_groove_mm": {
+    "width": 2.5,
+    "depth": 2.0
+  },
+  "lid_tongue_mm": {
+    "width": 2.1,
+    "height": 0.5,
+    "radial_clearance": 0.2,
+    "gasket_cord_d": 2.0,
+    "cord_squeeze_pct": 25.0
+  },
+  "cable_gland_ports_mm": [
+    {
+      "name": "PG7_left",
+      "x_mm": -38.0,
+      "z_mm": 24.0,
+      "diameter_mm": 12.5
+    },
+    {
+      "name": "PG9_mid",
+      "x_mm": 0.0,
+      "z_mm": 24.0,
+      "diameter_mm": 15.2
+    },
+    {
+      "name": "PG7_right",
+      "x_mm": 38.0,
+      "z_mm": 24.0,
+      "diameter_mm": 12.5
+    }
+  ],
+  "internal_modules_mm": [
+    {
+      "name": "battery_2s2p_18650",
+      "center_xy_mm": [
+        -49.5,
+        -2.0
+      ],
+      "footprint_mm": [
+        42.0,
+        76.0
+      ],
+      "boss_xy_mm": [
+        [
+          -66.5,
+          -36.0
+        ],
+        [
+          -66.5,
+          32.0
+        ],
+        [
+          -32.5,
+          -36.0
+        ],
+        [
+          -32.5,
+          32.0
+        ]
+      ],
+      "boss_spec": "4x M3 (OD 6.4 mm, pilot 2.8 mm, H 6.0 mm)"
+    },
+    {
+      "name": "node_a1_carrier_95x60",
+      "center_xy_mm": [
+        23.0,
+        0.0
+      ],
+      "footprint_mm": [
+        95.0,
+        60.0
+      ],
+      "boss_xy_mm": [
+        [
+          -21.0,
+          26.5
+        ],
+        [
+          67.0,
+          26.5
+        ],
+        [
+          -20.5,
+          -10.3
+        ],
+        [
+          64.0,
+          -26.5
+        ]
+      ],
+      "boss_spec": "4x M3 (OD 6.4 mm, pilot 2.8 mm, H 8.0 mm)"
+    }
+  ],
+  "pole_mount_pvc_od_mm": 110.0,
+  "stl_tolerance_mm": 0.02,
+  "petg_density_g_cm3": 1.27,
+  "parts": [
+    {
+      "name": "01_enclosure_base",
+      "print_bbox_mm": [
+        150.0,
+        110.0,
+        58.0
+      ],
+      "assembled_bbox_mm": [
+        150.0,
+        110.0,
+        58.0
+      ],
+      "volume_cm3": 154.33,
+      "est_petg_mass_g": 196.0,
+      "non_manifold_edges": 0,
+      "fits_bambu_a1": true
+    },
+    {
+      "name": "02_enclosure_lid",
+      "print_bbox_mm": [
+        150.03,
+        110.03,
+        12.52
+      ],
+      "assembled_bbox_mm": [
+        150.0,
+        110.0,
+        12.5
+      ],
+      "volume_cm3": 81.99,
+      "est_petg_mass_g": 104.1,
+      "non_manifold_edges": 0,
+      "fits_bambu_a1": true
+    },
+    {
+      "name": "03_pole_mount_bracket",
+      "print_bbox_mm": [
+        144.0,
+        24.02,
+        104.0
+      ],
+      "assembled_bbox_mm": [
+        144.0,
+        104.0,
+        24.0
+      ],
+      "volume_cm3": 165.53,
+      "est_petg_mass_g": 210.2,
+      "non_manifold_edges": 0,
+      "fits_bambu_a1": true
+    }
+  ],
+  "total_volume_cm3": 401.85,
+  "total_est_petg_mass_g": 510.3,
+  "max_clash_mm3": 0.0
+}

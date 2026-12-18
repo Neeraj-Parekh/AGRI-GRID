@@ -1,0 +1,135 @@
+--- v2.3/esp32_dual_track_logger.ino
++++ v2.3a/esp32_dual_track_logger.ino
+@@ -1,7 +1,13 @@
+ /*
+- * AGRI-GRID P1 — Unified Dual-Track Logger Firmware (v2.3)
++ * AGRI-GRID P1 — Unified Dual-Track Logger Firmware (v2.3a)
+  * Target: ESP32-WROOM-32 DevKit V1 (Battery-Powered Offline Calibration & 24h Finals Soak)
+  *
++ * v2.3a (19 Dec 2026, review fixes):
++ *   - Reed table computed from the fitted pull-down (REED_PULLDOWN_OHMS; 1M on the
++ *     AGRI-GRID PCB) so all 8 reeds decode correctly.
++ *   - Last reed level held while the float sits between reeds.
++ *   - Only single-reed levels matched (midpoints cannot occur at 5 cm spacing).
++ *
+  * v2.3 Hardware & Firmware Upgrades (over v2.2):
+  *   - Fixed DS3231 12-hour mode decoding bug: when bit 6 (0x40) is set,
+  *     computes hour = (raw12 % 12) + (pm ? 12 : 0) so 12 AM = 00 and 12 PM = 12.
+@@ -57,7 +63,7 @@
+ static constexpr int PIN_ONEWIRE    = 4;
+ static constexpr int PIN_US_TRIG    = 16;
+ static constexpr int PIN_US_ECHO    = 17;   // 2.2k / 3.3k divider from 5V ECHO -> 3.00V
+-static constexpr int PIN_REED_ADC   = 36;   // ADC1_CH0 (VP) + 100 nF cap + 100k pull-down
++static constexpr int PIN_REED_ADC   = 36;   // ADC1_CH0 (VP) + 100 nF cap + 1M pull-down (v2.3a; see REED_PULLDOWN_OHMS)
+ static constexpr int PIN_PCNT_CH1   = 34;   // Input-only; 1k series from Pin 13 (div 256)
+ static constexpr int PIN_PCNT_CH2   = 35;   // Input-only; 1k series from Pin 13 (div 256)
+ static constexpr int PIN_EN_CH1     = 25;   // P-MOSFET high-side power-gate EN1
+@@ -99,17 +105,35 @@
+ static constexpr float AWD_TRIGGER_CM             = -15.0f; // Trigger irrigation when WT <= -15.0 cm
+ static constexpr float AWD_RELEASE_CM             =  +5.0f; // Release after IRRI +5.0 cm re-flood
+ 
++// v2.3a fix 1: the wiper's pull-down resistor loads the ladder. Set this to the resistor
++// actually fitted. 1M (AGRI-GRID PCB and perfboard) keeps every level within about 1% of
++// ideal. 100k (original v2.3 wiring) pulls the levels down by up to 290 mV, enough to
++// decode reeds 3-8 two levels low, so the table is now computed from the real network.
++static constexpr float REED_PULLDOWN_OHMS = 1000000.0f;
++static constexpr float REED_RUNG_OHMS     = 1000.0f;
++static constexpr float REED_BRANCH_OHMS   = 10000.0f;
++// v2.3a fix 2: reeds are 5 cm apart and each one closes only within about 6 mm of the
++// float magnet, so between reeds the ladder reads open (wiper near 0 V). Below this
++// voltage the ladder counts as open and the last decoded level is held (flag bit 3).
++static constexpr float REED_OPEN_MV       = 150.0f;
++// Two-reed midpoints cannot happen with reeds 5 cm apart, and with a 100k pull-down they
++// sit only ~36 mV from a single-reed level. Matching single-reed levels only keeps the
++// decode robust to ADC noise. Set true only if reeds are moved to about 25 mm spacing.
++static constexpr bool  REED_USE_MIDPOINTS = false;
++
+ // ── Stream 1B 3-Wire Potentiometer-Style Reed Divider Lookup Table ─────────
+ // 8 equal 1 kOhm rungs + 1 kOhm bottom guard = 9 kOhm total across 3.3 V (0.37 mA):
+ //   - Single reed k (k=1..8): V_k = (k / 9) * 3300 mV -> 366.7 mV steps
+ //   - Adjacent pair (k, k+1): V_mid = ((k + 0.5) / 9) * 3300 mV -> 183.3 mV midpoints
+-//   - 15 discrete monotonic levels covering -20.0 cm to +15.0 cm at 2.5 cm resolution
++//   - 8 reed positions, -20.0 cm to +15.0 cm, 5 cm apart. Two-reed midpoints need
++//     reeds about 25 mm apart; at 5 cm they do not occur (v2.3a review).
+ static constexpr int   REED_NUM_LEVELS      = 15;
+ static constexpr float REED_STEP_MV         = 3300.0f / 9.0f;   // 366.6667 mV
+ static constexpr float REED_HALF_STEP_MV    = REED_STEP_MV / 2.0f; // 183.3333 mV
+ static constexpr float REED_MATCH_WINDOW_MV = REED_HALF_STEP_MV * 0.5f; // +/- 91.67 mV
+ 
+-static constexpr float REED_LEVEL_MV[REED_NUM_LEVELS] = {
++// Ideal (unloaded) values; computeReedLevels() replaces them at boot.
++static float REED_LEVEL_MV[REED_NUM_LEVELS] = {
+    366.7f,  // L00: Reed 1         (-20.0 cm magnet -> -18.185 cm water)
+    550.0f,  // L01: Reed 1 + 2     (-17.5 cm magnet -> -15.685 cm water)
+    733.3f,  // L02: Reed 2         (-15.0 cm magnet -> -13.185 cm water)
+@@ -326,6 +350,7 @@
+   int bestIdx = 0;
+   float bestErr = fabsf(reedMv - REED_LEVEL_MV[0]);
+   for (int i = 1; i < REED_NUM_LEVELS; i++) {
++    if (!REED_USE_MIDPOINTS && (i % 2) == 1) continue;
+     float err = fabsf(reedMv - REED_LEVEL_MV[i]);
+     if (err < bestErr) {
+       bestErr = err;
+@@ -340,6 +365,44 @@
+   return REED_LEVEL_MAG_CM[bestIdx] + MAGNET_WATERLINE_OFFSET_CM;
+ }
+ 
++// Thevenin model of each tap k (k = 1..8): V = 3300 * k / 9 mV,
++// R = rung * k * (9 - k) / 9 + branch. Even entries are one closed reed,
++// odd entries two neighbouring reeds (rare with 5 cm spacing, kept for completeness).
++void computeReedLevels() {
++  for (int i = 0; i < REED_NUM_LEVELS; i++) {
++    float num = 0.0f;
++    float den = 1.0f / REED_PULLDOWN_OHMS;
++    int kA = i / 2 + 1;
++    int nReeds = (i % 2 == 0) ? 1 : 2;
++    for (int r = 0; r < nReeds; r++) {
++      int k = kA + r;
++      float vTap = 3300.0f * (float)k / 9.0f;
++      float rTh  = REED_RUNG_OHMS * (float)k * (float)(9 - k) / 9.0f + REED_BRANCH_OHMS;
++      num += vTap / rTh;
++      den += 1.0f / rTh;
++    }
++    REED_LEVEL_MV[i] = num / den;
++  }
++}
++
++static float g_lastReedCm = NAN;
++
++// Decode, and hold the last good level while the float sits between two reeds.
++// A reading that is neither a valid level nor "open" is a fault and returns NAN.
++float decodeReedWithHold(float reedMv, bool* held) {
++  *held = false;
++  float cm = decodeReedWaterTableCm(reedMv);
++  if (!isnan(cm)) {
++    g_lastReedCm = cm;
++    return cm;
++  }
++  if (!isnan(reedMv) && reedMv < REED_OPEN_MV && !isnan(g_lastReedCm)) {
++    *held = true;
++    return g_lastReedCm;
++  }
++  return NAN;
++}
++
+ // ── AWD Hysteresis Relay Controller (GPIO 27) with Stream 1B Fail-Safe ─────
+ // Primary: Stream 1A ultrasonic wtUsCm. Fallback: Stream 1B reed wtReedCm.
+ // Turns pump ON when WT <= -15.0 cm, holds ON until WT >= +5.0 cm (IRRI AWD).
+@@ -364,6 +427,7 @@
+ }
+ 
+ void setup() {
++  computeReedLevels();   // v2.3a: table matches the fitted pull-down
+   Serial.begin(115200);
+   delay(200);
+ 
+@@ -411,7 +475,8 @@
+   float usCm     = measureUltrasonicCm(tAir);
+   float wtUsCm   = (usCm >= 20.0f) ? (WELL_DATUM_OFFSET_CM - usCm) : NAN;
+   float reedMv   = readReedLadderMv();
+-  float wtReedCm = decodeReedWaterTableCm(reedMv);
++  bool  reedHeld = false;
++  float wtReedCm = decodeReedWithHold(reedMv, &reedHeld);
+ 
+   updateAwdRelay(usCm, wtUsCm, wtReedCm);
+ 

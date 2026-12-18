@@ -1,0 +1,79 @@
+{
+  "sizes": [
+    {
+      "conduit_id_mm": 26.2,
+      "cartridge_od_mm": 26.5,
+      "max_clash_mm3": 0.0,
+      "folder": "by_conduit_ID/ID_26.2"
+    },
+    {
+      "conduit_id_mm": 26.6,
+      "cartridge_od_mm": 26.9,
+      "max_clash_mm3": 0.0,
+      "folder": "by_conduit_ID/ID_26.6"
+    },
+    {
+      "conduit_id_mm": 27.0,
+      "cartridge_od_mm": 27.3,
+      "max_clash_mm3": 0.0,
+      "folder": "by_conduit_ID/ID_27.0"
+    },
+    {
+      "conduit_id_mm": 27.4,
+      "cartridge_od_mm": 27.7,
+      "max_clash_mm3": 0.0,
+      "folder": "by_conduit_ID/ID_27.4"
+    },
+    {
+      "conduit_id_mm": 27.8,
+      "cartridge_od_mm": 28.1,
+      "max_clash_mm3": 0.0,
+      "folder": "by_conduit_ID/ID_27.8"
+    },
+    {
+      "conduit_id_mm": 28.2,
+      "cartridge_od_mm": 28.5,
+      "max_clash_mm3": 0.0,
+      "folder": "by_conduit_ID/ID_28.2"
+    },
+    {
+      "conduit_id_mm": 28.4,
+      "cartridge_od_mm": 28.7,
+      "max_clash_mm3": 0.0,
+      "folder": "by_conduit_ID/ID_28.4"
+    },
+    {
+      "conduit_id_mm": 28.6,
+      "cartridge_od_mm": 28.9,
+      "max_clash_mm3": 0.0,
+      "folder": "by_conduit_ID/ID_28.6"
+    },
+    {
+      "conduit_id_mm": 29.0,
+      "cartridge_od_mm": 29.3,
+      "max_clash_mm3": 0.0,
+      "folder": "by_conduit_ID/ID_29.0"
+    }
+  ],
+  "coupon": {
+    "name": "00_conduit_id_coupon",
+    "bbox_mm": [
+      29.01,
+      29.0,
+      48.01
+    ],
+    "volume_cm3": 16.45,
+    "non_manifold_edges": 0,
+    "fits_bambu_a1": true
+  },
+  "coupon_steps_tip_to_base_mm": [
+    26.2,
+    26.6,
+    27.0,
+    27.4,
+    27.8,
+    28.2,
+    28.6,
+    29.0
+  ]
+}

@@ -1,0 +1,16 @@
+Qty,Refs,Value,Footprint,Part / note
+1,P1,VIN,TestPoint_THTPad_D2.0mm_Drill1.0mm,P1: switched 3V3 from mainboard
+1,P2,OUT,TestPoint_THTPad_D2.0mm_Drill1.0mm,P2: /256 to ESP32 PCNT
+1,P3,GND,TestPoint_THTPad_D2.0mm_Drill1.0mm,
+1,R4,10R,R_0805_2012Metric,R4: supply filter
+1,C3,1uF,C_0805_2012Metric,
+1,R3,1k,R_0805_2012Metric,R3: series out
+1,U2,74VHC4040,SOIC-16_3.9x9.9mm_P1.27mm,U2: 74VHC4040 (R_f 2.2k) or 74HC4040 (R_f 4.7k); OUT = physical pin 13
+2,C2 C1,100nF,C_0805_2012Metric,
+1,R2,47R,R_0805_2012Metric,R2: CP damping 33-100R
+1,U1,74AC14,SOIC-14_3.9x8.7mm_P1.27mm,U1: 74AC14SC; unused inputs to GND
+1,R1,2.2k,R_0805_2012Metric,"R1: R_f: 2.2k (VHC) / 4.7k (HC), 1%"
+1,C4,DNP,C_0805_2012Metric,"C4: optional trim cap, leave empty"
+1,P4,SENSE,TestPoint_THTPad_D2.0mm_Drill1.0mm,P4: active (lower) band
+1,P5,GND1,TestPoint_THTPad_D2.0mm_Drill1.0mm,P5: guard / upper band
+1,P6,GND2,TestPoint_THTPad_D2.0mm_Drill1.0mm,P6: second guard band (v2.3)

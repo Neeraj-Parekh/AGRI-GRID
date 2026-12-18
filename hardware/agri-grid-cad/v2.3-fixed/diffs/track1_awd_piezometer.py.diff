@@ -1,0 +1,68 @@
+--- v2.3/track1_awd_piezometer.py
++++ v2.3a/track1_awd_piezometer.py
+@@ -1,5 +1,14 @@
+ """
+-AGRI-GRID P1 — Stream 1 (Track 1 v2.2 — Hollow Buoyant Float & Audit-Verified):
++AGRI-GRID P1 — Stream 1 (Track 1 v2.3a — geometry unchanged since v2.2,
++relabelled so the finals pack carries one version):
++
++v2.3a note (19 Dec 2026 review): the Ø8x3 mm N52 float magnet closes a reed only when
++it is within about 6 mm of it, so with reeds 5 cm apart the ladder reads "open" for
++most of the float's travel. The v2.3a firmware holds the last reed level in between;
++report the reed track as 8 positions, -20 to +15 cm, 5 cm apart.
++Output folder can be set with the AGRI_TRACK1_OUT environment variable.
++
++Original header:
+ Decoupled AWD Piezometer CAD (Bambu Lab A1, 0.4 mm nozzle, PETG HS).
+ 
+ v2.2 Patch Highlights (Rigorous Physics & 3D-Printing Audit):
+@@ -25,7 +34,7 @@
+ import os
+ import cadquery as cq
+ 
+-OUT_DIR = "/home/mitaoe/agri-grid-dual-track/track1"
++OUT_DIR = os.environ.get("AGRI_TRACK1_OUT", "/home/mitaoe/agri-grid-dual-track/track1")
+ STEP_DIR = os.path.join(OUT_DIR, "step")
+ STL_DIR = os.path.join(OUT_DIR, "stl_print")
+ os.makedirs(STEP_DIR, exist_ok=True)
+@@ -463,7 +472,7 @@
+     p4 = make_reed_top_cap_60mm()
+     p5 = make_smartwt_110mm_ultrasonic_cap()
+ 
+-    print("=== Track 1 v2.2 Float Buoyancy Verification ===")
++    print("=== Track 1 v2.3a Float Buoyancy Verification (float geometry from v2.2) ===")
+     print(
+         f"  Displaced Vol = {float_physics['displaced_volume_cm3']:.3f} cm3 "
+         f"({float_physics['water_displaced_mass_g']:.2f} g water)"
+@@ -489,7 +498,7 @@
+         f"Bambu pause at layer {float_physics['bambu_studio_pause_layer_0p20mm']})"
+     )
+ 
+-    print("=== Track 1 v2.2 Part Exports ===")
++    print("=== Track 1 v2.3a Part Exports ===")
+     parts_audit = [
+         export_part("01_perf_segment_120mm", p1, print_flip_x=False),
+         export_part("02_bottom_silt_sump_cap", p2, print_flip_x=False),
+@@ -516,11 +525,11 @@
+     assy = cq.Assembly()
+     for nm_k, shp in asm_shapes:
+         assy.add(shp, name=nm_k)
+-    assy.save(os.path.join(STEP_DIR, "AGRI_GRID_Track1_v2_2_AWD_assembly.step"))
++    assy.save(os.path.join(STEP_DIR, "AGRI_GRID_Track1_v2_3a_AWD_assembly.step"))
+ 
+     total_vol = sum(p["volume_cm3"] for p in parts_audit)
+     audit = {
+-        "version": "Track1_v2.2_HollowBuoyantFloat",
++        "version": "Track1_v2.3a_HollowBuoyantFloat",
+         "stl_tolerance_mm": 0.02,
+         "parts": parts_audit,
+         "total_volume_cm3": round(total_vol, 2),
+@@ -531,7 +540,7 @@
+         json.dump(audit, f, indent=2)
+ 
+     print(
+-        f"Track 1 v2.2 COMPLETE | total_vol={total_vol:.2f} cm3 "
++        f"Track 1 v2.3a COMPLETE | total_vol={total_vol:.2f} cm3 "
+         f"| max_clash={max_clash:.6f} mm3 | margin={float_physics['buoyancy_margin_pct']:.2f}%"
+     )
+ 
