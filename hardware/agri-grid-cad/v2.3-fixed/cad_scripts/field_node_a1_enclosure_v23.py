@@ -482,7 +482,7 @@ def main():
     parts_audit = [
         export_part("01_enclosure_base", p_base, print_rot_x=0.0),
         export_part("02_enclosure_lid", p_lid, print_rot_x=180.0),
-        export_part("03_pole_mount_bracket", p_bracket, print_rot_x=90.0),
+        export_part("03_pole_mount_bracket", p_bracket, print_rot_x=180.0)  # v2.3b: flat, front face on the bed (was standing 104 mm tall on a 667 mm2 foot),
     ]
 
     # Check assembled outer envelope (Base Z=0..58 + Lid Z=58..70 = 150 x 110 x 70 mm)

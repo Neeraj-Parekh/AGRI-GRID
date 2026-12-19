@@ -9,7 +9,7 @@
         60.05,
         130.03
       ],
-      "volume_cm3": 85.67,
+      "volume_cm3": 86.09,
       "non_manifold_edges": 0,
       "fits_bambu_a1": true
     },
@@ -58,7 +58,7 @@
       "fits_bambu_a1": true
     }
   ],
-  "total_volume_cm3": 365.93,
+  "total_volume_cm3": 366.35,
   "max_clash_mm3": 0.0,
   "float_buoyancy_audit": {
     "float_od_mm": 42.0,

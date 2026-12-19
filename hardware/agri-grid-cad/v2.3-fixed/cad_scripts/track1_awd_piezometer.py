@@ -102,7 +102,26 @@ def make_perf_segment():
         .circle(spigot_id / 2.0)
         .extrude(LIP_H)
     )
-    seg = body.union(spigot)
+    # v2.3b: the spigot (r 23.75-25.75) sat inside the 26 mm bore with a 0.25 mm gap, so it was
+    # a separate ring floating above the bore. A 45-degree inward shoulder now joins it to the wall
+    # (printable with no supports; the top bore narrows to the spigot ID, still clear of the 42 mm float).
+    r_w = WELL_ID / 2.0
+    r_i = spigot_id / 2.0
+    z_b = SEG_H - (r_w - r_i)
+    shoulder = (
+        cq.Workplane("XZ")
+        .polyline([(r_i, SEG_H), (r_w + 0.5, SEG_H), (r_w + 0.5, z_b - 0.5), (r_w, z_b - 0.5), (r_w, z_b)])
+        .close()
+        .revolve(360.0, (0, 0, 0), (0, 1, 0))
+    )
+    spigot = (
+        cq.Workplane("XY")
+        .workplane(offset=SEG_H - 0.5)
+        .circle(spigot_od / 2.0)
+        .circle(spigot_id / 2.0)
+        .extrude(LIP_H + 0.5)
+    )
+    seg = body.union(shoulder).union(spigot)
 
     for z in (28.0, 60.0, 92.0):
         for i in range(8):

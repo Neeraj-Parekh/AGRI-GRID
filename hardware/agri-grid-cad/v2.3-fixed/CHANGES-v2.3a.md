@@ -112,3 +112,28 @@ pack), plus a header note on the reed spacing. Float buoyancy margin is still 47
 
 Every script still writes to your `/home/mitaoe/agri-grid-dual-track/...` folders by default.
 Set `AGRI_TRACK1_OUT`, `AGRI_TRACK2_OUT` or `AGRI_ENCLOSURE_OUT` to write somewhere else.
+
+## Print check, 19 Dec 2026 (two more fixes)
+
+Every part was sliced in PrusaSlicer with the A1 PETG profile (0.2 mm layers, 4 walls,
+5 top/bottom layers, 25% gyroid, no supports). Two parts came out unprintable and are fixed:
+
+1. **Perf segment (Track 1):** the 10 mm male spigot on top sat inside the 52 mm bore with a
+   0.25 mm gap, so it was a separate ring floating in mid-air over the bore. This was already in
+   v2.3. A 45° inward shoulder (2.25 mm wide) now joins it to the wall. It prints without supports,
+   the spigot size and fit are unchanged, and the top of the bore narrows to 47.5 mm, still clear
+   of the 42 mm float.
+2. **Pole bracket (enclosure):** it was exported standing 104 mm tall on a 667 mm² foot, with
+   floating bridges. It now prints flat, front face on the bed (144 × 104 × 24 mm). The strap
+   tunnels become 14 mm bridges, which PETG handles.
+
+After the fixes no part has a slicer stability warning except these, which are fine as they are:
+- **Flex cartridge** (27 mm wide, 108 mm tall): add a 5 mm brim.
+- **Nose plug:** the 32 mm shoulder steps out 2.5 mm over the spigot; it prints as a short ledge.
+- **Float:** the sealed cavity's top is a 6.3 mm bridge, as designed.
+
+One full set (one of each part, conduit size 27.4, plus the coupon) is 14 parts, about 811 g of
+PETG and about 41 hours in PrusaSlicer's estimate. Bambu Studio on the A1 is usually faster.
+
+Suggested order: the conduit coupon first (find your size), then one flex cartridge for that size,
+then the enclosure lid (short print, checks the seal tongue), then the rest.

@@ -143,8 +143,8 @@
       "name": "03_pole_mount_bracket",
       "print_bbox_mm": [
         144.0,
-        24.02,
-        104.0
+        104.0,
+        24.02
       ],
       "assembled_bbox_mm": [
         144.0,
